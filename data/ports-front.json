@@ -1,0 +1,1288 @@
+{
+  "828": [
+    [
+      "combo",
+      7.2,
+      52,
+      "MIC/LINE/INST 1",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      15.2,
+      52,
+      "MIC/LINE/INST 2",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      19.6,
+      68,
+      "PHONES 1",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      24.3,
+      68,
+      "PHONES 2",
+      "out",
+      "analog"
+    ]
+  ],
+  "DCD-8 Distripalyzer (discontinuado)": [
+    [
+      "bnc",
+      10.7,
+      35,
+      "AUX IN WC",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      10.7,
+      62,
+      "AUX IN AES",
+      "in",
+      "aes"
+    ]
+  ],
+  "uTrack24": [
+    [
+      "usbA",
+      10,
+      45,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "jack",
+      90.6,
+      25,
+      "PHONES",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      90.6,
+      63,
+      "AUX IN",
+      "in",
+      "analog"
+    ]
+  ],
+  "Fireface UFX III": [
+    [
+      "combo",
+      9.7,
+      48,
+      "MIC/LINE 9",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      17.8,
+      48,
+      "MIC/LINE 10",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      25.8,
+      48,
+      "MIC/LINE 11",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      33.8,
+      48,
+      "MIC/LINE 12",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      40.5,
+      33,
+      "PHONES 11/12",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      40.5,
+      72,
+      "PHONES 9/10",
+      "out",
+      "analog"
+    ],
+    [
+      "din",
+      45.8,
+      52,
+      "MIDI 2 IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      50,
+      52,
+      "MIDI 2 OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "usbA",
+      54,
+      52,
+      "MEMORY USB",
+      "io",
+      "usb"
+    ]
+  ],
+  "Fireface UFX II": [
+    [
+      "combo",
+      9,
+      50,
+      "MIC/LINE 9",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      17.2,
+      50,
+      "MIC/LINE 10",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      25.4,
+      50,
+      "MIC/LINE 11",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      33.5,
+      50,
+      "MIC/LINE 12",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      40.6,
+      33,
+      "PHONES 11/12",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      40.6,
+      72,
+      "PHONES 9/10",
+      "out",
+      "analog"
+    ],
+    [
+      "din",
+      45.8,
+      52,
+      "MIDI 2 IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      50,
+      52,
+      "MIDI 2 OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "usbA",
+      54,
+      52,
+      "MEMORY USB",
+      "io",
+      "usb"
+    ]
+  ],
+  "Fireface 802 FS": [
+    [
+      "combo",
+      12.5,
+      52,
+      "MIC/LINE 9",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      24.5,
+      52,
+      "MIC/LINE 10",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      36.5,
+      52,
+      "MIC/LINE 11",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      48.5,
+      52,
+      "MIC/LINE 12",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      61.5,
+      65,
+      "PHONES 9/10",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      70.2,
+      65,
+      "PHONES 11/12",
+      "out",
+      "analog"
+    ]
+  ],
+  "12Mic": [
+    [
+      "combo",
+      9.5,
+      52,
+      "MIC/LINE 1",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      15.2,
+      52,
+      "MIC/LINE 2",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      21,
+      52,
+      "MIC/LINE 3",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      26.8,
+      52,
+      "MIC/LINE 4",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      32.4,
+      52,
+      "MIC/LINE 5",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      38.2,
+      52,
+      "MIC/LINE 6",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      44,
+      52,
+      "MIC/LINE 7",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      49.7,
+      52,
+      "MIC/LINE 8",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      55.4,
+      52,
+      "MIC/LINE 9",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      61.1,
+      52,
+      "MIC/LINE 10",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      66.8,
+      52,
+      "MIC/LINE 11",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      72.6,
+      52,
+      "MIC/LINE 12",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      77.8,
+      68,
+      "PHONES",
+      "out",
+      "analog"
+    ]
+  ],
+  "12Mic-D": [
+    [
+      "combo",
+      5.2,
+      55,
+      "MIC/LINE 1",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      11.6,
+      55,
+      "MIC/LINE 2",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      17.8,
+      55,
+      "MIC/LINE 3",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      24.2,
+      55,
+      "MIC/LINE 4",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      30.4,
+      55,
+      "MIC/LINE 5",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      36.8,
+      55,
+      "MIC/LINE 6",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      43.1,
+      55,
+      "MIC/LINE 7",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      49.6,
+      55,
+      "MIC/LINE 8",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      55.8,
+      55,
+      "MIC/LINE 9",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      62.2,
+      55,
+      "MIC/LINE 10",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      68.6,
+      55,
+      "MIC/LINE 11",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      75,
+      55,
+      "MIC/LINE 12",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      80.5,
+      68,
+      "PHONES",
+      "out",
+      "analog"
+    ]
+  ],
+  "M-1620 Pro": [
+    [
+      "jack",
+      72.3,
+      33,
+      "PHONES 1/2",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      72.3,
+      70,
+      "PHONES 3/4",
+      "out",
+      "analog"
+    ]
+  ],
+  "A32pro": [
+    [
+      "jack",
+      6.3,
+      52,
+      "PHONES RED",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      11.3,
+      52,
+      "PHONES BLUE",
+      "out",
+      "analog"
+    ]
+  ],
+  "A32pro Dante": [
+    [
+      "jack",
+      6.3,
+      52,
+      "PHONES RED",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      11.3,
+      52,
+      "PHONES BLUE",
+      "out",
+      "analog"
+    ]
+  ],
+  "Pulse16 MX": [
+    [
+      "jack",
+      6.3,
+      47,
+      "PHONES",
+      "out",
+      "analog"
+    ]
+  ],
+  "Pulse16": [
+    [
+      "jack",
+      6.3,
+      47,
+      "PHONES",
+      "out",
+      "analog"
+    ]
+  ],
+  "Pulse16 DX": [
+    [
+      "jack",
+      6.3,
+      47,
+      "PHONES",
+      "out",
+      "analog"
+    ]
+  ],
+  "A32": [
+    [
+      "jack",
+      6.3,
+      47,
+      "PHONES",
+      "out",
+      "analog"
+    ]
+  ],
+  "A32 Dante": [
+    [
+      "jack",
+      6.3,
+      47,
+      "PHONES",
+      "out",
+      "analog"
+    ]
+  ],
+  "Apollo x8 Gen 2": [
+    [
+      "jack",
+      18.2,
+      72,
+      "HI-Z 1",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      22.1,
+      72,
+      "HI-Z 2",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      82.1,
+      72,
+      "HP 1",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      86.2,
+      72,
+      "HP 2",
+      "out",
+      "analog"
+    ]
+  ],
+  "Apollo x6 Gen 2": [
+    [
+      "jack",
+      17.9,
+      73,
+      "HI-Z 1",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      21.8,
+      73,
+      "HI-Z 2",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      81.4,
+      73,
+      "HP 1",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      85.3,
+      73,
+      "HP 2",
+      "out",
+      "analog"
+    ]
+  ],
+  "Apollo x8p Gen 2": [
+    [
+      "jack",
+      18,
+      68,
+      "HI-Z 1",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      22,
+      68,
+      "HI-Z 2",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      81.5,
+      68,
+      "HP 1",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      85.5,
+      68,
+      "HP 2",
+      "out",
+      "analog"
+    ]
+  ],
+  "4-710d": [
+    [
+      "jack",
+      9.8,
+      12,
+      "HI-Z 1",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      9.8,
+      35,
+      "HI-Z 2",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      9.8,
+      58,
+      "HI-Z 3",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      9.8,
+      82,
+      "HI-Z 4",
+      "in",
+      "analog"
+    ]
+  ],
+  "6176 Channel Strip": [
+    [
+      "jack",
+      17.2,
+      75,
+      "HI-Z",
+      "in",
+      "analog"
+    ]
+  ],
+  "LA-610 MkII": [
+    [
+      "jack",
+      17.6,
+      82,
+      "HI-Z",
+      "in",
+      "analog"
+    ]
+  ],
+  "MADIface XT II": [
+    [
+      "combo",
+      10.9,
+      52,
+      "MIC/LINE 1",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      27.3,
+      52,
+      "MIC/LINE 2",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      46.5,
+      63,
+      "PHONES",
+      "out",
+      "analog"
+    ]
+  ],
+  "Fireface UCX II": [
+    [
+      "combo",
+      9.9,
+      52,
+      "MIC/LINE 1",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      23.4,
+      52,
+      "MIC/LINE 2",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      33.4,
+      60,
+      "LINE/INST 3",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      41.6,
+      60,
+      "LINE/INST 4",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      53.4,
+      60,
+      "PHONES",
+      "out",
+      "analog"
+    ]
+  ],
+  "OctaMic XTC": [
+    [
+      "jack",
+      54.8,
+      25,
+      "PHONES 1",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      54.8,
+      62,
+      "PHONES 2",
+      "out",
+      "analog"
+    ]
+  ],
+  "ADI-2 Pro EX": [
+    [
+      "jack",
+      21.5,
+      72,
+      "PHONES 3/4",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      31,
+      72,
+      "PHONES 1/2",
+      "out",
+      "analog"
+    ]
+  ],
+  "VERTOpro 32": [
+    [
+      "jack",
+      17.8,
+      67,
+      "PHONES",
+      "out",
+      "analog"
+    ]
+  ],
+  "VERTOpro 64": [
+    [
+      "jack",
+      17.8,
+      67,
+      "PHONES",
+      "out",
+      "analog"
+    ]
+  ],
+  "VERTOpro MX": [
+    [
+      "jack",
+      17.8,
+      67,
+      "PHONES",
+      "out",
+      "analog"
+    ]
+  ],
+  "PlayAUDIO1U": [
+    [
+      "usbA",
+      9.5,
+      68,
+      "USB HOST",
+      "io",
+      "usb"
+    ],
+    [
+      "jack",
+      16.4,
+      63,
+      "CONTROL 1",
+      "in",
+      "data"
+    ],
+    [
+      "jack",
+      20.6,
+      63,
+      "CONTROL 2",
+      "in",
+      "data"
+    ],
+    [
+      "din",
+      26.8,
+      52,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      31.8,
+      52,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "usbC",
+      75,
+      70,
+      "USB DAW A",
+      "io",
+      "usb"
+    ],
+    [
+      "usbC",
+      78.3,
+      70,
+      "USB DAW B",
+      "io",
+      "usb"
+    ],
+    [
+      "jack",
+      85.2,
+      60,
+      "PHONES",
+      "out",
+      "analog"
+    ]
+  ],
+  "mioXL": [
+    [
+      "din",
+      41.8,
+      55,
+      "DIN 7 IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      46.4,
+      55,
+      "DIN 7 OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      51.6,
+      55,
+      "DIN 8 IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      56.2,
+      55,
+      "DIN 8 OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      61.3,
+      55,
+      "DIN 9 IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      65.8,
+      55,
+      "DIN 9 OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      71.7,
+      55,
+      "DIN 10 IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      76.2,
+      55,
+      "DIN 10 OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "usbA",
+      81.6,
+      58,
+      "USB HOST 7",
+      "io",
+      "usb"
+    ],
+    [
+      "usbA",
+      84.4,
+      58,
+      "USB HOST 8",
+      "io",
+      "usb"
+    ],
+    [
+      "usbA",
+      87.2,
+      58,
+      "USB HOST 9",
+      "io",
+      "usb"
+    ],
+    [
+      "usbA",
+      90,
+      58,
+      "USB HOST 10",
+      "io",
+      "usb"
+    ],
+    [
+      "usbB",
+      94,
+      58,
+      "USB DAW",
+      "io",
+      "usb"
+    ]
+  ],
+  "PlayAUDIO12": [
+    [
+      "jack",
+      8.8,
+      66,
+      "PHONES",
+      "out",
+      "analog"
+    ],
+    [
+      "usbA",
+      14.8,
+      52,
+      "USB HOST",
+      "io",
+      "usb"
+    ],
+    [
+      "usbB",
+      22.8,
+      55,
+      "USB 1",
+      "io",
+      "usb"
+    ],
+    [
+      "usbB",
+      32.2,
+      55,
+      "USB 2",
+      "io",
+      "usb"
+    ],
+    [
+      "jack",
+      40.6,
+      60,
+      "CONTROL IN",
+      "in",
+      "data"
+    ],
+    [
+      "jack",
+      47.5,
+      60,
+      "CONTROL OUT",
+      "out",
+      "data"
+    ]
+  ],
+  "ADA8200": [
+    [
+      "xlrF",
+      9,
+      50,
+      "MIC IN 1",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      13.6,
+      75,
+      "LINE IN 1",
+      "in",
+      "analog"
+    ],
+    [
+      "xlrF",
+      18.4,
+      50,
+      "MIC IN 2",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      23,
+      75,
+      "LINE IN 2",
+      "in",
+      "analog"
+    ],
+    [
+      "xlrF",
+      27.8,
+      50,
+      "MIC IN 3",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      32.4,
+      75,
+      "LINE IN 3",
+      "in",
+      "analog"
+    ],
+    [
+      "xlrF",
+      37.2,
+      50,
+      "MIC IN 4",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      41.800000000000004,
+      75,
+      "LINE IN 4",
+      "in",
+      "analog"
+    ],
+    [
+      "xlrF",
+      46.4,
+      50,
+      "MIC IN 5",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      51,
+      75,
+      "LINE IN 5",
+      "in",
+      "analog"
+    ],
+    [
+      "xlrF",
+      55.8,
+      50,
+      "MIC IN 6",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      60.4,
+      75,
+      "LINE IN 6",
+      "in",
+      "analog"
+    ],
+    [
+      "xlrF",
+      65.2,
+      50,
+      "MIC IN 7",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      69.8,
+      75,
+      "LINE IN 7",
+      "in",
+      "analog"
+    ],
+    [
+      "xlrF",
+      74.5,
+      50,
+      "MIC IN 8",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      79.1,
+      75,
+      "LINE IN 8",
+      "in",
+      "analog"
+    ]
+  ],
+  "M4250-26G4F-PoE+ (24 bocas)": [
+    [
+      "usbA",
+      7.5,
+      65,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "usbC",
+      13.5,
+      65,
+      "USB-C CONSOLE",
+      "io",
+      "data"
+    ]
+  ],
+  "Discrete 8 Pro Synergy Core": [
+    [
+      "combo",
+      10.15,
+      50.6,
+      "A1 MIC/LINE/HI-Z",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      16.35,
+      50.6,
+      "A2 MIC/LINE/HI-Z",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      89.36,
+      31.8,
+      "HP 1",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      89.26,
+      68.3,
+      "HP 2",
+      "out",
+      "analog"
+    ]
+  ]
+}

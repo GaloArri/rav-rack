@@ -1,0 +1,5504 @@
+{
+  "828": [
+    [
+      "iec",
+      6,
+      55,
+      "AC",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "bnc",
+      11,
+      30,
+      "WORD CLOCK IN",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      11,
+      66,
+      "WORD CLOCK OUT",
+      "out",
+      "wc"
+    ],
+    [
+      "toslink",
+      20.2,
+      30,
+      "OPTICAL B OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      23.2,
+      30,
+      "OPTICAL B IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      26,
+      30,
+      "OPTICAL A OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      29.2,
+      30,
+      "OPTICAL A IN",
+      "in",
+      "adat"
+    ],
+    [
+      "usbC",
+      27,
+      68,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "rca",
+      34.5,
+      30,
+      "S/PDIF IN",
+      "in",
+      "spdif"
+    ],
+    [
+      "rca",
+      34.5,
+      68,
+      "S/PDIF OUT",
+      "out",
+      "spdif"
+    ],
+    [
+      "din",
+      38.5,
+      62,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      43,
+      62,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "jack",
+      47,
+      68,
+      "FOOT SWITCH",
+      "in",
+      "data"
+    ],
+    [
+      "jack",
+      50.5,
+      28,
+      "LINE OUT 9",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      50.5,
+      68,
+      "LINE OUT 10",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      54.3,
+      28,
+      "LINE OUT 7",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      54.3,
+      68,
+      "LINE OUT 8",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      58,
+      28,
+      "LINE OUT 5",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      58,
+      68,
+      "LINE OUT 6",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      61.8,
+      28,
+      "LINE OUT 3",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      61.8,
+      68,
+      "LINE OUT 4",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      66,
+      56,
+      "MAIN OUT R",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      71.5,
+      56,
+      "MAIN OUT L",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      77.8,
+      28,
+      "LINE IN 9",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      77.8,
+      68,
+      "LINE IN 10",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      81.8,
+      28,
+      "LINE IN 7",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      81.8,
+      68,
+      "LINE IN 8",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      85.5,
+      28,
+      "LINE IN 5",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      85.5,
+      68,
+      "LINE IN 6",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      89.5,
+      28,
+      "LINE IN 3",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      89.5,
+      68,
+      "LINE IN 4",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      92.7,
+      28,
+      "INSERT 2 SEND",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      92.7,
+      68,
+      "INSERT 2 RETURN",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      96.5,
+      28,
+      "INSERT 1 SEND",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      96.5,
+      68,
+      "INSERT 1 RETURN",
+      "in",
+      "analog"
+    ]
+  ],
+  "SR-112 Distripalyzer": [
+    [
+      "xlr4",
+      4.6,
+      45,
+      "POWER A",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "xlr4",
+      10.3,
+      45,
+      "POWER B",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "rj45",
+      16.5,
+      70,
+      "ETHERNET",
+      "io",
+      "net"
+    ],
+    [
+      "bnc",
+      26.8,
+      70,
+      "VIDEO REF IN",
+      "in",
+      "video"
+    ],
+    [
+      "xlrF",
+      34.5,
+      62,
+      "TC IN",
+      "in",
+      "ltc"
+    ],
+    [
+      "db25",
+      44,
+      72,
+      "TC OUT 1-8",
+      "out",
+      "ltc"
+    ],
+    [
+      "xlrM",
+      54,
+      52,
+      "TC OUT 9",
+      "out",
+      "ltc"
+    ],
+    [
+      "xlrM",
+      61.5,
+      52,
+      "TC OUT 10",
+      "out",
+      "ltc"
+    ],
+    [
+      "jack",
+      68,
+      66,
+      "TC OUT 11",
+      "out",
+      "ltc"
+    ],
+    [
+      "jack",
+      74.5,
+      66,
+      "TC OUT 12",
+      "out",
+      "ltc"
+    ],
+    [
+      "db9",
+      89,
+      50,
+      "RS-232",
+      "io",
+      "data"
+    ]
+  ],
+  "SR-28 Time Code Distributor": [
+    [
+      "xlr4",
+      5.3,
+      47,
+      "POWER A",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "xlr4",
+      11,
+      47,
+      "POWER B",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "xlrF",
+      24,
+      60,
+      "TC IN A",
+      "in",
+      "ltc"
+    ],
+    [
+      "xlrF",
+      33,
+      60,
+      "TC IN B",
+      "in",
+      "ltc"
+    ],
+    [
+      "db25",
+      52.5,
+      70,
+      "TC OUT 1-8",
+      "out",
+      "ltc"
+    ]
+  ],
+  "DXD-16 Universal Clock": [
+    [
+      "iec",
+      6,
+      55,
+      "POWER A",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "sma",
+      13,
+      70,
+      "ANT GNSS",
+      "in",
+      "gps"
+    ],
+    [
+      "db25",
+      24,
+      70,
+      "TC OUT / 1PPS",
+      "out",
+      "ltc"
+    ],
+    [
+      "rj45",
+      33.5,
+      70,
+      "NETWORK 1",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      36.8,
+      70,
+      "NETWORK 2",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      40,
+      70,
+      "NETWORK 3",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      43.3,
+      70,
+      "NETWORK 4",
+      "io",
+      "net"
+    ],
+    [
+      "bnc",
+      50.3,
+      31,
+      "IN A",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      50.3,
+      68,
+      "IN B",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      57.5,
+      30,
+      "OUT 1",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      57.5,
+      67,
+      "OUT 2",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      61.8,
+      30,
+      "OUT 3",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      61.8,
+      67,
+      "OUT 4",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      67.5,
+      30,
+      "OUT 5",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      67.5,
+      67,
+      "OUT 6",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      71.5,
+      30,
+      "OUT 7",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      71.5,
+      67,
+      "OUT 8",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      77.2,
+      30,
+      "OUT 9",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      77.2,
+      67,
+      "OUT 10",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      81.5,
+      30,
+      "OUT 11",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      81.5,
+      67,
+      "OUT 12",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      87.2,
+      30,
+      "OUT 13",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      87.2,
+      67,
+      "OUT 14",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      91.3,
+      30,
+      "OUT 15",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      91.3,
+      67,
+      "OUT 16",
+      "out",
+      "wc"
+    ],
+    [
+      "xlr4",
+      96.3,
+      55,
+      "POWER B",
+      "pwr",
+      "pwr"
+    ]
+  ],
+  "DXD-8 Universal Clock": [
+    [
+      "sma",
+      19.6,
+      70,
+      "ANT GNSS",
+      "in",
+      "gps"
+    ],
+    [
+      "rj45",
+      42,
+      73,
+      "NETWORK",
+      "io",
+      "net"
+    ],
+    [
+      "bnc",
+      50.3,
+      30,
+      "IN A",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      50.3,
+      68,
+      "IN B",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      59.2,
+      32,
+      "OUT 1",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      59.2,
+      68,
+      "OUT 2",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      65.9,
+      32,
+      "OUT 3",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      65.9,
+      68,
+      "OUT 4",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      72.6,
+      32,
+      "OUT 5",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      72.6,
+      68,
+      "OUT 6",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      79.4,
+      32,
+      "OUT 7",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      79.4,
+      68,
+      "OUT 8",
+      "out",
+      "wc"
+    ],
+    [
+      "xlr4",
+      85.5,
+      48,
+      "PSU A",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "xlr4",
+      91.2,
+      48,
+      "PSU B",
+      "pwr",
+      "pwr"
+    ]
+  ],
+  "DCD-24 Word Clock Distributor": [
+    [
+      "xlr4",
+      4.6,
+      47,
+      "POWER 1",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "xlr4",
+      10.3,
+      47,
+      "POWER 2",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "rj45",
+      17.5,
+      70,
+      "ETHERNET",
+      "io",
+      "net"
+    ],
+    [
+      "bnc",
+      27.5,
+      70,
+      "REF IN",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      34,
+      33,
+      "WC OUT 1",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      34,
+      70,
+      "WC OUT 2",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      39.8,
+      33,
+      "WC OUT 3",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      39.8,
+      70,
+      "WC OUT 4",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      45.4,
+      33,
+      "WC OUT 5",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      45.4,
+      70,
+      "WC OUT 6",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      50.8,
+      33,
+      "WC OUT 7",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      50.8,
+      70,
+      "WC OUT 8",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      56.8,
+      33,
+      "WC OUT 9",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      56.8,
+      70,
+      "WC OUT 10",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      62.3,
+      33,
+      "WC OUT 11",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      62.3,
+      70,
+      "WC OUT 12",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      67.8,
+      33,
+      "WC OUT 13",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      67.8,
+      70,
+      "WC OUT 14",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      73.3,
+      33,
+      "WC OUT 15",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      73.3,
+      70,
+      "WC OUT 16",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      78.9,
+      33,
+      "WC OUT 17",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      78.9,
+      70,
+      "WC OUT 18",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      84.4,
+      33,
+      "WC OUT 19",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      84.4,
+      70,
+      "WC OUT 20",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      89.8,
+      33,
+      "WC OUT 21",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      89.8,
+      70,
+      "WC OUT 22",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      95.4,
+      33,
+      "WC OUT 23",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      95.4,
+      70,
+      "WC OUT 24",
+      "out",
+      "wc"
+    ]
+  ],
+  "DCD-8 Distripalyzer (discontinuado)": [
+    [
+      "xlr4",
+      6,
+      58,
+      "POWER",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "fw",
+      11.5,
+      66,
+      "1394 IN",
+      "io",
+      "data"
+    ],
+    [
+      "fw",
+      15,
+      66,
+      "1394 OUT",
+      "io",
+      "data"
+    ],
+    [
+      "toslink",
+      19.3,
+      70,
+      "OPTICAL IN",
+      "in",
+      "spdif"
+    ],
+    [
+      "toslink",
+      23.3,
+      70,
+      "OPTICAL OUT",
+      "out",
+      "spdif"
+    ],
+    [
+      "rca",
+      27,
+      67,
+      "S/PDIF IN",
+      "in",
+      "spdif"
+    ],
+    [
+      "rca",
+      30.2,
+      67,
+      "S/PDIF OUT",
+      "out",
+      "spdif"
+    ],
+    [
+      "xlrF",
+      35.8,
+      52,
+      "AES IN 1",
+      "in",
+      "aes"
+    ],
+    [
+      "xlrF",
+      41.8,
+      52,
+      "AES IN 2",
+      "in",
+      "aes"
+    ],
+    [
+      "xlrM",
+      47.5,
+      52,
+      "AES OUT 1",
+      "out",
+      "aes"
+    ],
+    [
+      "xlrM",
+      53.3,
+      52,
+      "AES OUT 2",
+      "out",
+      "aes"
+    ],
+    [
+      "bnc",
+      59.7,
+      32,
+      "VIDEO REF IN",
+      "in",
+      "video"
+    ],
+    [
+      "bnc",
+      59.7,
+      68,
+      "VIDEO REF THRU",
+      "out",
+      "video"
+    ],
+    [
+      "bnc",
+      65.5,
+      32,
+      "WC IN 1",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      65.5,
+      68,
+      "WC IN 2",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      71.3,
+      32,
+      "WC OUT 1",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      71.3,
+      68,
+      "WC OUT 2",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      75.6,
+      32,
+      "WC OUT 3",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      75.6,
+      68,
+      "WC OUT 4",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      80.1,
+      32,
+      "WC OUT 5",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      80.1,
+      68,
+      "WC OUT 6",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      84.5,
+      32,
+      "WC OUT 7",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      84.5,
+      68,
+      "WC OUT 8",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      91,
+      32,
+      "HD 1",
+      "out",
+      "video"
+    ],
+    [
+      "bnc",
+      91,
+      68,
+      "HD 2",
+      "out",
+      "video"
+    ],
+    [
+      "bnc",
+      95.5,
+      32,
+      "SD 1",
+      "out",
+      "video"
+    ],
+    [
+      "bnc",
+      95.5,
+      68,
+      "SD 2",
+      "out",
+      "video"
+    ]
+  ],
+  "uTrack24": [
+    [
+      "db25",
+      27.5,
+      22,
+      "OUT 17-24",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      41.5,
+      22,
+      "OUT 9-16",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      55.5,
+      22,
+      "OUT 1-8",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      27.5,
+      70,
+      "IN 17-24",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      41.5,
+      70,
+      "IN 9-16",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      55.5,
+      70,
+      "IN 1-8",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      66.5,
+      33,
+      "AUX 1",
+      "io",
+      "analog"
+    ],
+    [
+      "jack",
+      66.5,
+      67,
+      "AUX 2",
+      "io",
+      "analog"
+    ],
+    [
+      "rca",
+      70.5,
+      33,
+      "RCA 1",
+      "io",
+      "spdif"
+    ],
+    [
+      "rca",
+      70.5,
+      67,
+      "RCA 2",
+      "io",
+      "spdif"
+    ],
+    [
+      "din",
+      75,
+      33,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      75,
+      67,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "xlr4",
+      79.3,
+      60,
+      "POWER",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "usbB",
+      88.3,
+      48,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "rj45",
+      93.5,
+      48,
+      "ETHERNET",
+      "io",
+      "net"
+    ],
+    [
+      "dc",
+      97.5,
+      33,
+      "DC IN",
+      "pwr",
+      "pwr"
+    ]
+  ],
+  "Fireface UFX III": [
+    [
+      "iec",
+      8,
+      52,
+      "AC",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "din",
+      20,
+      60,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      24.7,
+      60,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "toslink",
+      30,
+      31,
+      "ADAT 2 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      33.2,
+      31,
+      "ADAT 2 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      36.3,
+      31,
+      "ADAT 1 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      39.4,
+      31,
+      "ADAT 1 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "usbB",
+      31.5,
+      70,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "usbA",
+      37,
+      73,
+      "REMOTE",
+      "io",
+      "data"
+    ],
+    [
+      "bnc",
+      42.1,
+      66,
+      "WORD OUT",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      45.2,
+      66,
+      "WORD IN",
+      "in",
+      "wc"
+    ],
+    [
+      "xlrM",
+      51.2,
+      55,
+      "AES OUT",
+      "out",
+      "aes"
+    ],
+    [
+      "xlrF",
+      57,
+      55,
+      "AES IN",
+      "in",
+      "aes"
+    ],
+    [
+      "sc",
+      42.6,
+      31,
+      "MADI OUT",
+      "out",
+      "madi"
+    ],
+    [
+      "sc",
+      45.6,
+      31,
+      "MADI IN",
+      "in",
+      "madi"
+    ],
+    [
+      "jack",
+      62.7,
+      35,
+      "LINE OUT 7",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      62.7,
+      67,
+      "LINE OUT 8",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      66.4,
+      35,
+      "LINE OUT 5",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      66.4,
+      67,
+      "LINE OUT 6",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      70.1,
+      35,
+      "LINE OUT 3",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      70.1,
+      67,
+      "LINE OUT 4",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      74.8,
+      55,
+      "LINE OUT 2",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      80.5,
+      55,
+      "LINE OUT 1",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      86,
+      35,
+      "LINE IN 7",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      86,
+      67,
+      "LINE IN 8",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      89.8,
+      35,
+      "LINE IN 5",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      89.8,
+      67,
+      "LINE IN 6",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      93.5,
+      35,
+      "LINE IN 3",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      93.5,
+      67,
+      "LINE IN 4",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      97.2,
+      35,
+      "LINE IN 1",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      97.2,
+      67,
+      "LINE IN 2",
+      "in",
+      "analog"
+    ]
+  ],
+  "Fireface UFX II": [
+    [
+      "iec",
+      8,
+      52,
+      "AC",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "din",
+      25.2,
+      60,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      29.8,
+      60,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "toslink",
+      35.7,
+      31,
+      "ADAT 2 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      39.1,
+      31,
+      "ADAT 2 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      42.1,
+      31,
+      "ADAT 1 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      45,
+      31,
+      "ADAT 1 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "usbB",
+      34,
+      73,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "usbA",
+      37.6,
+      68,
+      "REMOTE",
+      "io",
+      "data"
+    ],
+    [
+      "bnc",
+      41.6,
+      66,
+      "WORD OUT",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      45,
+      66,
+      "WORD IN",
+      "in",
+      "wc"
+    ],
+    [
+      "xlrM",
+      51.2,
+      55,
+      "AES OUT",
+      "out",
+      "aes"
+    ],
+    [
+      "xlrF",
+      57,
+      55,
+      "AES IN",
+      "in",
+      "aes"
+    ],
+    [
+      "jack",
+      62.7,
+      35,
+      "LINE OUT 7",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      62.7,
+      67,
+      "LINE OUT 8",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      66.4,
+      35,
+      "LINE OUT 5",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      66.4,
+      67,
+      "LINE OUT 6",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      70.1,
+      35,
+      "LINE OUT 3",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      70.1,
+      67,
+      "LINE OUT 4",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      74.8,
+      55,
+      "LINE OUT 2",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      80.5,
+      55,
+      "LINE OUT 1",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      86,
+      35,
+      "LINE IN 7",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      86,
+      67,
+      "LINE IN 8",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      89.8,
+      35,
+      "LINE IN 5",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      89.8,
+      67,
+      "LINE IN 6",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      93.5,
+      35,
+      "LINE IN 3",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      93.5,
+      67,
+      "LINE IN 4",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      97.2,
+      35,
+      "LINE IN 1",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      97.2,
+      67,
+      "LINE IN 2",
+      "in",
+      "analog"
+    ]
+  ],
+  "Fireface 802 FS": [
+    [
+      "iec",
+      8,
+      55,
+      "AC",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "din",
+      18.3,
+      62,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      23.3,
+      62,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "usbB",
+      30.3,
+      70,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "usbA",
+      33.7,
+      70,
+      "REMOTE",
+      "io",
+      "data"
+    ],
+    [
+      "toslink",
+      32.5,
+      35,
+      "ADAT 2 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      35.7,
+      35,
+      "ADAT 2 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      38.5,
+      35,
+      "ADAT 1 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      41.7,
+      35,
+      "ADAT 1 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "bnc",
+      37.5,
+      67,
+      "WORD OUT",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      41.3,
+      67,
+      "WORD IN",
+      "in",
+      "wc"
+    ],
+    [
+      "xlrM",
+      53.5,
+      55,
+      "AES OUT",
+      "out",
+      "aes"
+    ],
+    [
+      "xlrF",
+      59.3,
+      55,
+      "AES IN",
+      "in",
+      "aes"
+    ],
+    [
+      "jack",
+      67,
+      35,
+      "LINE OUT 7",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      67,
+      68,
+      "LINE OUT 8",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      70.5,
+      35,
+      "LINE OUT 5",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      70.5,
+      68,
+      "LINE OUT 6",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      74.3,
+      35,
+      "LINE OUT 3",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      74.3,
+      68,
+      "LINE OUT 4",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      78,
+      35,
+      "LINE OUT 1",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      78,
+      68,
+      "LINE OUT 2",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      84,
+      35,
+      "LINE IN 7",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      84,
+      68,
+      "LINE IN 8",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      87.6,
+      35,
+      "LINE IN 5",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      87.6,
+      68,
+      "LINE IN 6",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      91.2,
+      35,
+      "LINE IN 3",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      91.2,
+      68,
+      "LINE IN 4",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      94.8,
+      35,
+      "LINE IN 1",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      94.8,
+      68,
+      "LINE IN 2",
+      "in",
+      "analog"
+    ]
+  ],
+  "M-1620 Pro": [
+    [
+      "db25",
+      10.5,
+      72,
+      "LINE OUT 9-16",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      25.5,
+      72,
+      "LINE OUT 1-8",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      40.5,
+      72,
+      "LINE IN 9-16",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      54.5,
+      72,
+      "LINE IN 1-8",
+      "in",
+      "analog"
+    ],
+    [
+      "bnc",
+      31,
+      35,
+      "WORD OUT",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      35.6,
+      35,
+      "WORD IN",
+      "in",
+      "wc"
+    ],
+    [
+      "toslink",
+      41.5,
+      35,
+      "ADAT OUT 4",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      45.2,
+      35,
+      "ADAT OUT 3",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      48.8,
+      35,
+      "ADAT OUT 2",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      52.2,
+      35,
+      "ADAT OUT 1",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      57.2,
+      35,
+      "ADAT IN 4",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      60.6,
+      35,
+      "ADAT IN 3",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      64.2,
+      35,
+      "ADAT IN 2",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      67.6,
+      35,
+      "ADAT IN 1",
+      "in",
+      "adat"
+    ],
+    [
+      "rj45",
+      64.8,
+      68,
+      "NETWORK SEC",
+      "io",
+      "avb"
+    ],
+    [
+      "rj45",
+      69.5,
+      68,
+      "NETWORK PRI",
+      "io",
+      "avb"
+    ],
+    [
+      "bnc",
+      73.5,
+      30,
+      "MADI OUT",
+      "out",
+      "madi"
+    ],
+    [
+      "bnc",
+      78.5,
+      30,
+      "MADI IN",
+      "in",
+      "madi"
+    ],
+    [
+      "sfp",
+      74.5,
+      70,
+      "MADI SFP",
+      "io",
+      "madi"
+    ],
+    [
+      "usbB",
+      78.5,
+      70,
+      "REMOTE",
+      "io",
+      "usb"
+    ],
+    [
+      "dc",
+      83.8,
+      70,
+      "DC 12V",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "iec",
+      93.5,
+      63,
+      "AC",
+      "pwr",
+      "pwr"
+    ]
+  ],
+  "M-32 AD Pro II": [
+    [
+      "db25",
+      10.3,
+      70,
+      "LINE IN 25-32",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      25,
+      70,
+      "LINE IN 17-24",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      40,
+      70,
+      "LINE IN 9-16",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      55,
+      70,
+      "LINE IN 1-8",
+      "in",
+      "analog"
+    ],
+    [
+      "bnc",
+      57.3,
+      22,
+      "WORD OUT",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      61.8,
+      22,
+      "WORD IN",
+      "in",
+      "wc"
+    ],
+    [
+      "din",
+      66.5,
+      22,
+      "MIDI",
+      "io",
+      "midi"
+    ],
+    [
+      "bnc",
+      72.8,
+      22,
+      "MADI OUT",
+      "out",
+      "madi"
+    ],
+    [
+      "bnc",
+      77.3,
+      22,
+      "MADI IN",
+      "in",
+      "madi"
+    ],
+    [
+      "rj45",
+      64.8,
+      68,
+      "NET SEC",
+      "io",
+      "avb"
+    ],
+    [
+      "rj45",
+      68.5,
+      68,
+      "NET PRI",
+      "io",
+      "avb"
+    ],
+    [
+      "sfp",
+      73.5,
+      70,
+      "MADI SFP",
+      "io",
+      "madi"
+    ],
+    [
+      "usbB",
+      78.3,
+      70,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "iec",
+      86.5,
+      50,
+      "PSU 2",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "iec",
+      92,
+      50,
+      "PSU 1",
+      "pwr",
+      "pwr"
+    ]
+  ],
+  "12Mic": [
+    [
+      "ethercon",
+      9.5,
+      60,
+      "NET SEC",
+      "io",
+      "avb"
+    ],
+    [
+      "ethercon",
+      16,
+      60,
+      "NET PRI",
+      "io",
+      "avb"
+    ],
+    [
+      "usbB",
+      20.3,
+      72,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "sfp",
+      24.2,
+      72,
+      "MADI SFP",
+      "io",
+      "madi"
+    ],
+    [
+      "bnc",
+      29,
+      70,
+      "MADI IN",
+      "in",
+      "madi"
+    ],
+    [
+      "bnc",
+      33,
+      70,
+      "MADI OUT",
+      "out",
+      "madi"
+    ],
+    [
+      "bnc",
+      37.5,
+      70,
+      "WORD IN",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      41.6,
+      70,
+      "WORD OUT",
+      "out",
+      "wc"
+    ],
+    [
+      "toslink",
+      46,
+      73,
+      "ADAT OUT 3",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      49.9,
+      73,
+      "ADAT OUT 2",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      53.3,
+      73,
+      "ADAT OUT 1",
+      "out",
+      "adat"
+    ],
+    [
+      "dc",
+      67,
+      72,
+      "DC 12V",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "iec",
+      92.5,
+      55,
+      "AC",
+      "pwr",
+      "pwr"
+    ]
+  ],
+  "OctaMic XTC": [
+    [
+      "iec",
+      8,
+      47,
+      "AC",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "din",
+      18,
+      52,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      22.7,
+      52,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "sc",
+      27,
+      25,
+      "MADI OUT",
+      "out",
+      "madi"
+    ],
+    [
+      "sc",
+      30.3,
+      25,
+      "MADI IN",
+      "in",
+      "madi"
+    ],
+    [
+      "usbB",
+      27,
+      63,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "db25",
+      35.5,
+      67,
+      "AES/EBU I/O",
+      "io",
+      "aes"
+    ],
+    [
+      "bnc",
+      36.6,
+      25,
+      "WORD OUT",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      40.8,
+      25,
+      "WORD IN",
+      "in",
+      "wc"
+    ],
+    [
+      "toslink",
+      45.5,
+      27,
+      "ADAT IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      42.7,
+      70,
+      "ADAT OUT 2",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      46.2,
+      70,
+      "ADAT OUT 1",
+      "out",
+      "adat"
+    ],
+    [
+      "combo",
+      52.5,
+      50,
+      "MIC/LINE IN 8",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      58.6,
+      50,
+      "MIC/LINE IN 7",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      64.6,
+      50,
+      "MIC/LINE IN 6",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      70.7,
+      50,
+      "MIC/LINE IN 5",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      76.8,
+      50,
+      "MIC/LINE IN 4",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      82.8,
+      50,
+      "MIC/LINE IN 3",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      88.8,
+      50,
+      "MIC/LINE IN 2",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      94.8,
+      50,
+      "MIC/LINE IN 1",
+      "in",
+      "analog"
+    ]
+  ],
+  "M-32 AD": [
+    [
+      "db25",
+      19.5,
+      22,
+      "LINE IN 9-16",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      19.5,
+      47,
+      "LINE IN 25-32",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      94.5,
+      22,
+      "LINE IN 1-8",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      94.5,
+      47,
+      "LINE IN 17-24",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      28,
+      22,
+      "LINE IN 16",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      28,
+      47,
+      "LINE IN 32",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      31.85,
+      22,
+      "LINE IN 15",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      31.85,
+      47,
+      "LINE IN 31",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      35.71,
+      22,
+      "LINE IN 14",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      35.71,
+      47,
+      "LINE IN 30",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      39.56,
+      22,
+      "LINE IN 13",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      39.56,
+      47,
+      "LINE IN 29",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      43.41,
+      22,
+      "LINE IN 12",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      43.41,
+      47,
+      "LINE IN 28",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      47.27,
+      22,
+      "LINE IN 11",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      47.27,
+      47,
+      "LINE IN 27",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      51.12,
+      22,
+      "LINE IN 10",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      51.12,
+      47,
+      "LINE IN 26",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      54.97,
+      22,
+      "LINE IN 9",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      54.97,
+      47,
+      "LINE IN 25",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      58.82,
+      22,
+      "LINE IN 8",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      58.82,
+      47,
+      "LINE IN 24",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      62.68,
+      22,
+      "LINE IN 7",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      62.68,
+      47,
+      "LINE IN 23",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      66.53,
+      22,
+      "LINE IN 6",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      66.53,
+      47,
+      "LINE IN 22",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      70.38,
+      22,
+      "LINE IN 5",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      70.38,
+      47,
+      "LINE IN 21",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      74.24,
+      22,
+      "LINE IN 4",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      74.24,
+      47,
+      "LINE IN 20",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      78.09,
+      22,
+      "LINE IN 3",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      78.09,
+      47,
+      "LINE IN 19",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      81.94,
+      22,
+      "LINE IN 2",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      81.94,
+      47,
+      "LINE IN 18",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      85.8,
+      22,
+      "LINE IN 1",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      85.8,
+      47,
+      "LINE IN 17",
+      "in",
+      "analog"
+    ],
+    [
+      "iec",
+      8,
+      85,
+      "AC",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "din",
+      22.5,
+      82,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      27.7,
+      82,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "sc",
+      35.8,
+      85,
+      "MADI OUT",
+      "out",
+      "madi"
+    ],
+    [
+      "sc",
+      39,
+      85,
+      "MADI IN",
+      "in",
+      "madi"
+    ],
+    [
+      "bnc",
+      45.3,
+      85,
+      "MADI COAX OUT",
+      "out",
+      "madi"
+    ],
+    [
+      "bnc",
+      51.3,
+      85,
+      "MADI COAX IN",
+      "in",
+      "madi"
+    ],
+    [
+      "toslink",
+      59,
+      85,
+      "ADAT OUT 4",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      62.7,
+      85,
+      "ADAT OUT 3",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      66.7,
+      85,
+      "ADAT OUT 2",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      70.5,
+      85,
+      "ADAT OUT 1",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      75.3,
+      85,
+      "ADAT SYNC IN",
+      "in",
+      "adat"
+    ],
+    [
+      "bnc",
+      82,
+      85,
+      "WORD OUT",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      88,
+      85,
+      "WORD IN",
+      "in",
+      "wc"
+    ]
+  ],
+  "M-32 DA": [
+    [
+      "db25",
+      19.5,
+      22,
+      "LINE OUT 9-16",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      19.5,
+      47,
+      "LINE OUT 25-32",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      94.5,
+      22,
+      "LINE OUT 1-8",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      94.5,
+      47,
+      "LINE OUT 17-24",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      28,
+      22,
+      "LINE OUT 16",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      28,
+      47,
+      "LINE OUT 32",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      31.85,
+      22,
+      "LINE OUT 15",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      31.85,
+      47,
+      "LINE OUT 31",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      35.71,
+      22,
+      "LINE OUT 14",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      35.71,
+      47,
+      "LINE OUT 30",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      39.56,
+      22,
+      "LINE OUT 13",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      39.56,
+      47,
+      "LINE OUT 29",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      43.41,
+      22,
+      "LINE OUT 12",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      43.41,
+      47,
+      "LINE OUT 28",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      47.27,
+      22,
+      "LINE OUT 11",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      47.27,
+      47,
+      "LINE OUT 27",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      51.12,
+      22,
+      "LINE OUT 10",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      51.12,
+      47,
+      "LINE OUT 26",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      54.97,
+      22,
+      "LINE OUT 9",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      54.97,
+      47,
+      "LINE OUT 25",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      58.82,
+      22,
+      "LINE OUT 8",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      58.82,
+      47,
+      "LINE OUT 24",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      62.68,
+      22,
+      "LINE OUT 7",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      62.68,
+      47,
+      "LINE OUT 23",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      66.53,
+      22,
+      "LINE OUT 6",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      66.53,
+      47,
+      "LINE OUT 22",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      70.38,
+      22,
+      "LINE OUT 5",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      70.38,
+      47,
+      "LINE OUT 21",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      74.24,
+      22,
+      "LINE OUT 4",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      74.24,
+      47,
+      "LINE OUT 20",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      78.09,
+      22,
+      "LINE OUT 3",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      78.09,
+      47,
+      "LINE OUT 19",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      81.94,
+      22,
+      "LINE OUT 2",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      81.94,
+      47,
+      "LINE OUT 18",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      85.8,
+      22,
+      "LINE OUT 1",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      85.8,
+      47,
+      "LINE OUT 17",
+      "out",
+      "analog"
+    ],
+    [
+      "iec",
+      8,
+      85,
+      "AC",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "din",
+      22.5,
+      82,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      27.7,
+      82,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "sc",
+      35.8,
+      85,
+      "MADI OUT",
+      "out",
+      "madi"
+    ],
+    [
+      "sc",
+      39,
+      85,
+      "MADI IN",
+      "in",
+      "madi"
+    ],
+    [
+      "bnc",
+      45.3,
+      85,
+      "MADI COAX OUT",
+      "out",
+      "madi"
+    ],
+    [
+      "bnc",
+      51.3,
+      85,
+      "MADI COAX IN",
+      "in",
+      "madi"
+    ],
+    [
+      "toslink",
+      59,
+      85,
+      "ADAT IN 4",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      62.7,
+      85,
+      "ADAT IN 3",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      66.7,
+      85,
+      "ADAT IN 2",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      70.5,
+      85,
+      "ADAT IN 1",
+      "in",
+      "adat"
+    ],
+    [
+      "bnc",
+      82,
+      85,
+      "WORD OUT",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      88,
+      85,
+      "WORD IN",
+      "in",
+      "wc"
+    ]
+  ],
+  "MADIface XT II": [
+    [
+      "dc",
+      11,
+      30,
+      "DC 12V",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "usbB",
+      14,
+      72,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "usbA",
+      29.5,
+      75,
+      "REMOTE",
+      "io",
+      "data"
+    ],
+    [
+      "sc",
+      27.8,
+      30,
+      "MADI 2 OUT",
+      "out",
+      "madi"
+    ],
+    [
+      "sc",
+      32.7,
+      30,
+      "MADI 2 IN",
+      "in",
+      "madi"
+    ],
+    [
+      "sc",
+      40,
+      30,
+      "MADI 1 OUT",
+      "out",
+      "madi"
+    ],
+    [
+      "sc",
+      44.8,
+      30,
+      "MADI 1 IN",
+      "in",
+      "madi"
+    ],
+    [
+      "bnc",
+      36.2,
+      67,
+      "MADI 3 OUT",
+      "out",
+      "madi"
+    ],
+    [
+      "bnc",
+      43.8,
+      67,
+      "MADI 3 IN",
+      "in",
+      "madi"
+    ],
+    [
+      "db9",
+      59.3,
+      30,
+      "MIDI / AES",
+      "io",
+      "aes"
+    ],
+    [
+      "bnc",
+      55.4,
+      67,
+      "WORD OUT",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      63.5,
+      67,
+      "WORD IN",
+      "in",
+      "wc"
+    ],
+    [
+      "xlrM",
+      75.5,
+      62,
+      "ANALOG OUT 2",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      89.3,
+      62,
+      "ANALOG OUT 1",
+      "out",
+      "analog"
+    ]
+  ],
+  "Fireface UCX II": [
+    [
+      "db9",
+      11,
+      18,
+      "AES / SPDIF",
+      "io",
+      "aes"
+    ],
+    [
+      "toslink",
+      21.8,
+      20,
+      "ADAT OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      26.3,
+      20,
+      "ADAT IN",
+      "in",
+      "adat"
+    ],
+    [
+      "dc",
+      6.5,
+      65,
+      "DC",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "usbB",
+      13,
+      67,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "usbA",
+      19,
+      67,
+      "DURec",
+      "io",
+      "usb"
+    ],
+    [
+      "bnc",
+      26.5,
+      58,
+      "WORD",
+      "io",
+      "wc"
+    ],
+    [
+      "din",
+      37,
+      58,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      46.5,
+      58,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "jack",
+      60,
+      22,
+      "LINE OUT 5",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      67.5,
+      22,
+      "LINE OUT 3",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      75.5,
+      22,
+      "LINE OUT 1",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      60,
+      62,
+      "LINE OUT 6",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      67.5,
+      62,
+      "LINE OUT 4",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      75.5,
+      62,
+      "LINE OUT 2",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      84.5,
+      22,
+      "LINE IN 7",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      92,
+      22,
+      "LINE IN 5",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      84.5,
+      62,
+      "LINE IN 8",
+      "in",
+      "analog"
+    ],
+    [
+      "jack",
+      92,
+      62,
+      "LINE IN 6",
+      "in",
+      "analog"
+    ]
+  ],
+  "ADI-2 Pro EX": [
+    [
+      "dc",
+      6.5,
+      65,
+      "DC",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "jack",
+      14.3,
+      55,
+      "TRIG OUT",
+      "out",
+      "data"
+    ],
+    [
+      "usbC",
+      14.3,
+      77,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "toslink",
+      24.5,
+      22,
+      "SPDIF OUT",
+      "out",
+      "spdif"
+    ],
+    [
+      "toslink",
+      32,
+      22,
+      "SPDIF IN",
+      "in",
+      "spdif"
+    ],
+    [
+      "db9",
+      27.5,
+      67,
+      "DIGITAL I/O",
+      "io",
+      "aes"
+    ],
+    [
+      "xlrM",
+      44.5,
+      50,
+      "MAIN OUT R",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      57,
+      50,
+      "MAIN OUT L",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      67.7,
+      23,
+      "OUT L",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      67.7,
+      62,
+      "OUT R",
+      "out",
+      "analog"
+    ],
+    [
+      "combo",
+      77.5,
+      50,
+      "IN R",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      90.5,
+      50,
+      "IN L",
+      "in",
+      "analog"
+    ]
+  ],
+  "VERTOpro 32": [
+    [
+      "dc",
+      4,
+      63,
+      "POWER 12V",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "usbC",
+      7.5,
+      80,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "sfp",
+      16.5,
+      75,
+      "MADI SFP 1",
+      "io",
+      "madi"
+    ],
+    [
+      "sfp",
+      22.5,
+      75,
+      "MADI SFP 2",
+      "io",
+      "madi"
+    ],
+    [
+      "rj45",
+      31,
+      68,
+      "DANTE PRI",
+      "io",
+      "dante"
+    ],
+    [
+      "rj45",
+      37.5,
+      68,
+      "DANTE SEC",
+      "io",
+      "dante"
+    ],
+    [
+      "jack",
+      90.3,
+      80,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "jack",
+      94.5,
+      80,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "toslink",
+      43.5,
+      77,
+      "ADAT 1 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      49.5,
+      77,
+      "ADAT 1 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      55.3,
+      77,
+      "ADAT 2 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      61.5,
+      77,
+      "ADAT 2 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      67.3,
+      77,
+      "ADAT 3 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      73.3,
+      77,
+      "ADAT 3 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      79.2,
+      77,
+      "ADAT 4 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      85.2,
+      77,
+      "ADAT 4 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "bnc",
+      60.5,
+      25,
+      "WORDCLK IN",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      71.5,
+      25,
+      "WORDCLK OUT",
+      "out",
+      "wc"
+    ]
+  ],
+  "VERTOpro 64": [
+    [
+      "dc",
+      4,
+      63,
+      "POWER 12V",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "usbC",
+      7.5,
+      80,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "sfp",
+      16.5,
+      75,
+      "MADI SFP 1",
+      "io",
+      "madi"
+    ],
+    [
+      "sfp",
+      22.5,
+      75,
+      "MADI SFP 2",
+      "io",
+      "madi"
+    ],
+    [
+      "rj45",
+      31,
+      68,
+      "DANTE PRI",
+      "io",
+      "dante"
+    ],
+    [
+      "rj45",
+      37.5,
+      68,
+      "DANTE SEC",
+      "io",
+      "dante"
+    ],
+    [
+      "jack",
+      90.3,
+      80,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "jack",
+      94.5,
+      80,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "toslink",
+      43.5,
+      77,
+      "ADAT 1 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      49.5,
+      77,
+      "ADAT 1 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      55.3,
+      77,
+      "ADAT 2 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      61.5,
+      77,
+      "ADAT 2 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      67.3,
+      77,
+      "ADAT 3 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      73.3,
+      77,
+      "ADAT 3 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      79.2,
+      77,
+      "ADAT 4 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      85.2,
+      77,
+      "ADAT 4 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      43.5,
+      27,
+      "ADAT 5 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      49.5,
+      27,
+      "ADAT 5 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      55.3,
+      27,
+      "ADAT 6 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      61.5,
+      27,
+      "ADAT 6 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      67.3,
+      27,
+      "ADAT 7 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      73.3,
+      27,
+      "ADAT 7 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      79.2,
+      27,
+      "ADAT 8 IN",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      85.2,
+      27,
+      "ADAT 8 OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "bnc",
+      37,
+      24,
+      "WORDCLK IN",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      94,
+      24,
+      "WORDCLK OUT",
+      "out",
+      "wc"
+    ]
+  ],
+  "VERTOpro MX": [
+    [
+      "dc",
+      4,
+      63,
+      "POWER 12V",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "usbC",
+      7.5,
+      80,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "sfp",
+      16.5,
+      75,
+      "MADI SFP 1",
+      "io",
+      "madi"
+    ],
+    [
+      "sfp",
+      22.5,
+      75,
+      "MADI SFP 2",
+      "io",
+      "madi"
+    ],
+    [
+      "rj45",
+      31,
+      68,
+      "DANTE PRI",
+      "io",
+      "dante"
+    ],
+    [
+      "rj45",
+      37.5,
+      68,
+      "DANTE SEC",
+      "io",
+      "dante"
+    ],
+    [
+      "jack",
+      90.3,
+      80,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "jack",
+      94.5,
+      80,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "bnc",
+      60.5,
+      70,
+      "WORDCLK IN",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      71.5,
+      70,
+      "WORDCLK OUT",
+      "out",
+      "wc"
+    ]
+  ],
+  "PlayAUDIO1U": [
+    [
+      "iec",
+      6.8,
+      48,
+      "AC",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "xlrM",
+      20.8,
+      45,
+      "OUT 1",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      26.7,
+      45,
+      "OUT 2",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      32.7,
+      45,
+      "OUT 3",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      38.6,
+      45,
+      "OUT 4",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      44.6,
+      45,
+      "OUT 5",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      50.6,
+      45,
+      "OUT 6",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      56.8,
+      45,
+      "OUT 7",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      62.7,
+      45,
+      "OUT 8",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      68.7,
+      45,
+      "OUT 9",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      74.6,
+      45,
+      "OUT 10",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      80.6,
+      45,
+      "OUT 11",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      86.5,
+      45,
+      "OUT 12",
+      "out",
+      "analog"
+    ],
+    [
+      "rj45",
+      95.8,
+      60,
+      "RTP-MIDI",
+      "io",
+      "net"
+    ]
+  ],
+  "mioXL": [
+    [
+      "rj45",
+      5.5,
+      60,
+      "RTP-MIDI",
+      "io",
+      "net"
+    ],
+    [
+      "usbA",
+      11,
+      60,
+      "USB HOST 1",
+      "io",
+      "usb"
+    ],
+    [
+      "usbA",
+      13.6,
+      60,
+      "USB HOST 2",
+      "io",
+      "usb"
+    ],
+    [
+      "usbA",
+      16.2,
+      60,
+      "USB HOST 3",
+      "io",
+      "usb"
+    ],
+    [
+      "usbA",
+      18.7,
+      60,
+      "USB HOST 4",
+      "io",
+      "usb"
+    ],
+    [
+      "usbA",
+      21.2,
+      60,
+      "USB HOST 5",
+      "io",
+      "usb"
+    ],
+    [
+      "usbA",
+      23.7,
+      60,
+      "USB HOST 6",
+      "io",
+      "usb"
+    ],
+    [
+      "din",
+      31,
+      57,
+      "DIN 1 IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      36,
+      57,
+      "DIN 1 OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      42,
+      57,
+      "DIN 2 IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      47,
+      57,
+      "DIN 2 OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      52.7,
+      57,
+      "DIN 3 IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      57.6,
+      57,
+      "DIN 3 OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      63.6,
+      57,
+      "DIN 4 IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      68.6,
+      57,
+      "DIN 4 OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      74.6,
+      57,
+      "DIN 5 IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      79.5,
+      57,
+      "DIN 5 OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "din",
+      85.6,
+      57,
+      "DIN 6 IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      90.5,
+      57,
+      "DIN 6 OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "dc",
+      97,
+      48,
+      "DC IN",
+      "pwr",
+      "pwr"
+    ]
+  ],
+  "ADA8200": [
+    [
+      "iec",
+      8,
+      50,
+      "AC",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "toslink",
+      22.5,
+      65,
+      "ADAT OUT",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      27.5,
+      65,
+      "ADAT IN",
+      "in",
+      "adat"
+    ],
+    [
+      "bnc",
+      32,
+      60,
+      "WORD CLOCK",
+      "io",
+      "wc"
+    ],
+    [
+      "xlrM",
+      45,
+      57,
+      "LINE OUT 8",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      52,
+      57,
+      "LINE OUT 7",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      59,
+      57,
+      "LINE OUT 6",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      66,
+      57,
+      "LINE OUT 5",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      73,
+      57,
+      "LINE OUT 4",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      80,
+      57,
+      "LINE OUT 3",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      87.2,
+      57,
+      "LINE OUT 2",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      94.2,
+      57,
+      "LINE OUT 1",
+      "out",
+      "analog"
+    ]
+  ],
+  "M4250-26G4F-PoE+ (24 bocas)": [
+    [
+      "rj45",
+      10,
+      57,
+      "OOB",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      14.5,
+      57,
+      "CONSOLE",
+      "io",
+      "data"
+    ],
+    [
+      "usbC",
+      17,
+      72,
+      "USB-C",
+      "io",
+      "usb"
+    ],
+    [
+      "rj45",
+      19.3,
+      38,
+      "PUERTO 1",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      19.3,
+      62,
+      "PUERTO 2",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      22.4,
+      38,
+      "PUERTO 3",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      22.4,
+      62,
+      "PUERTO 4",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      25.6,
+      38,
+      "PUERTO 5",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      25.6,
+      62,
+      "PUERTO 6",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      28.8,
+      38,
+      "PUERTO 7",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      28.8,
+      62,
+      "PUERTO 8",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      32,
+      38,
+      "PUERTO 9",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      32,
+      62,
+      "PUERTO 10",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      35.3,
+      38,
+      "PUERTO 11",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      35.3,
+      62,
+      "PUERTO 12",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      39.7,
+      38,
+      "PUERTO 13",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      39.7,
+      62,
+      "PUERTO 14",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      42.9,
+      38,
+      "PUERTO 15",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      42.9,
+      62,
+      "PUERTO 16",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      46.1,
+      38,
+      "PUERTO 17",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      46.1,
+      62,
+      "PUERTO 18",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      49.3,
+      38,
+      "PUERTO 19",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      49.3,
+      62,
+      "PUERTO 20",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      52.5,
+      38,
+      "PUERTO 21",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      52.5,
+      62,
+      "PUERTO 22",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      55.7,
+      38,
+      "PUERTO 23",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      55.7,
+      62,
+      "PUERTO 24",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      60.1,
+      38,
+      "PUERTO 25",
+      "io",
+      "net"
+    ],
+    [
+      "rj45",
+      60.1,
+      62,
+      "PUERTO 26",
+      "io",
+      "net"
+    ],
+    [
+      "sfp",
+      64.6,
+      38,
+      "SFP 27",
+      "io",
+      "net"
+    ],
+    [
+      "sfp",
+      64.6,
+      62,
+      "SFP 28",
+      "io",
+      "net"
+    ],
+    [
+      "sfp",
+      68.8,
+      38,
+      "SFP 29",
+      "io",
+      "net"
+    ],
+    [
+      "sfp",
+      68.8,
+      62,
+      "SFP 30",
+      "io",
+      "net"
+    ],
+    [
+      "iec",
+      87,
+      50,
+      "AC",
+      "pwr",
+      "pwr"
+    ]
+  ],
+  "A32": [
+    [
+      "dc",
+      2,
+      68,
+      "DC 12V",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "bnc",
+      5.1,
+      30,
+      "WORD CLOCK IN",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      8.8,
+      30,
+      "WORD CLOCK OUT",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      5.1,
+      68,
+      "MADI TX",
+      "out",
+      "madi"
+    ],
+    [
+      "bnc",
+      8.8,
+      68,
+      "MADI RX",
+      "in",
+      "madi"
+    ],
+    [
+      "sc",
+      13.6,
+      72,
+      "MADI ÓPTICO",
+      "io",
+      "madi"
+    ],
+    [
+      "toslink",
+      12.1,
+      22,
+      "ADAT IN 1-8",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      15.4,
+      22,
+      "ADAT OUT 1-8",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      18,
+      22,
+      "ADAT IN 9-16",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      21.2,
+      22,
+      "ADAT OUT 9-16",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      23.8,
+      22,
+      "ADAT IN 17-24",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      27,
+      22,
+      "ADAT OUT 17-24",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      29.7,
+      22,
+      "ADAT IN 25-32",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      32.9,
+      22,
+      "ADAT OUT 25-32",
+      "out",
+      "adat"
+    ],
+    [
+      "din",
+      22.8,
+      63,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      27.6,
+      63,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "db25",
+      43,
+      30,
+      "ANALOG IN 1-8",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      43,
+      72,
+      "ANALOG OUT 1-8",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      59,
+      30,
+      "ANALOG IN 9-16",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      59,
+      72,
+      "ANALOG OUT 9-16",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      74.8,
+      30,
+      "ANALOG IN 17-24",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      74.8,
+      72,
+      "ANALOG OUT 17-24",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      90.7,
+      30,
+      "ANALOG IN 25-32",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      90.7,
+      72,
+      "ANALOG OUT 25-32",
+      "out",
+      "analog"
+    ]
+  ],
+  "A32 Dante": [
+    [
+      "rj45",
+      3.5,
+      25,
+      "DANTE PRI",
+      "io",
+      "dante"
+    ],
+    [
+      "rj45",
+      6.8,
+      25,
+      "DANTE SEC",
+      "io",
+      "dante"
+    ],
+    [
+      "dc",
+      3.3,
+      68,
+      "DC A 12V",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "dc",
+      6.8,
+      68,
+      "DC B 12V",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "bnc",
+      10.7,
+      30,
+      "WORD CLOCK IN",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      14,
+      30,
+      "WORD CLOCK OUT",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      10.7,
+      68,
+      "MADI TX",
+      "out",
+      "madi"
+    ],
+    [
+      "bnc",
+      14,
+      68,
+      "MADI RX",
+      "in",
+      "madi"
+    ],
+    [
+      "sc",
+      19.3,
+      70,
+      "MADI ÓPTICO",
+      "io",
+      "madi"
+    ],
+    [
+      "usbB",
+      24.3,
+      70,
+      "USB",
+      "io",
+      "usb"
+    ],
+    [
+      "din",
+      28,
+      66,
+      "MIDI IN",
+      "in",
+      "midi"
+    ],
+    [
+      "din",
+      32.8,
+      66,
+      "MIDI OUT",
+      "out",
+      "midi"
+    ],
+    [
+      "toslink",
+      17.7,
+      22,
+      "ADAT IN 1-8",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      20.5,
+      22,
+      "ADAT OUT 1-8",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      23.7,
+      22,
+      "ADAT IN 9-16",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      26.5,
+      22,
+      "ADAT OUT 9-16",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      29.5,
+      22,
+      "ADAT IN 17-24",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      32.3,
+      22,
+      "ADAT OUT 17-24",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      35.3,
+      22,
+      "ADAT IN 25-32",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      38.2,
+      22,
+      "ADAT OUT 25-32",
+      "out",
+      "adat"
+    ],
+    [
+      "db25",
+      48,
+      30,
+      "ANALOG IN 1-8",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      48,
+      70,
+      "ANALOG OUT 1-8",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      61.7,
+      30,
+      "ANALOG IN 9-16",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      61.7,
+      70,
+      "ANALOG OUT 9-16",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      76.8,
+      30,
+      "ANALOG IN 17-24",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      76.8,
+      70,
+      "ANALOG OUT 17-24",
+      "out",
+      "analog"
+    ],
+    [
+      "db25",
+      91,
+      30,
+      "ANALOG IN 25-32",
+      "in",
+      "analog"
+    ],
+    [
+      "db25",
+      91,
+      70,
+      "ANALOG OUT 25-32",
+      "out",
+      "analog"
+    ]
+  ],
+  "Discrete 8 Pro Synergy Core": [
+    [
+      "dc",
+      5.1,
+      61.2,
+      "DC 18V",
+      "pwr",
+      "pwr"
+    ],
+    [
+      "bnc",
+      10.7,
+      33,
+      "WC IN",
+      "in",
+      "wc"
+    ],
+    [
+      "bnc",
+      10.7,
+      70.7,
+      "WC OUT 1",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      15.8,
+      33,
+      "WC OUT 2",
+      "out",
+      "wc"
+    ],
+    [
+      "bnc",
+      15.8,
+      70.7,
+      "WC OUT 3",
+      "out",
+      "wc"
+    ],
+    [
+      "rca",
+      22.6,
+      28.3,
+      "S/PDIF IN",
+      "in",
+      "spdif"
+    ],
+    [
+      "rca",
+      25.8,
+      28.3,
+      "S/PDIF OUT",
+      "out",
+      "spdif"
+    ],
+    [
+      "jack",
+      24.2,
+      67.1,
+      "FOOTSWITCH",
+      "in",
+      "data"
+    ],
+    [
+      "toslink",
+      30.5,
+      29.4,
+      "ADAT IN 1",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      30.5,
+      68.3,
+      "ADAT IN 2",
+      "in",
+      "adat"
+    ],
+    [
+      "toslink",
+      34,
+      29.4,
+      "ADAT OUT 1",
+      "out",
+      "adat"
+    ],
+    [
+      "toslink",
+      34,
+      68.3,
+      "ADAT OUT 2",
+      "out",
+      "adat"
+    ],
+    [
+      "usbC",
+      40.5,
+      29.4,
+      "THUNDERBOLT 3",
+      "io",
+      "usb"
+    ],
+    [
+      "usbB",
+      45.8,
+      29.4,
+      "USB 2.0",
+      "io",
+      "usb"
+    ],
+    [
+      "db25",
+      43,
+      67.1,
+      "LINE OUT 1–8",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      53,
+      31.8,
+      "MONITOR L",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      53,
+      68.3,
+      "MONITOR R",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      57.2,
+      31.8,
+      "REAMP 1",
+      "out",
+      "analog"
+    ],
+    [
+      "jack",
+      57.2,
+      68.3,
+      "REAMP 2",
+      "out",
+      "analog"
+    ],
+    [
+      "combo",
+      63.3,
+      53,
+      "A8 MIC/LINE",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      69.8,
+      53,
+      "A7 MIC/LINE",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      76.3,
+      53,
+      "A6 MIC/LINE",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      82.8,
+      53,
+      "A5 MIC/LINE",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      89.3,
+      53,
+      "A4 MIC/LINE",
+      "in",
+      "analog"
+    ],
+    [
+      "combo",
+      95.8,
+      53,
+      "A3 MIC/LINE",
+      "in",
+      "analog"
+    ]
+  ],
+  "Babyface Pro FS": [
+    [
+      "xlrM",
+      14,
+      54.8,
+      "XLR OUT 2",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrM",
+      38,
+      54.8,
+      "XLR OUT 1",
+      "out",
+      "analog"
+    ],
+    [
+      "xlrF",
+      62,
+      54.8,
+      "XLR IN 2",
+      "in",
+      "analog"
+    ],
+    [
+      "xlrF",
+      86,
+      54.8,
+      "XLR IN 1",
+      "in",
+      "analog"
+    ]
+  ]
+}

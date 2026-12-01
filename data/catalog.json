@@ -1,0 +1,7730 @@
+[
+  {
+    "cat": "Computadoras",
+    "name": "Magic Keyboard",
+    "brand": "Apple",
+    "kind": "loose",
+    "lw": 278.9,
+    "lh": 10.9,
+    "depth": 114.9,
+    "kg": 0.24,
+    "w": 0,
+    "color": "#d9dbde",
+    "style": "kbd",
+    "hf": 4.1,
+    "ficha": true
+  },
+  {
+    "cat": "Computadoras",
+    "name": "Magic Keyboard con teclado numérico",
+    "brand": "Apple",
+    "kind": "loose",
+    "lw": 418.7,
+    "lh": 10.9,
+    "depth": 114.9,
+    "kg": 0.37,
+    "w": 0,
+    "color": "#d9dbde",
+    "style": "kbd",
+    "hf": 4.1,
+    "num": true,
+    "ficha": true
+  },
+  {
+    "cat": "Computadoras",
+    "name": "Magic Trackpad",
+    "brand": "Apple",
+    "kind": "loose",
+    "lw": 160,
+    "lh": 10.9,
+    "depth": 114.9,
+    "kg": 0.23,
+    "w": 0,
+    "color": "#d9dbde",
+    "style": "kbd",
+    "hf": 4.9,
+    "pad": true,
+    "ficha": true
+  },
+  {
+    "cat": "Computadoras",
+    "name": "Mac mini M4",
+    "brand": "Apple",
+    "kind": "loose",
+    "lw": 127,
+    "lh": 50,
+    "depth": 127,
+    "kg": 0.67,
+    "w": 4,
+    "wmax": 65,
+    "color": "#c9ccd0",
+    "style": "mac",
+    "ficha": true
+  },
+  {
+    "cat": "Computadoras",
+    "name": "Mac mini M2",
+    "brand": "Apple",
+    "kind": "loose",
+    "lw": 197,
+    "lh": 36,
+    "depth": 197,
+    "kg": 1.18,
+    "w": 7,
+    "wmax": 50,
+    "color": "#c9ccd0",
+    "style": "mac",
+    "ficha": true
+  },
+  {
+    "cat": "Computadoras",
+    "name": "Mac Studio",
+    "brand": "Apple",
+    "kind": "loose",
+    "lw": 197,
+    "lh": 95,
+    "depth": 197,
+    "kg": 2.74,
+    "w": 6,
+    "wmax": 145,
+    "color": "#c9ccd0",
+    "style": "mac",
+    "ficha": true
+  },
+  {
+    "cat": "Computadoras",
+    "name": "MacBook Pro 14\" cerrada",
+    "brand": "Apple",
+    "kind": "loose",
+    "lw": 312.6,
+    "lh": 15.5,
+    "depth": 221.2,
+    "kg": 1.55,
+    "w": 20,
+    "wmax": 96,
+    "color": "#3b3d40",
+    "style": "mac",
+    "ficha": true
+  },
+  {
+    "cat": "Computadoras",
+    "name": "MacBook Pro 16\" cerrada",
+    "brand": "Apple",
+    "kind": "loose",
+    "lw": 355.7,
+    "lh": 16.8,
+    "depth": 248.1,
+    "kg": 2.14,
+    "w": 25,
+    "wmax": 140,
+    "color": "#3b3d40",
+    "style": "mac",
+    "ficha": true
+  },
+  {
+    "cat": "RME",
+    "name": "Fireface UFX III",
+    "brand": "RME",
+    "u": 1,
+    "depth": 210,
+    "depthMax": 240,
+    "kg": 2.8,
+    "w": 22,
+    "wmax": 36,
+    "color": "#c9ccd0",
+    "finish": "brushed",
+    "style": "interface",
+    "art": "ufx3"
+  },
+  {
+    "cat": "Interfaces",
+    "name": "828",
+    "brand": "MOTU",
+    "u": 1,
+    "depth": 311,
+    "kg": 5,
+    "w": 25,
+    "color": "#1b1c1e",
+    "style": "interface",
+    "art": "motu828",
+    "ficha": true
+  },
+  {
+    "cat": "Interfaces",
+    "name": "ADA8200",
+    "brand": "Behringer",
+    "u": 1,
+    "depth": 217,
+    "kg": 2.1,
+    "w": 15,
+    "color": "#a81f26",
+    "style": "interface",
+    "art": "ada8200",
+    "ficha": true
+  },
+  {
+    "cat": "Interfaces",
+    "name": "Discrete 8 Pro Synergy Core",
+    "brand": "Antelope Audio",
+    "u": 1,
+    "depth": 220,
+    "kg": 3,
+    "w": 25,
+    "color": "#c5c7ca",
+    "finish": "brushed",
+    "style": "interface",
+    "art": "discrete8",
+    "ficha": true
+  },
+  {
+    "cat": "Conmutación y red",
+    "name": "SW8-USB",
+    "brand": "Radial",
+    "u": 1,
+    "depth": 152.5,
+    "kg": 4.2,
+    "w": 12,
+    "color": "#5279a6",
+    "style": "switcher",
+    "art": "sw8",
+    "ficha": true
+  },
+  {
+    "cat": "Conmutación y red",
+    "name": "M4250-26G4F-PoE+ (24 bocas)",
+    "brand": "Netgear AV",
+    "u": 1,
+    "depth": 257,
+    "kg": 4.3,
+    "w": 36,
+    "wmax": 401,
+    "color": "#1d1f22",
+    "style": "netsw",
+    "art": "netgear",
+    "ports": 24,
+    "sfp": 4,
+    "extra": 2,
+    "ficha": true
+  },
+  {
+    "cat": "Conmutación y red",
+    "name": "M4250-18G2XF-PoE+ (16 bocas)",
+    "brand": "Netgear AV",
+    "u": 1,
+    "depth": 257,
+    "kg": 4.1,
+    "w": 30,
+    "wmax": 330,
+    "color": "#1d1f22",
+    "style": "netsw",
+    "art": "netgear",
+    "ports": 16,
+    "sfp": 2,
+    "extra": 0
+  },
+  {
+    "cat": "Conmutación y red",
+    "name": "M4250-10G2F-PoE+ (8 bocas, rack)",
+    "brand": "Netgear AV",
+    "u": 1,
+    "depth": 201,
+    "kg": 2.85,
+    "w": 20,
+    "wmax": 160,
+    "color": "#1d1f22",
+    "style": "netsw",
+    "art": "netgear",
+    "ports": 8,
+    "sfp": 2,
+    "extra": 2,
+    "ficha": true
+  },
+  {
+    "cat": "Conmutación y red",
+    "name": "M4250-8G2XF-PoE+ (8 bocas)",
+    "brand": "Netgear AV",
+    "kind": "loose",
+    "lw": 210,
+    "lh": 40,
+    "depth": 140,
+    "kg": 0.97,
+    "w": 12,
+    "wmax": 220,
+    "color": "#1d1f22",
+    "style": "netdesk",
+    "ports": 8,
+    "sfp": 2,
+    "ficha": true
+  },
+  {
+    "cat": "Conmutación y red",
+    "name": "Switch 16 bocas 1U",
+    "brand": "Genérico",
+    "u": 1,
+    "depth": 180,
+    "kg": 2.2,
+    "w": 12,
+    "color": "#2a2d31",
+    "style": "netsw",
+    "art": "netgear",
+    "ports": 16,
+    "sfp": 0,
+    "extra": 0
+  },
+  {
+    "cat": "Conmutación y red",
+    "name": "Switch 24 bocas 1U",
+    "brand": "Genérico",
+    "u": 1,
+    "depth": 180,
+    "kg": 2.6,
+    "w": 15,
+    "color": "#2a2d31",
+    "style": "netsw",
+    "art": "netgear",
+    "ports": 24,
+    "sfp": 0,
+    "extra": 0
+  },
+  {
+    "cat": "Conmutación y red",
+    "name": "Switch 8 bocas",
+    "brand": "Genérico",
+    "kind": "loose",
+    "lw": 158,
+    "lh": 25,
+    "depth": 101,
+    "kg": 0.5,
+    "w": 5,
+    "color": "#2a2d31",
+    "style": "netdesk",
+    "ports": 8,
+    "sfp": 0
+  },
+  {
+    "cat": "Conmutación y red",
+    "name": "Switch 4 bocas",
+    "brand": "Genérico",
+    "kind": "loose",
+    "lw": 100,
+    "lh": 26,
+    "depth": 80,
+    "kg": 0.25,
+    "w": 3,
+    "color": "#2a2d31",
+    "style": "netdesk",
+    "ports": 4,
+    "sfp": 0
+  },
+  {
+    "cat": "Conmutación y red",
+    "name": "BackTrack",
+    "brand": "Radial",
+    "kind": "loose",
+    "lw": 150,
+    "lh": 48,
+    "depth": 117,
+    "kg": 1,
+    "w": 2,
+    "color": "#3f6c95",
+    "style": "radialbox",
+    "ficha": true
+  },
+  {
+    "cat": "Conmutación y red",
+    "name": "Hub USB de rack",
+    "brand": "Genérico",
+    "u": 1,
+    "depth": 150,
+    "kg": 1,
+    "w": 15,
+    "color": "#2b2e31",
+    "style": "usb"
+  },
+  {
+    "cat": "Energía",
+    "name": "M-8x2",
+    "brand": "Furman",
+    "u": 1,
+    "depth": 95,
+    "kg": 2.27,
+    "w": 0,
+    "color": "#141516",
+    "style": "power",
+    "art": "furman",
+    "ficha": true
+  },
+  {
+    "cat": "Energía",
+    "name": "Smart-UPS 1500 2U",
+    "brand": "APC",
+    "u": 2,
+    "depth": 477,
+    "kg": 26.5,
+    "w": 0,
+    "color": "#202224",
+    "style": "ups",
+    "art": "apcups",
+    "ficha": true
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Backpanel custom 1U · 12 fichas",
+    "brand": "",
+    "u": 1,
+    "depth": 45,
+    "kg": 0.81,
+    "w": 0,
+    "color": "#1c1d1f",
+    "style": "dpanel",
+    "defSide": "rear",
+    "nh": 12,
+    "perU": 12,
+    "holes": [
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrM",
+      "xlrM",
+      "xlrM",
+      "xlrM",
+      "ethercon",
+      "ethercon",
+      "pcon",
+      "pconO"
+    ]
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Backpanel custom 1U · vacío",
+    "brand": "",
+    "u": 1,
+    "depth": 45,
+    "kg": 0.45,
+    "w": 0,
+    "color": "#1c1d1f",
+    "style": "dpanel",
+    "defSide": "rear",
+    "nh": 12,
+    "perU": 12
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Backpanel custom 2U · vacío",
+    "brand": "",
+    "u": 2,
+    "depth": 45,
+    "kg": 0.8,
+    "w": 0,
+    "color": "#1c1d1f",
+    "style": "dpanel",
+    "defSide": "rear",
+    "nh": 24,
+    "perU": 12
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Patch panel 16 XLR",
+    "brand": "Neutrik",
+    "u": 1,
+    "depth": 60,
+    "kg": 1.1,
+    "w": 0,
+    "color": "#1e1f21",
+    "style": "patch",
+    "ports": 16
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Patch 8 XLR + 8 etherCON",
+    "brand": "Neutrik",
+    "u": 1,
+    "depth": 60,
+    "kg": 1.2,
+    "w": 0,
+    "color": "#1e1f21",
+    "style": "patchmix",
+    "ports": 16
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Panel D 1U · 12 huecos",
+    "brand": "",
+    "u": 1,
+    "depth": 45,
+    "kg": 0.45,
+    "w": 0,
+    "color": "#1c1d1f",
+    "style": "dpanel",
+    "nh": 12
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Patch custom 1U · 12 fichas",
+    "brand": "",
+    "u": 1,
+    "depth": 45,
+    "kg": 0.81,
+    "w": 0,
+    "color": "#1c1d1f",
+    "style": "dpanel",
+    "nh": 12,
+    "perU": 12,
+    "holes": [
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrM",
+      "xlrM",
+      "xlrM",
+      "xlrM",
+      "ethercon",
+      "ethercon",
+      "din",
+      "pcon"
+    ]
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Patch custom 1U · 16 fichas",
+    "brand": "",
+    "u": 1,
+    "depth": 45,
+    "kg": 0.93,
+    "w": 0,
+    "color": "#1c1d1f",
+    "style": "dpanel",
+    "nh": 16,
+    "perU": 16,
+    "holes": [
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF"
+    ]
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Patch custom 1U · 8 fichas",
+    "brand": "",
+    "u": 1,
+    "depth": 45,
+    "kg": 0.69,
+    "w": 0,
+    "color": "#1c1d1f",
+    "style": "dpanel",
+    "nh": 8,
+    "perU": 8,
+    "holes": [
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF",
+      "xlrF"
+    ]
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Panel D 2U · 24 huecos",
+    "brand": "",
+    "u": 2,
+    "depth": 45,
+    "kg": 0.8,
+    "w": 0,
+    "color": "#1c1d1f",
+    "style": "dpanel",
+    "nh": 24
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Tapa ciega 1U",
+    "brand": "",
+    "u": 1,
+    "depth": 2,
+    "kg": 0.4,
+    "w": 0,
+    "color": "#1c1d1f",
+    "style": "blank"
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Tapa ciega 2U",
+    "brand": "",
+    "u": 2,
+    "depth": 2,
+    "kg": 0.7,
+    "w": 0,
+    "color": "#1c1d1f",
+    "style": "blank"
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Tapa ciega 3U",
+    "brand": "",
+    "u": 3,
+    "depth": 2,
+    "kg": 1,
+    "w": 0,
+    "color": "#1c1d1f",
+    "style": "blank"
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Tapa ciega 4U",
+    "brand": "",
+    "u": 4,
+    "depth": 2,
+    "kg": 1.3,
+    "w": 0,
+    "color": "#1c1d1f",
+    "style": "blank"
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Panel ventilado 1U",
+    "brand": "",
+    "u": 1,
+    "depth": 2,
+    "kg": 0.4,
+    "w": 0,
+    "color": "#1c1d1f",
+    "style": "vent"
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Bandeja 1U",
+    "brand": "",
+    "u": 1,
+    "depth": 300,
+    "kg": 1.6,
+    "w": 0,
+    "color": "#2a2d30",
+    "style": "shelf"
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Bandeja 2U",
+    "brand": "",
+    "u": 2,
+    "depth": 350,
+    "kg": 2.4,
+    "w": 0,
+    "color": "#2a2d30",
+    "style": "shelf"
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Bandeja extraíble 1U",
+    "brand": "",
+    "u": 1,
+    "depth": 400,
+    "kg": 3.6,
+    "w": 0,
+    "color": "#2a2d30",
+    "style": "shelf",
+    "slide": true
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Bandeja 3U",
+    "brand": "",
+    "u": 3,
+    "depth": 400,
+    "kg": 3.2,
+    "w": 0,
+    "color": "#2a2d30",
+    "style": "shelf"
+  },
+  {
+    "cat": "Shure",
+    "name": "ULXD4",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 171,
+    "kg": 0.91,
+    "w": 6,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "ulxd",
+    "ch": 1,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 44,
+          "h": 24,
+          "pitch": 52
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "lab": "CONTROL",
+          "r": 6,
+          "pitch": 18
+        },
+        {
+          "k": "btn",
+          "n": 3,
+          "lab": "",
+          "pitch": 11
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "RF  AUDIO"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC 15V"
+        },
+        {
+          "k": "rj45",
+          "n": 1,
+          "lab": "ETHERNET"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "OUT"
+        },
+        {
+          "k": "xlrM",
+          "n": 1,
+          "lab": "XLR OUT"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT A IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT B IN"
+        }
+      ]
+    ],
+    "width": "left"
+  },
+  {
+    "cat": "Shure",
+    "name": "ULXD4D",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 274,
+    "kg": 3.4,
+    "w": 38,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "ulxd",
+    "ch": 2,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 60,
+          "h": 24,
+          "pitch": 68
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "CH 1"
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "CH 2"
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "lab": "CONTROL",
+          "r": 6,
+          "pitch": 18
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "lab": "",
+          "rows": 2,
+          "pitch": 11
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC IN"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "DANTE / NET"
+        },
+        {
+          "k": "xlrM",
+          "n": 1,
+          "lab": "AES3 OUT"
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "OUT 1–2"
+        },
+        {
+          "k": "xlrM",
+          "n": 2,
+          "lab": "XLR OUT 1–2"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "CASCADE A"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "CASCADE B"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT A IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT B IN"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "name": "ULXD4Q",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 274,
+    "kg": 3.45,
+    "w": 38,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "ulxd",
+    "ch": 4,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 60,
+          "h": 24,
+          "pitch": 68
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "CH 1–2"
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "CH 3–4"
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "lab": "CONTROL",
+          "r": 6,
+          "pitch": 18
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "lab": "",
+          "rows": 2,
+          "pitch": 11
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC IN"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "DANTE / NET"
+        },
+        {
+          "k": "xlrM",
+          "n": 2,
+          "lab": "AES3 OUT"
+        },
+        {
+          "k": "trs",
+          "n": 4,
+          "lab": "OUT 1–4",
+          "rows": 2
+        },
+        {
+          "k": "xlrM",
+          "n": 4,
+          "lab": "XLR OUT 1–4"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "CASCADE A"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "CASCADE B"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT A IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT B IN"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "name": "SLXD4",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 152,
+    "kg": 0.86,
+    "w": 5,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "slxd",
+    "ch": 1,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 44,
+          "h": 24,
+          "pitch": 52
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "lab": "CONTROL",
+          "r": 6,
+          "pitch": 18
+        },
+        {
+          "k": "btn",
+          "n": 3,
+          "lab": "",
+          "pitch": 11
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "RF  AUDIO"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "rj45",
+          "n": 1,
+          "lab": "ETHERNET"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "OUT"
+        },
+        {
+          "k": "xlrM",
+          "n": 1,
+          "lab": "XLR OUT"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT A IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT B IN"
+        }
+      ]
+    ],
+    "width": "left"
+  },
+  {
+    "cat": "Shure",
+    "name": "SLXD4D",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 152,
+    "kg": 1.45,
+    "w": 9,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "slxd",
+    "ch": 2,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 60,
+          "h": 24,
+          "pitch": 68
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "CH 1"
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "CH 2"
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "lab": "CONTROL",
+          "r": 6,
+          "pitch": 18
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "lab": "",
+          "rows": 2,
+          "pitch": 11
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC 15V"
+        },
+        {
+          "k": "rj45",
+          "n": 1,
+          "lab": "ETHERNET"
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "OUT 1–2"
+        },
+        {
+          "k": "xlrM",
+          "n": 2,
+          "lab": "XLR OUT 1–2"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT A IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT B IN"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "name": "QLXD4",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 151,
+    "kg": 0.78,
+    "w": 5,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "qlxd",
+    "ch": 1,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 44,
+          "h": 24,
+          "pitch": 52
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "lab": "CONTROL",
+          "r": 6,
+          "pitch": 18
+        },
+        {
+          "k": "btn",
+          "n": 3,
+          "lab": "",
+          "pitch": 11
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "RF  AUDIO"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC 12V"
+        },
+        {
+          "k": "rj45",
+          "n": 1,
+          "lab": "ETHERNET"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "OUT"
+        },
+        {
+          "k": "xlrM",
+          "n": 1,
+          "lab": "XLR OUT"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT A IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT B IN"
+        }
+      ]
+    ],
+    "width": "left"
+  },
+  {
+    "cat": "Shure",
+    "name": "BLX4R",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 163,
+    "kg": 1,
+    "w": 4,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "blx",
+    "ch": 1,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 44,
+          "h": 24,
+          "pitch": 52
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "lab": "CONTROL",
+          "r": 6,
+          "pitch": 18
+        },
+        {
+          "k": "btn",
+          "n": 3,
+          "lab": "",
+          "pitch": 11
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "RF  AUDIO"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "OUT"
+        },
+        {
+          "k": "xlrM",
+          "n": 1,
+          "lab": "XLR OUT"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT A IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT B IN"
+        }
+      ]
+    ],
+    "width": "left"
+  },
+  {
+    "cat": "Shure",
+    "name": "Axient Digital AD4D",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 350,
+    "kg": 4.6,
+    "w": 23,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "ad",
+    "ch": 2,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 60,
+          "h": 24,
+          "pitch": 68
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "CH 1"
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "CH 2"
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "lab": "CONTROL",
+          "r": 6,
+          "pitch": 18
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "lab": "",
+          "rows": 2,
+          "pitch": 11
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC IN"
+        },
+        {
+          "k": "rj45",
+          "n": 4,
+          "lab": "DANTE / CTRL",
+          "rows": 2
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "WORD CLOCK IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "WORD CLOCK THRU"
+        },
+        {
+          "k": "xlrM",
+          "n": 1,
+          "lab": "AES3 OUT"
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "OUT 1–2"
+        },
+        {
+          "k": "xlrM",
+          "n": 2,
+          "lab": "XLR OUT 1–2"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "CASCADE A"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "CASCADE B"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT A IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT B IN"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "name": "Axient Digital AD4Q",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 350,
+    "kg": 4.8,
+    "w": 31,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "ad",
+    "ch": 4,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 60,
+          "h": 24,
+          "pitch": 68
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "CH 1–2"
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "CH 3–4"
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "lab": "CONTROL",
+          "r": 6,
+          "pitch": 18
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "lab": "",
+          "rows": 2,
+          "pitch": 11
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC IN"
+        },
+        {
+          "k": "rj45",
+          "n": 4,
+          "lab": "DANTE / CTRL",
+          "rows": 2
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "WORD CLOCK IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "WORD CLOCK THRU"
+        },
+        {
+          "k": "xlrM",
+          "n": 2,
+          "lab": "AES3 OUT"
+        },
+        {
+          "k": "trs",
+          "n": 4,
+          "lab": "OUT 1–4",
+          "rows": 2
+        },
+        {
+          "k": "xlrM",
+          "n": 4,
+          "lab": "XLR OUT 1–4"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "CASCADE A"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "CASCADE B"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT A IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT B IN"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "name": "PSM300 P3T",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 172,
+    "kg": 0.78,
+    "w": 4,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "p3",
+    "ch": 1,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 40,
+          "h": 24,
+          "pitch": 48
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "lab": "GAIN",
+          "r": 6,
+          "pitch": 18
+        },
+        {
+          "k": "btn",
+          "n": 3,
+          "lab": "",
+          "pitch": 11
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "L  R"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT OUT"
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "LOOP OUT"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "IN L"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "IN R"
+        }
+      ]
+    ],
+    "width": "left"
+  },
+  {
+    "cat": "Shure",
+    "name": "PSM900 P9T",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 166,
+    "kg": 0.85,
+    "w": 6,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "p9",
+    "ch": 1,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 40,
+          "h": 24,
+          "pitch": 48
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "lab": "GAIN",
+          "r": 6,
+          "pitch": 18
+        },
+        {
+          "k": "btn",
+          "n": 3,
+          "lab": "",
+          "pitch": 11
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES",
+          "r": 3
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC 15V"
+        },
+        {
+          "k": "rj45",
+          "n": 1,
+          "lab": "ETHERNET"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT OUT"
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "LOOP OUT"
+        },
+        {
+          "k": "combo",
+          "n": 1,
+          "lab": "IN L",
+          "r": 9
+        },
+        {
+          "k": "combo",
+          "n": 1,
+          "lab": "IN R",
+          "r": 9
+        }
+      ]
+    ],
+    "width": "left"
+  },
+  {
+    "cat": "Shure",
+    "name": "PSM1000 P10T",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 343,
+    "kg": 4.7,
+    "w": 50,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "p10",
+    "ch": 2,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 60,
+          "h": 24,
+          "pitch": 68
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "lab": "GAIN A/B",
+          "r": 6,
+          "pitch": 18
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "A"
+        },
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "B"
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "lab": "",
+          "rows": 2,
+          "pitch": 11
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES",
+          "r": 3
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC IN"
+        },
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC OUT"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "ETHERNET"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT OUT A"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT OUT B"
+        },
+        {
+          "k": "trs",
+          "n": 4,
+          "lab": "LOOP OUT",
+          "rows": 2
+        },
+        {
+          "k": "combo",
+          "n": 1,
+          "lab": "IN A L",
+          "r": 9
+        },
+        {
+          "k": "combo",
+          "n": 1,
+          "lab": "IN A R",
+          "r": 9
+        },
+        {
+          "k": "combo",
+          "n": 1,
+          "lab": "IN B L",
+          "r": 9
+        },
+        {
+          "k": "combo",
+          "n": 1,
+          "lab": "IN B R",
+          "r": 9
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "name": "UA844+SWB distribución de antenas",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 172,
+    "kg": 1.62,
+    "w": 38,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "ua",
+    "ch": 4,
+    "fp": [
+      [
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT A IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT B IN"
+        },
+        {
+          "k": "led",
+          "n": 2,
+          "lab": "POWER"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC IN"
+        },
+        {
+          "k": "dc",
+          "n": 4,
+          "lab": "DC OUT"
+        },
+        {
+          "k": "bnc",
+          "n": 8,
+          "lab": "RF OUT 1–4 A/B",
+          "rows": 2
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "CASCADE A"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "CASCADE B"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT A IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT B IN"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "name": "UA845UWB distribución de antenas",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 295,
+    "kg": 3.32,
+    "w": 14,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "ua",
+    "ch": 4,
+    "fp": [
+      [
+        {
+          "k": "led",
+          "n": 4,
+          "lab": "RF"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC IN"
+        },
+        {
+          "k": "rj45",
+          "n": 1,
+          "lab": "ETHERNET"
+        },
+        {
+          "k": "dc",
+          "n": 4,
+          "lab": "DC OUT"
+        },
+        {
+          "k": "bnc",
+          "n": 8,
+          "lab": "RF OUT 1–4 A/B",
+          "rows": 2
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "CASCADE A"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "CASCADE B"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT A IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT B IN"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "name": "PA821B combinador de antenas",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 332,
+    "kg": 4.53,
+    "w": 100,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "pa",
+    "ch": 8,
+    "fp": [
+      [
+        {
+          "k": "led",
+          "n": 8,
+          "lab": "RF IN 1–8"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC IN"
+        },
+        {
+          "k": "bnc",
+          "n": 8,
+          "lab": "RF IN 1–8",
+          "rows": 2
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "EXP IN"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "ANT OUT"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "name": "Axient Digital AD600 spectrum manager",
+    "brand": "Shure",
+    "u": 1,
+    "depth": 286,
+    "kg": 3.7,
+    "w": 40,
+    "color": "#1c1d20",
+    "art": "shure",
+    "sh": "ad600",
+    "ch": 1,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 90,
+          "h": 26,
+          "pitch": 98
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "lab": "CONTROL",
+          "r": 6,
+          "pitch": 18
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "lab": "",
+          "rows": 2,
+          "pitch": 11
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "usbA",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC IN"
+        },
+        {
+          "k": "xlr4",
+          "n": 1,
+          "lab": "DC IN"
+        },
+        {
+          "k": "rj45",
+          "n": 4,
+          "lab": "ETHERNET",
+          "rows": 2
+        },
+        {
+          "k": "bnc",
+          "n": 6,
+          "lab": "RF IN 1–6",
+          "rows": 2
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "brand": "Shure",
+    "color": "#1c1d20",
+    "name": "GLXD4+",
+    "kind": "loose",
+    "lw": 182,
+    "lh": 40,
+    "depth": 122,
+    "kg": 0.31,
+    "w": 5,
+    "art": "spec",
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "n": 1,
+          "lab": "",
+          "w": 34,
+          "h": 18,
+          "pitch": 40
+        },
+        {
+          "k": "btn",
+          "n": 3,
+          "lab": "",
+          "pitch": 11
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "usbC",
+          "n": 1,
+          "lab": "USB-C"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "OUT"
+        },
+        {
+          "k": "xlrM",
+          "n": 1,
+          "lab": "XLR OUT"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "brand": "Shure",
+    "color": "#1c1d20",
+    "name": "SBC220 cargador 2 bahías",
+    "kind": "loose",
+    "lw": 89,
+    "lh": 66,
+    "depth": 211,
+    "kg": 0.45,
+    "w": 60,
+    "art": "spec",
+    "fp": [
+      [
+        {
+          "k": "led",
+          "n": 2,
+          "lab": "CHARGE"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC 15V"
+        },
+        {
+          "k": "rj45",
+          "n": 1,
+          "lab": "ETHERNET"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "brand": "Shure",
+    "color": "#1c1d20",
+    "name": "ULXD1 bodypack",
+    "kind": "loose",
+    "lw": 66,
+    "lh": 23,
+    "depth": 86,
+    "kg": 0.14,
+    "w": 0,
+    "art": "spec",
+    "ant": 1,
+    "fp": [
+      [
+        {
+          "k": "led",
+          "n": 1,
+          "lab": ""
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "brand": "Shure",
+    "color": "#1c1d20",
+    "name": "AD1 bodypack",
+    "kind": "loose",
+    "lw": 66,
+    "lh": 23,
+    "depth": 86,
+    "kg": 0.12,
+    "w": 0,
+    "art": "spec",
+    "ant": 1,
+    "fp": [
+      [
+        {
+          "k": "led",
+          "n": 1,
+          "lab": ""
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "brand": "Shure",
+    "color": "#1c1d20",
+    "name": "P3RA bodypack IEM",
+    "kind": "loose",
+    "lw": 66,
+    "lh": 24,
+    "depth": 96,
+    "kg": 0.14,
+    "w": 0,
+    "art": "spec",
+    "ant": 1,
+    "rp": [
+      [
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES",
+          "r": 3
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "brand": "Shure",
+    "color": "#1c1d20",
+    "name": "P9RA+ bodypack IEM",
+    "kind": "loose",
+    "lw": 66,
+    "lh": 24,
+    "depth": 99,
+    "kg": 0.17,
+    "w": 0,
+    "art": "spec",
+    "ant": 1,
+    "rp": [
+      [
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES",
+          "r": 3
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "brand": "Shure",
+    "color": "#1c1d20",
+    "name": "P10R+ bodypack IEM",
+    "kind": "loose",
+    "lw": 66,
+    "lh": 28,
+    "depth": 110,
+    "kg": 0.2,
+    "w": 0,
+    "art": "spec",
+    "ant": 2,
+    "rp": [
+      [
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES",
+          "r": 3
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Shure",
+    "name": "SM58",
+    "brand": "Shure",
+    "kind": "loose",
+    "lw": 162,
+    "lh": 51,
+    "depth": 51,
+    "kg": 0.298,
+    "w": 0,
+    "color": "#4f5358",
+    "style": "mic",
+    "wired": 1
+  },
+  {
+    "cat": "Shure",
+    "name": "Beta 58A",
+    "brand": "Shure",
+    "kind": "loose",
+    "lw": 160,
+    "lh": 51,
+    "depth": 51,
+    "kg": 0.278,
+    "w": 0,
+    "color": "#2f3236",
+    "style": "mic",
+    "wired": 1
+  },
+  {
+    "cat": "Shure",
+    "name": "KSM9",
+    "brand": "Shure",
+    "kind": "loose",
+    "lw": 191,
+    "lh": 49,
+    "depth": 49,
+    "kg": 0.3,
+    "w": 0,
+    "color": "#c9a64a",
+    "style": "mic",
+    "wired": 1
+  },
+  {
+    "cat": "Shure",
+    "name": "SM57",
+    "brand": "Shure",
+    "kind": "loose",
+    "lw": 157,
+    "lh": 32,
+    "depth": 32,
+    "kg": 0.284,
+    "w": 0,
+    "color": "#3b3d40",
+    "style": "mic",
+    "wired": 1
+  },
+  {
+    "cat": "Shure",
+    "name": "ULXD2/B58 inalámbrico",
+    "brand": "Shure",
+    "kind": "loose",
+    "lw": 256,
+    "lh": 51,
+    "depth": 51,
+    "kg": 0.34,
+    "w": 0,
+    "color": "#7b8188",
+    "style": "mic",
+    "wired": 0
+  },
+  {
+    "cat": "Shure",
+    "name": "AD2/B58 inalámbrico",
+    "brand": "Shure",
+    "kind": "loose",
+    "lw": 256,
+    "lh": 51,
+    "depth": 51,
+    "kg": 0.34,
+    "w": 0,
+    "color": "#7b8188",
+    "style": "mic",
+    "wired": 0
+  },
+  {
+    "cat": "Shure",
+    "name": "SLXD2/SM58 inalámbrico",
+    "brand": "Shure",
+    "kind": "loose",
+    "lw": 254,
+    "lh": 51,
+    "depth": 51,
+    "kg": 0.29,
+    "w": 0,
+    "color": "#9aa0a6",
+    "style": "mic",
+    "wired": 0
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Sonnet RackMac mini (2024+)",
+    "model": "RACK-MIN-3X",
+    "brand": "Sonnet",
+    "u": 2,
+    "depth": 131,
+    "kg": 2.7,
+    "w": 0,
+    "color": "#1b1d1f",
+    "style": "shelf",
+    "bays": 3,
+    "url": "https://sonnetstore.com/products/rackmac-mini-2024"
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Sonnet RackMac mini 1U",
+    "model": "RACK-MIN-2XA",
+    "brand": "Sonnet",
+    "u": 1,
+    "depth": 216,
+    "kg": 2.2,
+    "w": 0,
+    "color": "#1b1d1f",
+    "style": "shelf",
+    "bays": 2,
+    "url": "https://www.fullcompass.com/prod/560236-sonnet-rackmac-mini-1u-rack-kit-for-2-mac-minis-supports-2018-version"
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Cajón 1U",
+    "brand": "",
+    "u": 1,
+    "depth": 350,
+    "kg": 3.2,
+    "w": 0,
+    "color": "#1f2123",
+    "style": "drawer"
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Cajón 2U",
+    "brand": "",
+    "u": 2,
+    "depth": 350,
+    "kg": 5,
+    "w": 0,
+    "color": "#1f2123",
+    "style": "drawer"
+  },
+  {
+    "cat": "Paneles y accesorios",
+    "name": "Cajón 3U",
+    "brand": "",
+    "u": 3,
+    "depth": 400,
+    "kg": 6.8,
+    "w": 0,
+    "color": "#1f2123",
+    "style": "drawer"
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha XLR hembra",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "xlrF",
+    "color": "#2a2b2e",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha XLR macho",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "xlrM",
+    "color": "#2a2b2e",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha Combo XLR/plug",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "combo",
+    "color": "#2a2b2e",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha etherCON",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "ethercon",
+    "color": "#2a2b2e",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha BNC",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "bnc",
+    "color": "#b9bdc1",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha Plug 6,3",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "trs",
+    "color": "#b9bdc1",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha USB-A",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "usbA",
+    "color": "#b9bdc1",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha USB-B",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "usbB",
+    "color": "#cdd1d5",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha HDMI",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "hdmi",
+    "color": "#9aa0a5",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha RCA",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "rca",
+    "color": "#d9b25a",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha Toslink",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "toslink",
+    "color": "#202124",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha powerCON entrada (azul)",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "pcon",
+    "color": "#2f6db5",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha powerCON salida (gris)",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "pconO",
+    "color": "#a9adb1",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha powerCON TRUE1",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "true1",
+    "color": "#1b1c1e",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Fichas serie D",
+    "name": "Ficha Tapa D",
+    "brand": "Neutrik",
+    "kind": "dcon",
+    "con": "cover",
+    "color": "#141516",
+    "kg": 0.03,
+    "depth": 30,
+    "u": 1
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "Apollo x6 Gen 2",
+    "kg": 3.95,
+    "ap": "x6",
+    "brand": "Universal Audio",
+    "u": 1,
+    "depth": 305,
+    "depthMax": 343,
+    "w": 30,
+    "wmax": 72,
+    "color": "#c9cbce",
+    "finish": "brushed",
+    "style": "apollo",
+    "art": "apollo",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "Apollo x8 Gen 2",
+    "kg": 3.95,
+    "ap": "x8",
+    "brand": "Universal Audio",
+    "u": 1,
+    "depth": 305,
+    "depthMax": 343,
+    "w": 30,
+    "wmax": 72,
+    "color": "#c9cbce",
+    "finish": "brushed",
+    "style": "apollo",
+    "art": "apollo",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "Apollo x8p Gen 2",
+    "kg": 4.02,
+    "ap": "x8p",
+    "brand": "Universal Audio",
+    "u": 1,
+    "depth": 305,
+    "depthMax": 343,
+    "w": 30,
+    "wmax": 72,
+    "color": "#c9cbce",
+    "finish": "brushed",
+    "style": "apollo",
+    "art": "apollo",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "Apollo x16 Gen 2",
+    "kg": 3.88,
+    "ap": "x16",
+    "brand": "Universal Audio",
+    "u": 1,
+    "depth": 305,
+    "depthMax": 343,
+    "w": 30,
+    "wmax": 72,
+    "color": "#c9cbce",
+    "finish": "brushed",
+    "style": "apollo",
+    "art": "apollo",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "Apollo x16D",
+    "kg": 3.63,
+    "ap": "x16d",
+    "brand": "Universal Audio",
+    "u": 1,
+    "depth": 305,
+    "depthMax": 343,
+    "w": 30,
+    "wmax": 72,
+    "color": "#c9cbce",
+    "finish": "brushed",
+    "style": "apollo",
+    "art": "apollo",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "Apollo Twin X Gen 2",
+    "brand": "Universal Audio",
+    "kind": "loose",
+    "lw": 160.3,
+    "lh": 65.8,
+    "depth": 149.6,
+    "depthMax": 156.1,
+    "kg": 1.04,
+    "w": 15,
+    "color": "#c6c8cb",
+    "style": "apdesk",
+    "ap": "twin",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "Apollo x4 Gen 2",
+    "brand": "Universal Audio",
+    "kind": "loose",
+    "lw": 233,
+    "lh": 65.8,
+    "depth": 149.1,
+    "depthMax": 155.6,
+    "kg": 1.47,
+    "w": 19,
+    "color": "#c6c8cb",
+    "style": "apdesk",
+    "ap": "x4",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "Apollo Solo",
+    "brand": "Universal Audio",
+    "kind": "loose",
+    "lw": 179.9,
+    "lh": 46.7,
+    "depth": 121.1,
+    "kg": 0.63,
+    "w": 10,
+    "color": "#c9cbce",
+    "style": "apsolo",
+    "ap": "solo"
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "UAD-2 Satellite TB3",
+    "brand": "Universal Audio",
+    "kind": "loose",
+    "lw": 178,
+    "lh": 44,
+    "depth": 171,
+    "kg": 1.02,
+    "w": 30,
+    "color": "#38393c",
+    "style": "desk"
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "Volt 476",
+    "brand": "Universal Audio",
+    "kind": "loose",
+    "lw": 212,
+    "lh": 66,
+    "depth": 132,
+    "kg": 0.92,
+    "w": 5,
+    "wmax": 6.7,
+    "color": "#e9e4da",
+    "style": "desk",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "4-710d",
+    "brand": "Universal Audio",
+    "u": 2,
+    "depth": 305,
+    "kg": 5.2,
+    "w": 60,
+    "color": "#c9cbcd",
+    "finish": "brushed",
+    "style": "outboard",
+    "art": "ua4710",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "6176 Channel Strip",
+    "brand": "Universal Audio",
+    "u": 2,
+    "depth": 311,
+    "kg": 5.4,
+    "w": 40,
+    "color": "#c7c9cc",
+    "finish": "brushed",
+    "style": "outboard",
+    "art": "ua6176",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "LA-610 MkII",
+    "brand": "Universal Audio",
+    "u": 2,
+    "depth": 311,
+    "kg": 5.4,
+    "w": 30,
+    "color": "#1c1d1f",
+    "style": "outboard",
+    "art": "la610",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "2-610S",
+    "brand": "Universal Audio",
+    "u": 2,
+    "depth": 311,
+    "kg": 5.56,
+    "w": 30,
+    "color": "#c7c9cc",
+    "finish": "brushed",
+    "style": "outboard",
+    "art": "ua2610",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "1176LN Classic",
+    "brand": "Universal Audio",
+    "u": 2,
+    "depth": 311,
+    "kg": 5,
+    "w": 13,
+    "color": "#17181a",
+    "style": "outboard",
+    "art": "ua1176",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "2-1176",
+    "brand": "Universal Audio",
+    "u": 2,
+    "depth": 311,
+    "kg": 4.35,
+    "w": 25,
+    "color": "#c7c9cc",
+    "finish": "brushed",
+    "style": "outboard",
+    "art": "ua2_1176",
+    "ficha": true
+  },
+  {
+    "cat": "Universal Audio",
+    "name": "Teletronix LA-2A",
+    "brand": "Universal Audio",
+    "u": 3,
+    "depth": 184,
+    "kg": 5.9,
+    "w": 35,
+    "color": "#c9cbcd",
+    "finish": "powder",
+    "style": "outboard",
+    "art": "la2a",
+    "ficha": true
+  },
+  {
+    "cat": "iConnectivity",
+    "name": "PlayAUDIO1U",
+    "brand": "iConnectivity",
+    "u": 1,
+    "depth": 200,
+    "kg": 2.7,
+    "w": 20,
+    "color": "#cfd1d4",
+    "finish": "brushed",
+    "style": "pa1u",
+    "art": "pa1u",
+    "ficha": true
+  },
+  {
+    "cat": "iConnectivity",
+    "name": "PlayAUDIO2U",
+    "brand": "iConnectivity",
+    "u": 2,
+    "depth": 200,
+    "kg": 3.8,
+    "w": 48,
+    "color": "#cfd1d4",
+    "finish": "brushed",
+    "style": "pa2u",
+    "art": "pa2u",
+    "ficha": true
+  },
+  {
+    "cat": "iConnectivity",
+    "name": "PlayAUDIO12",
+    "brand": "iConnectivity",
+    "kind": "loose",
+    "lw": 214,
+    "lh": 37,
+    "depth": 140,
+    "kg": 0.965,
+    "w": 10,
+    "color": "#cfd1d4",
+    "style": "pa12",
+    "ficha": true
+  },
+  {
+    "cat": "iConnectivity",
+    "name": "mioXL",
+    "brand": "iConnectivity",
+    "u": 1,
+    "depth": 120,
+    "kg": 1.85,
+    "w": 12,
+    "wmax": 36,
+    "color": "#c4c6c8",
+    "finish": "brushed",
+    "style": "midi",
+    "art": "mioxl",
+    "ports": 12
+  },
+  {
+    "cat": "iConnectivity",
+    "name": "mioXM",
+    "brand": "iConnectivity",
+    "kind": "loose",
+    "lw": 214,
+    "lh": 37,
+    "depth": 140,
+    "kg": 0.99,
+    "w": 8,
+    "wmax": 36,
+    "color": "#1e1f21",
+    "style": "desk",
+    "ficha": true
+  },
+  {
+    "cat": "iConnectivity",
+    "name": "mio10",
+    "brand": "iConnectivity",
+    "u": 1,
+    "depth": 130,
+    "kg": 1.4,
+    "w": 8,
+    "color": "#c4c6c8",
+    "finish": "brushed",
+    "style": "midi",
+    "art": "mio10",
+    "ports": 10
+  },
+  {
+    "cat": "iConnectivity",
+    "name": "iCRS bandeja de rack 1U",
+    "brand": "iConnectivity",
+    "u": 1,
+    "depth": 200,
+    "kg": 1,
+    "w": 0,
+    "color": "#1f2123",
+    "style": "shelf"
+  },
+  {
+    "cat": "DirectOut",
+    "name": "PRODIGY.MC",
+    "brand": "DirectOut",
+    "u": 2,
+    "depth": 254,
+    "kg": 10,
+    "w": 20,
+    "wmax": 110,
+    "color": "#15171a",
+    "style": "prodigy",
+    "art": "prodigy",
+    "ficha": true
+  },
+  {
+    "cat": "DirectOut",
+    "name": "PRODIGY.MP",
+    "brand": "DirectOut",
+    "u": 2,
+    "depth": 254,
+    "kg": 10,
+    "w": 20,
+    "wmax": 110,
+    "color": "#15171a",
+    "style": "prodigy",
+    "art": "prodigy",
+    "ficha": true
+  },
+  {
+    "cat": "DirectOut",
+    "name": "PRODIGY.MX",
+    "brand": "DirectOut",
+    "u": 2,
+    "depth": 254,
+    "kg": 10,
+    "w": 25,
+    "wmax": 80,
+    "color": "#15171a",
+    "style": "prodigy",
+    "art": "prodigy"
+  },
+  {
+    "cat": "DirectOut",
+    "name": "MAVEN.A",
+    "brand": "DirectOut",
+    "u": 2,
+    "depth": 254,
+    "kg": 8,
+    "w": 20,
+    "wmax": 55,
+    "color": "#15171a",
+    "style": "prodigy",
+    "art": "prodigy"
+  },
+  {
+    "cat": "DirectOut",
+    "name": "ANDIAMO (3ª gen.)",
+    "brand": "DirectOut",
+    "u": 1,
+    "depth": 254,
+    "kg": 4,
+    "w": 30,
+    "color": "#15171a",
+    "style": "interface",
+    "art": "andiamo",
+    "ficha": true
+  },
+  {
+    "cat": "DirectOut",
+    "name": "ANDIAMO 2.XT",
+    "brand": "DirectOut",
+    "u": 2,
+    "depth": 280,
+    "kg": 6.5,
+    "w": 45,
+    "color": "#15171a",
+    "style": "interface",
+    "art": "andiamo"
+  },
+  {
+    "cat": "DirectOut",
+    "name": "EXBOX.MD",
+    "brand": "DirectOut",
+    "kind": "loose",
+    "lw": 140,
+    "lh": 42,
+    "depth": 140,
+    "kg": 1,
+    "w": 12,
+    "color": "#2b2e32",
+    "style": "desk",
+    "ficha": true
+  },
+  {
+    "cat": "DirectOut",
+    "name": "EXBOX.RAV",
+    "brand": "DirectOut",
+    "kind": "loose",
+    "lw": 140,
+    "lh": 42,
+    "depth": 140,
+    "kg": 1,
+    "w": 12,
+    "color": "#2b2e32",
+    "style": "desk",
+    "ficha": true
+  },
+  {
+    "cat": "DirectOut",
+    "name": "EXBOX.SG",
+    "brand": "DirectOut",
+    "kind": "loose",
+    "lw": 140,
+    "lh": 42,
+    "depth": 140,
+    "kg": 1,
+    "w": 12,
+    "color": "#2b2e32",
+    "style": "desk",
+    "ficha": true
+  },
+  {
+    "cat": "DirectOut",
+    "name": "BOX.MOUNT XL (bandeja 1U)",
+    "brand": "DirectOut",
+    "u": 1,
+    "depth": 200,
+    "kg": 0.9,
+    "w": 0,
+    "color": "#1f2123",
+    "style": "shelf"
+  },
+  {
+    "cat": "DirectOut",
+    "name": "M.1k2",
+    "brand": "DirectOut",
+    "u": 2,
+    "depth": 254,
+    "kg": 4,
+    "w": 30,
+    "color": "#1b1d20",
+    "style": "prodigy",
+    "art": "m1k2",
+    "ficha": true
+  },
+  {
+    "cat": "DirectOut",
+    "name": "MONTONE.42",
+    "brand": "DirectOut",
+    "u": 1,
+    "depth": 254,
+    "kg": 4,
+    "w": 15,
+    "color": "#1b1d20",
+    "style": "prodigy",
+    "art": "montone",
+    "ficha": true
+  },
+  {
+    "cat": "RME",
+    "name": "Fireface UFX II",
+    "brand": "RME",
+    "u": 1,
+    "depth": 210,
+    "depthMax": 240,
+    "kg": 2.8,
+    "w": 22,
+    "wmax": 36,
+    "color": "#bfc6cd",
+    "finish": "brushed",
+    "art": "ufx3",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "combo",
+          "n": 4,
+          "lab": "MIC/INST 9–12",
+          "r": 10
+        },
+        {
+          "k": "screen",
+          "w": 44,
+          "h": 26,
+          "pitch": 52
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 9,
+          "pitch": 26,
+          "lab": "SELECT"
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "PHONES"
+        },
+        {
+          "k": "usbA",
+          "n": 1,
+          "lab": "DURec"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB 2"
+        },
+        {
+          "k": "usbA",
+          "n": 1,
+          "lab": "ARC"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "rows": 2,
+          "lab": "WORD"
+        },
+        {
+          "k": "toslink",
+          "n": 4,
+          "rows": 2,
+          "lab": "ADAT/SPDIF"
+        },
+        {
+          "k": "xlrF",
+          "n": 1,
+          "lab": "AES IN"
+        },
+        {
+          "k": "xlrM",
+          "n": 1,
+          "lab": "AES OUT"
+        },
+        {
+          "k": "xlrM",
+          "n": 2,
+          "lab": "OUT 1/2"
+        },
+        {
+          "k": "trs",
+          "n": 6,
+          "rows": 2,
+          "lab": "LINE OUT 3–8"
+        },
+        {
+          "k": "trs",
+          "n": 8,
+          "rows": 2,
+          "lab": "LINE IN 1–8"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "Fireface UFX+",
+    "brand": "RME",
+    "u": 1,
+    "depth": 210,
+    "depthMax": 240,
+    "kg": 3,
+    "w": 22,
+    "wmax": 36,
+    "color": "#bfc6cd",
+    "finish": "brushed",
+    "art": "ufx3",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "combo",
+          "n": 4,
+          "lab": "MIC/INST 9–12",
+          "r": 10
+        },
+        {
+          "k": "screen",
+          "w": 44,
+          "h": 26,
+          "pitch": 52
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 9,
+          "pitch": 26,
+          "lab": "SELECT"
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "PHONES"
+        },
+        {
+          "k": "usbA",
+          "n": 1,
+          "lab": "DURec"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "tb",
+          "n": 1,
+          "lab": "TB"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB 3"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "rows": 2,
+          "lab": "MADI"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "rows": 2,
+          "lab": "WORD"
+        },
+        {
+          "k": "toslink",
+          "n": 4,
+          "rows": 2,
+          "lab": "ADAT"
+        },
+        {
+          "k": "xlrF",
+          "n": 1,
+          "lab": "AES"
+        },
+        {
+          "k": "xlrM",
+          "n": 1,
+          "lab": ""
+        },
+        {
+          "k": "xlrM",
+          "n": 2,
+          "lab": "OUT 1/2"
+        },
+        {
+          "k": "trs",
+          "n": 6,
+          "rows": 2,
+          "lab": "LINE OUT 3–8"
+        },
+        {
+          "k": "trs",
+          "n": 8,
+          "rows": 2,
+          "lab": "LINE IN 1–8"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "Fireface 802 FS",
+    "brand": "RME",
+    "u": 1,
+    "depth": 235,
+    "depthMax": 242,
+    "kg": 2.8,
+    "w": 22,
+    "wmax": 30,
+    "color": "#bfc6cd",
+    "finish": "brushed",
+    "art": "rme802",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "combo",
+          "n": 4,
+          "lab": "MIC/INST 9–12",
+          "r": 10
+        },
+        {
+          "k": "knob",
+          "n": 4,
+          "r": 6,
+          "pitch": 17,
+          "lab": "GAIN"
+        },
+        {
+          "k": "led",
+          "n": 8,
+          "rows": 2,
+          "pitch": 5,
+          "lab": "SIG"
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "PHONES"
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 7.5,
+          "pitch": 20,
+          "lab": "MONITOR"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB 2"
+        },
+        {
+          "k": "usbA",
+          "n": 1,
+          "lab": "ARC"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "rows": 2,
+          "lab": "WORD"
+        },
+        {
+          "k": "toslink",
+          "n": 4,
+          "rows": 2,
+          "lab": "ADAT/SPDIF"
+        },
+        {
+          "k": "xlrF",
+          "n": 1,
+          "lab": "AES"
+        },
+        {
+          "k": "xlrM",
+          "n": 1,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 8,
+          "rows": 2,
+          "lab": "LINE OUT 1–8"
+        },
+        {
+          "k": "trs",
+          "n": 8,
+          "rows": 2,
+          "lab": "LINE IN 1–8"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "Fireface UCX II",
+    "brand": "RME",
+    "u": 1,
+    "width": "left",
+    "depth": 130,
+    "kg": 0.91,
+    "w": 13,
+    "color": "#bfc6cd",
+    "finish": "brushed",
+    "art": "rmeucx",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "combo",
+          "n": 2,
+          "lab": "MIC 1/2",
+          "r": 9.6
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "INST 3/4"
+        },
+        {
+          "k": "screen",
+          "w": 30,
+          "h": 20,
+          "pitch": 34
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 7.5,
+          "pitch": 20,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "usbA",
+          "n": 1,
+          "lab": "DURec"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "WC"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "rows": 2,
+          "lab": "OPT"
+        },
+        {
+          "k": "rca",
+          "n": 2,
+          "rows": 2,
+          "lab": "SPDIF"
+        },
+        {
+          "k": "trs",
+          "n": 6,
+          "rows": 2,
+          "lab": "OUT 1–6"
+        },
+        {
+          "k": "trs",
+          "n": 4,
+          "rows": 2,
+          "lab": "IN 5–8"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "ADI-2 Pro FS R Black Edition",
+    "brand": "RME",
+    "u": 1,
+    "width": "left",
+    "depth": 130,
+    "depthMax": 150,
+    "kg": 1,
+    "w": 10,
+    "wmax": 22,
+    "color": "#1c1d1f",
+    "art": "rmeadi2",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "PHONES",
+          "r": 5
+        },
+        {
+          "k": "screen",
+          "w": 44,
+          "h": 28,
+          "pitch": 50
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 7,
+          "pitch": 20,
+          "lab": "VOL"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "⏻"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "rows": 2,
+          "lab": "OPT"
+        },
+        {
+          "k": "rca",
+          "n": 1,
+          "lab": "SPDIF"
+        },
+        {
+          "k": "xlrM",
+          "n": 2,
+          "lab": "OUT",
+          "r": 9
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "rows": 2,
+          "lab": "OUT"
+        },
+        {
+          "k": "combo",
+          "n": 2,
+          "lab": "IN",
+          "r": 9.6
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "ADI-2 Pro EX",
+    "brand": "RME",
+    "u": 1,
+    "width": "left",
+    "depth": 160,
+    "kg": 1.15,
+    "w": 12,
+    "wmax": 24,
+    "color": "#1c1d1f",
+    "art": "rmeadi2",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "PHONES",
+          "r": 5
+        },
+        {
+          "k": "screen",
+          "w": 44,
+          "h": 28,
+          "pitch": 50
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 7,
+          "pitch": 20,
+          "lab": "VOL"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "⏻"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "rows": 2,
+          "lab": "OPT"
+        },
+        {
+          "k": "rca",
+          "n": 1,
+          "lab": "SPDIF"
+        },
+        {
+          "k": "xlrM",
+          "n": 2,
+          "lab": "OUT",
+          "r": 9
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "rows": 2,
+          "lab": "OUT"
+        },
+        {
+          "k": "combo",
+          "n": 2,
+          "lab": "IN",
+          "r": 9.6
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "ADI-2 DAC FS",
+    "brand": "RME",
+    "u": 1,
+    "width": "left",
+    "depth": 130,
+    "depthMax": 150,
+    "kg": 1,
+    "w": 7,
+    "wmax": 18,
+    "color": "#3a3c40",
+    "art": "rmeadi2",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES",
+          "r": 5
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "IEM",
+          "r": 3
+        },
+        {
+          "k": "screen",
+          "w": 44,
+          "h": 28,
+          "pitch": 50
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 7,
+          "pitch": 20,
+          "lab": "VOL"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "⏻"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "toslink",
+          "n": 1,
+          "lab": "OPT"
+        },
+        {
+          "k": "rca",
+          "n": 1,
+          "lab": "SPDIF"
+        },
+        {
+          "k": "xlrM",
+          "n": 2,
+          "lab": "XLR OUT",
+          "r": 9
+        },
+        {
+          "k": "rca",
+          "n": 2,
+          "lab": "RCA OUT"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "ADI-2/4 Pro SE",
+    "brand": "RME",
+    "u": 1,
+    "width": "left",
+    "depth": 160,
+    "depthMax": 180,
+    "kg": 1.2,
+    "w": 14,
+    "wmax": 30,
+    "color": "#1c1d1f",
+    "art": "rmeadi2",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "PHONES",
+          "r": 5
+        },
+        {
+          "k": "screen",
+          "w": 44,
+          "h": 28,
+          "pitch": 50
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 7,
+          "pitch": 20,
+          "lab": "VOL"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "⏻"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "rows": 2,
+          "lab": "OPT"
+        },
+        {
+          "k": "xlrM",
+          "n": 2,
+          "lab": "OUT",
+          "r": 9
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "rows": 2,
+          "lab": "OUT"
+        },
+        {
+          "k": "combo",
+          "n": 2,
+          "lab": "IN",
+          "r": 9.6
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "MADIface XT II",
+    "brand": "RME",
+    "u": 1,
+    "width": "left",
+    "depth": 130,
+    "kg": 1.03,
+    "w": 9,
+    "wmax": 12,
+    "color": "#bfc6cd",
+    "finish": "brushed",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "combo",
+          "n": 2,
+          "lab": "MIC/LINE",
+          "r": 9.6
+        },
+        {
+          "k": "screen",
+          "w": 30,
+          "h": 20,
+          "pitch": 34
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 7.5,
+          "pitch": 20,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "PHONES"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB 3"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "rows": 2,
+          "lab": "MADI OPT"
+        },
+        {
+          "k": "bnc",
+          "n": 4,
+          "rows": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "MADI TP"
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "rows": 2,
+          "lab": "OUT"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "AVB Tool",
+    "brand": "RME",
+    "u": 1,
+    "width": "left",
+    "depth": 130,
+    "kg": 1,
+    "w": 13,
+    "color": "#bfc6cd",
+    "finish": "brushed",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "combo",
+          "n": 4,
+          "lab": "MIC/LINE",
+          "r": 8.6
+        },
+        {
+          "k": "screen",
+          "w": 28,
+          "h": 20,
+          "pitch": 32
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 6.5,
+          "pitch": 17,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "AVB"
+        },
+        {
+          "k": "sfp",
+          "n": 1,
+          "lab": "SFP"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "xlrM",
+          "n": 2,
+          "lab": "OUT",
+          "r": 9
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "M-32 AD Pro II",
+    "brand": "RME",
+    "u": 1,
+    "depth": 243,
+    "kg": 2.8,
+    "w": 25,
+    "wmax": 45,
+    "color": "#c9cdd1",
+    "finish": "brushed",
+    "art": "rmempro",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 40,
+          "h": 24,
+          "pitch": 46
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 6.5,
+          "pitch": 17,
+          "lab": ""
+        },
+        {
+          "k": "led",
+          "n": 32,
+          "rows": 2,
+          "pitch": 5.6,
+          "lab": "INPUT 1–32"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 2,
+          "lab": "PSU 1 · 2"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "AVB"
+        },
+        {
+          "k": "sfp",
+          "n": 1,
+          "lab": "MADI"
+        },
+        {
+          "k": "bnc",
+          "n": 4,
+          "rows": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "toslink",
+          "n": 4,
+          "rows": 2,
+          "lab": "ADAT"
+        },
+        {
+          "k": "db25",
+          "n": 4,
+          "rows": 2,
+          "lab": "ANALOG IN 1–32",
+          "pitch": 52
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "M-32 DA Pro II",
+    "brand": "RME",
+    "u": 1,
+    "depth": 243,
+    "kg": 2.8,
+    "w": 30,
+    "wmax": 45,
+    "color": "#c9cdd1",
+    "finish": "brushed",
+    "art": "rmempro",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 40,
+          "h": 24,
+          "pitch": 46
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 6.5,
+          "pitch": 17,
+          "lab": ""
+        },
+        {
+          "k": "led",
+          "n": 32,
+          "rows": 2,
+          "pitch": 5.6,
+          "lab": "OUTPUT 1–32"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 2,
+          "lab": "PSU 1 · 2"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "AVB"
+        },
+        {
+          "k": "sfp",
+          "n": 1,
+          "lab": "MADI"
+        },
+        {
+          "k": "bnc",
+          "n": 4,
+          "rows": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "toslink",
+          "n": 4,
+          "rows": 2,
+          "lab": "ADAT"
+        },
+        {
+          "k": "db25",
+          "n": 4,
+          "rows": 2,
+          "lab": "ANALOG OUT 1–32",
+          "pitch": 52
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "M-1620 Pro",
+    "brand": "RME",
+    "u": 1,
+    "depth": 243,
+    "kg": 2.8,
+    "w": 30,
+    "wmax": 45,
+    "color": "#c9cdd1",
+    "finish": "brushed",
+    "art": "rmempro",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 40,
+          "h": 24,
+          "pitch": 46
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 6.5,
+          "pitch": 17,
+          "lab": ""
+        },
+        {
+          "k": "led",
+          "n": 24,
+          "rows": 2,
+          "pitch": 5.6,
+          "lab": "IN · OUT"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "AVB"
+        },
+        {
+          "k": "sfp",
+          "n": 1,
+          "lab": "MADI"
+        },
+        {
+          "k": "bnc",
+          "n": 4,
+          "rows": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "toslink",
+          "n": 4,
+          "rows": 2,
+          "lab": "ADAT"
+        },
+        {
+          "k": "db25",
+          "n": 1,
+          "lab": "IN 1–8"
+        },
+        {
+          "k": "trs",
+          "n": 8,
+          "rows": 2,
+          "lab": "LINE OUT"
+        },
+        {
+          "k": "trs",
+          "n": 8,
+          "rows": 2,
+          "lab": "LINE IN 9–16"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "12Mic",
+    "brand": "RME",
+    "u": 1,
+    "depth": 243,
+    "kg": 2.8,
+    "w": 20,
+    "wmax": 30,
+    "color": "#c9cdd1",
+    "finish": "brushed",
+    "art": "rmempro",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 40,
+          "h": 24,
+          "pitch": 46
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 6.5,
+          "pitch": 17,
+          "lab": ""
+        },
+        {
+          "k": "led",
+          "n": 24,
+          "rows": 2,
+          "pitch": 6.4,
+          "lab": "GAIN · 48V"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "AVB"
+        },
+        {
+          "k": "sfp",
+          "n": 1,
+          "lab": "MADI"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "lab": "ADAT"
+        },
+        {
+          "k": "xlrF",
+          "n": 12,
+          "lab": "MIC/LINE IN 1–12",
+          "pitch": 23.4
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "12Mic-D",
+    "brand": "RME",
+    "u": 1,
+    "depth": 243,
+    "kg": 2.8,
+    "w": 20,
+    "wmax": 30,
+    "color": "#c9cdd1",
+    "finish": "brushed",
+    "art": "rmempro",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 40,
+          "h": 24,
+          "pitch": 46
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 6.5,
+          "pitch": 17,
+          "lab": ""
+        },
+        {
+          "k": "led",
+          "n": 24,
+          "rows": 2,
+          "pitch": 6.4,
+          "lab": "GAIN · 48V"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "DANTE"
+        },
+        {
+          "k": "sfp",
+          "n": 1,
+          "lab": "MADI"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "lab": "ADAT"
+        },
+        {
+          "k": "xlrF",
+          "n": 12,
+          "lab": "MIC/LINE IN 1–12",
+          "pitch": 23.4
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "M-32 DA",
+    "brand": "RME",
+    "u": 2,
+    "depth": 235,
+    "depthMax": 242,
+    "kg": 3,
+    "w": 23,
+    "wmax": 30,
+    "color": "#2c5896",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "led",
+          "n": 32,
+          "rows": 4,
+          "pitch": 7,
+          "lab": "OUTPUT 1–32"
+        },
+        {
+          "k": "btn",
+          "n": 6,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "led",
+          "n": 8,
+          "rows": 2,
+          "pitch": 7,
+          "lab": "SYNC"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 4,
+          "rows": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "toslink",
+          "n": 6,
+          "rows": 2,
+          "lab": "MADI · ADAT"
+        }
+      ],
+      [
+        {
+          "k": "db25",
+          "n": 4,
+          "lab": "ANALOG OUT 1–32",
+          "pitch": 52
+        },
+        {
+          "k": "trs",
+          "n": 8,
+          "rows": 2,
+          "lab": "OUT 1–8"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "M-16 DA",
+    "brand": "RME",
+    "u": 2,
+    "depth": 235,
+    "depthMax": 242,
+    "kg": 2.5,
+    "w": 15,
+    "wmax": 20,
+    "color": "#2c5896",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "led",
+          "n": 16,
+          "rows": 2,
+          "pitch": 7,
+          "lab": "OUTPUT 1–16"
+        },
+        {
+          "k": "btn",
+          "n": 6,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "led",
+          "n": 8,
+          "rows": 2,
+          "pitch": 7,
+          "lab": "SYNC"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 4,
+          "rows": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "toslink",
+          "n": 4,
+          "rows": 2,
+          "lab": "MADI · ADAT"
+        }
+      ],
+      [
+        {
+          "k": "db25",
+          "n": 2,
+          "lab": "ANALOG OUT 1–16",
+          "pitch": 52
+        },
+        {
+          "k": "trs",
+          "n": 16,
+          "rows": 2,
+          "lab": "OUT 1–16"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "M-32 AD",
+    "brand": "RME",
+    "u": 2,
+    "depth": 200,
+    "kg": 3,
+    "w": 30,
+    "wmax": 40,
+    "color": "#2c5896",
+    "art": "spec",
+    "fp": [
+      [
+        {
+          "k": "led",
+          "n": 32,
+          "rows": 4,
+          "pitch": 7,
+          "lab": "INPUT 1–32"
+        },
+        {
+          "k": "btn",
+          "n": 6,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "led",
+          "n": 8,
+          "rows": 2,
+          "pitch": 7,
+          "lab": "SYNC"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 4,
+          "rows": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "toslink",
+          "n": 6,
+          "rows": 2,
+          "lab": "MADI · ADAT"
+        }
+      ],
+      [
+        {
+          "k": "db25",
+          "n": 4,
+          "lab": "ANALOG IN 1–32",
+          "pitch": 52
+        },
+        {
+          "k": "trs",
+          "n": 8,
+          "rows": 2,
+          "lab": "IN 1–8"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "OctaMic XTC",
+    "brand": "RME",
+    "u": 1,
+    "depth": 235,
+    "depthMax": 242,
+    "kg": 3,
+    "w": 14,
+    "wmax": 20,
+    "color": "#2c5896",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "combo",
+          "n": 4,
+          "lab": "MIC/LINE 5–8 (Hi-Z)",
+          "r": 9.6
+        },
+        {
+          "k": "screen",
+          "w": 36,
+          "h": 24,
+          "pitch": 42
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 6.5,
+          "pitch": 17,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "usbB",
+          "n": 2,
+          "lab": "USB"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "rows": 2,
+          "lab": "WC"
+        },
+        {
+          "k": "toslink",
+          "n": 4,
+          "rows": 2,
+          "lab": "MADI · ADAT"
+        },
+        {
+          "k": "db25",
+          "n": 1,
+          "lab": "AES"
+        },
+        {
+          "k": "xlrM",
+          "n": 4,
+          "lab": "LINE OUT",
+          "r": 9
+        },
+        {
+          "k": "combo",
+          "n": 4,
+          "lab": "MIC/LINE 1–4",
+          "r": 9.6
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "Micstasy",
+    "brand": "RME",
+    "u": 2,
+    "depth": 235,
+    "depthMax": 242,
+    "kg": 3,
+    "w": 24,
+    "wmax": 40,
+    "color": "#2c5896",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "trs",
+          "n": 8,
+          "lab": "INST/LINE 1–8"
+        },
+        {
+          "k": "knob",
+          "n": 8,
+          "r": 6,
+          "pitch": 22,
+          "lab": "GAIN 1–8"
+        },
+        {
+          "k": "led",
+          "n": 16,
+          "rows": 2,
+          "pitch": 6,
+          "lab": "48V · ϕ"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "WC"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "lab": "ADAT"
+        },
+        {
+          "k": "db25",
+          "n": 1,
+          "lab": "AES IN"
+        },
+        {
+          "k": "xlrM",
+          "n": 8,
+          "lab": "OUT 1–8",
+          "r": 9
+        }
+      ],
+      [
+        {
+          "k": "xlrF",
+          "n": 8,
+          "lab": "MIC/LINE IN 1–8",
+          "pitch": 26
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "ADI-8 QS",
+    "brand": "RME",
+    "u": 1,
+    "depth": 235,
+    "depthMax": 242,
+    "kg": 3,
+    "w": 23,
+    "wmax": 30,
+    "color": "#2c5896",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "led",
+          "n": 16,
+          "rows": 2,
+          "pitch": 7,
+          "lab": "IN · OUT LEVEL"
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 6,
+          "pitch": 17,
+          "lab": ""
+        },
+        {
+          "k": "btn",
+          "n": 6,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "WC"
+        },
+        {
+          "k": "toslink",
+          "n": 4,
+          "rows": 2,
+          "lab": "ADAT"
+        },
+        {
+          "k": "db25",
+          "n": 1,
+          "lab": "AES"
+        },
+        {
+          "k": "trs",
+          "n": 8,
+          "rows": 2,
+          "lab": "OUT 1–8"
+        },
+        {
+          "k": "trs",
+          "n": 8,
+          "rows": 2,
+          "lab": "IN 1–8"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "ADI-648",
+    "brand": "RME",
+    "u": 1,
+    "depth": 235,
+    "depthMax": 242,
+    "kg": 2,
+    "w": 9,
+    "wmax": 20,
+    "color": "#2c5896",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "led",
+          "n": 16,
+          "rows": 2,
+          "pitch": 7,
+          "lab": "ADAT IN · OUT"
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 4,
+          "rows": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "lab": "MADI"
+        },
+        {
+          "k": "toslink",
+          "n": 16,
+          "rows": 2,
+          "lab": "ADAT 1–8 IN · OUT",
+          "pitch": 13
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "ADI-642",
+    "brand": "RME",
+    "u": 1,
+    "depth": 235,
+    "depthMax": 242,
+    "kg": 2,
+    "w": 6,
+    "wmax": 20,
+    "color": "#2c5896",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "led",
+          "n": 16,
+          "rows": 2,
+          "pitch": 7,
+          "lab": "AES IN · OUT"
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "AC"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 4,
+          "rows": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "lab": "MADI"
+        },
+        {
+          "k": "xlrF",
+          "n": 4,
+          "lab": "AES IN",
+          "r": 9
+        },
+        {
+          "k": "xlrM",
+          "n": 4,
+          "lab": "AES OUT",
+          "r": 9
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "MADI Router",
+    "brand": "RME",
+    "u": 1,
+    "depth": 240,
+    "kg": 2.8,
+    "w": 30,
+    "wmax": 75,
+    "color": "#2c5896",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 40,
+          "h": 24,
+          "pitch": 46
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 6.5,
+          "pitch": 17,
+          "lab": ""
+        },
+        {
+          "k": "led",
+          "n": 24,
+          "rows": 2,
+          "pitch": 6,
+          "lab": "MADI 1–12"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 2,
+          "lab": "PSU 1 · 2"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "usbA",
+          "n": 1,
+          "lab": ""
+        },
+        {
+          "k": "sfp",
+          "n": 2,
+          "lab": "SFP"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "WC"
+        },
+        {
+          "k": "toslink",
+          "n": 8,
+          "rows": 2,
+          "lab": "MADI OPT 1–4"
+        },
+        {
+          "k": "bnc",
+          "n": 8,
+          "rows": 2,
+          "lab": "MADI COAX 1–4"
+        },
+        {
+          "k": "rj45",
+          "n": 4,
+          "lab": "MADI TP 1–4"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "Babyface Pro FS",
+    "brand": "RME",
+    "kind": "loose",
+    "lw": 108,
+    "lh": 35,
+    "depth": 181,
+    "kg": 0.68,
+    "w": 3.7,
+    "wmax": 5.4,
+    "color": "#cfd3d7",
+    "finish": "brushed",
+    "style": "apsolo",
+    "top": "bfpro",
+    "hf": 17,
+    "ficha": true,
+    "sideL": [
+      [
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "12V"
+        },
+        {
+          "k": "din",
+          "n": 1,
+          "lab": "MIDI",
+          "r": 6.2
+        },
+        {
+          "k": "toslink",
+          "n": 1,
+          "lab": "ADAT OUT"
+        },
+        {
+          "k": "toslink",
+          "n": 1,
+          "lab": "ADAT IN"
+        }
+      ]
+    ],
+    "sideR": [
+      [
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES 6.3",
+          "r": 4.5
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES 3.5",
+          "r": 3
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "LINE IN 3",
+          "r": 4.5
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "LINE IN 4",
+          "r": 4.5
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "MADIface Pro",
+    "brand": "RME",
+    "kind": "loose",
+    "lw": 108,
+    "lh": 35,
+    "depth": 181,
+    "kg": 0.68,
+    "w": 4,
+    "wmax": 6.3,
+    "color": "#2f5fa3",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES",
+          "r": 4.4
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "IEM",
+          "r": 2.6
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "lab": "MADI"
+        },
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "MADIface USB",
+    "brand": "RME",
+    "kind": "loose",
+    "lw": 112,
+    "lh": 27,
+    "depth": 83,
+    "kg": 0.273,
+    "w": 2,
+    "color": "#2f5fa3",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "MADI IN · OUT"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "lab": "MADI OPT"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "Digiface USB",
+    "brand": "RME",
+    "kind": "loose",
+    "lw": 128,
+    "lh": 22,
+    "depth": 55,
+    "kg": 0.22,
+    "w": 1.2,
+    "wmax": 2,
+    "color": "#2f5fa3",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "toslink",
+          "n": 8,
+          "rows": 1,
+          "lab": "ADAT 1–4 IN · OUT",
+          "pitch": 12
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES",
+          "r": 3.6
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "usbA",
+          "n": 1,
+          "lab": "USB"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "Digiface AVB",
+    "brand": "RME",
+    "kind": "loose",
+    "lw": 112,
+    "lh": 26,
+    "depth": 83,
+    "kg": 0.3,
+    "w": 1.5,
+    "wmax": 2,
+    "color": "#2f5fa3",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "AVB"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES",
+          "r": 3.6
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "Digiface Dante",
+    "brand": "RME",
+    "kind": "loose",
+    "lw": 170,
+    "lh": 26,
+    "depth": 84,
+    "kg": 0.5,
+    "w": 3,
+    "wmax": 6,
+    "color": "#2f5fa3",
+    "art": "spec",
+    "fp": [
+      [
+        {
+          "k": "rj45",
+          "n": 4,
+          "lab": "DANTE · NET"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "WC/MADI"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES",
+          "r": 3.6
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB 3"
+        },
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "RME",
+    "name": "Digiface AES",
+    "brand": "RME",
+    "kind": "loose",
+    "lw": 215,
+    "lh": 44,
+    "depth": 130,
+    "kg": 0.88,
+    "w": 3,
+    "color": "#bfc6cd",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 30,
+          "h": 20,
+          "pitch": 34
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 6,
+          "pitch": 16,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "db25",
+          "n": 2,
+          "lab": "AES 1–8 · 9–16"
+        },
+        {
+          "k": "xlrM",
+          "n": 1,
+          "lab": "AES",
+          "r": 8
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Ferrofish",
+    "name": "Pulse16",
+    "brand": "Ferrofish",
+    "u": 1,
+    "depth": 180,
+    "depthMax": 190,
+    "kg": 2,
+    "w": 12,
+    "color": "#c9cccf",
+    "finish": "brushed",
+    "art": "ffpulse",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 56,
+          "h": 30,
+          "pitch": 62
+        },
+        {
+          "k": "screen",
+          "w": 56,
+          "h": 30,
+          "pitch": 62
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 7,
+          "pitch": 20,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "⏻"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "12V"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "rows": 2,
+          "lab": "WC"
+        },
+        {
+          "k": "toslink",
+          "n": 8,
+          "rows": 2,
+          "lab": "ADAT 1–4"
+        },
+        {
+          "k": "trs",
+          "n": 16,
+          "rows": 2,
+          "lab": "OUT 1–16",
+          "pitch": 13
+        },
+        {
+          "k": "trs",
+          "n": 16,
+          "rows": 2,
+          "lab": "IN 1–16",
+          "pitch": 13
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Ferrofish",
+    "name": "Pulse16 MX",
+    "brand": "Ferrofish",
+    "u": 1,
+    "depth": 180,
+    "depthMax": 190,
+    "kg": 2,
+    "w": 12,
+    "color": "#c9cccf",
+    "finish": "brushed",
+    "art": "ffpulse",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 56,
+          "h": 30,
+          "pitch": 62
+        },
+        {
+          "k": "screen",
+          "w": 56,
+          "h": 30,
+          "pitch": 62
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 7,
+          "pitch": 20,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "⏻"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "12V"
+        },
+        {
+          "k": "sfp",
+          "n": 1,
+          "lab": "MADI"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "rows": 2,
+          "lab": "WC"
+        },
+        {
+          "k": "toslink",
+          "n": 8,
+          "rows": 2,
+          "lab": "ADAT 1–4"
+        },
+        {
+          "k": "trs",
+          "n": 16,
+          "rows": 2,
+          "lab": "OUT 1–16",
+          "pitch": 13
+        },
+        {
+          "k": "trs",
+          "n": 16,
+          "rows": 2,
+          "lab": "IN 1–16",
+          "pitch": 13
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Ferrofish",
+    "name": "Pulse16 DX",
+    "brand": "Ferrofish",
+    "u": 1,
+    "depth": 180,
+    "depthMax": 190,
+    "kg": 2,
+    "w": 12,
+    "color": "#c9cccf",
+    "finish": "brushed",
+    "art": "ffpulse",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 56,
+          "h": 30,
+          "pitch": 62
+        },
+        {
+          "k": "screen",
+          "w": 56,
+          "h": 30,
+          "pitch": 62
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 7,
+          "pitch": 20,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "⏻"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "12V"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "DANTE"
+        },
+        {
+          "k": "sfp",
+          "n": 1,
+          "lab": "MADI"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "rows": 2,
+          "lab": "WC"
+        },
+        {
+          "k": "toslink",
+          "n": 8,
+          "rows": 2,
+          "lab": "ADAT"
+        },
+        {
+          "k": "trs",
+          "n": 16,
+          "rows": 2,
+          "lab": "OUT 1–16",
+          "pitch": 12
+        },
+        {
+          "k": "trs",
+          "n": 16,
+          "rows": 2,
+          "lab": "IN 1–16",
+          "pitch": 12
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Ferrofish",
+    "name": "A32pro",
+    "brand": "Ferrofish",
+    "u": 1,
+    "depth": 253,
+    "depthMax": 310,
+    "kg": 4.1,
+    "w": 30,
+    "color": "#16171a",
+    "art": "ffa32",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "⏻"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 2,
+          "lab": "12V A · B"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "MIDI",
+          "r": 2.6
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "WC"
+        },
+        {
+          "k": "sfp",
+          "n": 2,
+          "lab": "MADI"
+        },
+        {
+          "k": "toslink",
+          "n": 8,
+          "rows": 2,
+          "lab": "ADAT 1–4"
+        },
+        {
+          "k": "db25",
+          "n": 4,
+          "rows": 2,
+          "lab": "ANALOG I/O",
+          "pitch": 52
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Ferrofish",
+    "name": "A32pro Dante",
+    "brand": "Ferrofish",
+    "u": 1,
+    "depth": 253,
+    "depthMax": 290,
+    "kg": 3.5,
+    "w": 30,
+    "color": "#16171a",
+    "art": "ffa32",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "⏻"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 2,
+          "lab": "12V A · B"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "MIDI",
+          "r": 2.6
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "WC"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "DANTE"
+        },
+        {
+          "k": "sfp",
+          "n": 2,
+          "lab": "MADI"
+        },
+        {
+          "k": "toslink",
+          "n": 8,
+          "rows": 2,
+          "lab": "ADAT 1–4"
+        },
+        {
+          "k": "db25",
+          "n": 4,
+          "rows": 2,
+          "lab": "ANALOG I/O",
+          "pitch": 52
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Ferrofish",
+    "name": "A32",
+    "brand": "Ferrofish",
+    "u": 1,
+    "depth": 270,
+    "kg": 4.1,
+    "w": 30,
+    "color": "#16171a",
+    "art": "ffa32",
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "⏻"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 2,
+          "lab": "12V"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 4,
+          "rows": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "toslink",
+          "n": 10,
+          "rows": 2,
+          "lab": "MADI · ADAT"
+        },
+        {
+          "k": "db25",
+          "n": 8,
+          "rows": 2,
+          "lab": "ANALOG 1–32",
+          "pitch": 46
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Ferrofish",
+    "name": "A32 Dante",
+    "brand": "Ferrofish",
+    "u": 1,
+    "depth": 270,
+    "kg": 4.1,
+    "w": 32,
+    "color": "#16171a",
+    "art": "ffa32",
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "⏻"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "DANTE"
+        },
+        {
+          "k": "dc",
+          "n": 2,
+          "lab": "12V"
+        },
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "din",
+          "n": 2,
+          "lab": "MIDI"
+        },
+        {
+          "k": "bnc",
+          "n": 4,
+          "rows": 2,
+          "lab": "MADI · WC"
+        },
+        {
+          "k": "toslink",
+          "n": 8,
+          "rows": 1,
+          "lab": "ADAT"
+        },
+        {
+          "k": "db25",
+          "n": 8,
+          "rows": 2,
+          "lab": "ANALOG 1–32",
+          "pitch": 46
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Ferrofish",
+    "name": "A16 MK-II",
+    "brand": "Ferrofish",
+    "u": 1,
+    "depth": 170,
+    "kg": 3.2,
+    "w": 20,
+    "color": "#16171a",
+    "art": "ffa32",
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "screen",
+          "w": 58,
+          "h": 30,
+          "pitch": 64
+        },
+        {
+          "k": "btn",
+          "n": 4,
+          "rows": 2,
+          "pitch": 12,
+          "lab": ""
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "⏻"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "toslink",
+          "n": 2,
+          "lab": "MADI"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "WC"
+        },
+        {
+          "k": "toslink",
+          "n": 4,
+          "rows": 2,
+          "lab": "ADAT A · B"
+        },
+        {
+          "k": "trs",
+          "n": 32,
+          "rows": 2,
+          "lab": "ANALOG I/O 1–16",
+          "pitch": 11.5
+        },
+        {
+          "k": "din",
+          "n": 3,
+          "lab": "MIDI"
+        },
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Ferrofish",
+    "name": "VERTOpro 32",
+    "brand": "Ferrofish",
+    "u": 1,
+    "width": "left",
+    "depth": 135,
+    "kg": 1,
+    "w": 12,
+    "color": "#16171a",
+    "art": "ffverto",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 60,
+          "h": 34,
+          "pitch": 66
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 6.5,
+          "pitch": 18,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "usbC",
+          "n": 1,
+          "lab": "USB"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "12V"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "DANTE"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "WC"
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "MIDI",
+          "r": 2.6
+        },
+        {
+          "k": "toslink",
+          "n": 8,
+          "rows": 2,
+          "lab": "ADAT 1–4"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Ferrofish",
+    "name": "VERTOpro 64",
+    "brand": "Ferrofish",
+    "u": 1,
+    "width": "left",
+    "depth": 135,
+    "kg": 1,
+    "w": 14,
+    "color": "#16171a",
+    "art": "ffverto",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 60,
+          "h": 34,
+          "pitch": 66
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 6.5,
+          "pitch": 18,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "usbC",
+          "n": 1,
+          "lab": "USB"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "12V"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "DANTE"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "WC"
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "MIDI",
+          "r": 2.6
+        },
+        {
+          "k": "toslink",
+          "n": 16,
+          "rows": 2,
+          "lab": "ADAT 1–8",
+          "pitch": 11
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Ferrofish",
+    "name": "VERTOpro MX",
+    "brand": "Ferrofish",
+    "u": 1,
+    "width": "left",
+    "depth": 135,
+    "kg": 1,
+    "w": 12,
+    "color": "#16171a",
+    "art": "ffverto",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 60,
+          "h": 34,
+          "pitch": 66
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 6.5,
+          "pitch": 18,
+          "lab": ""
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        },
+        {
+          "k": "usbC",
+          "n": 1,
+          "lab": "USB"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "12V"
+        },
+        {
+          "k": "rj45",
+          "n": 2,
+          "lab": "DANTE"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "WC"
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "MIDI",
+          "r": 2.6
+        },
+        {
+          "k": "sfp",
+          "n": 2,
+          "lab": "MADI 1 · 2"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Computadoras",
+    "name": "Legion Pro 7 (Gen 10, RTX 5080) cerrada",
+    "brand": "Lenovo",
+    "kind": "loose",
+    "lw": 364.4,
+    "lh": 26.7,
+    "depth": 275.9,
+    "kg": 2.72,
+    "w": 60,
+    "wmax": 400,
+    "color": "#2a2c30",
+    "style": "laptop",
+    "ficha": true,
+    "url": "https://www.fonearena.com/blog/478943/lenovo-legion-pro-7i-gen-10-review.html",
+    "sideL": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC IN"
+        },
+        {
+          "k": "hdmi",
+          "n": 1,
+          "lab": "HDMI 2.1"
+        },
+        {
+          "k": "usbC",
+          "n": 1,
+          "lab": "USB-C PD"
+        },
+        {
+          "k": "tb",
+          "n": 1,
+          "lab": "TB4"
+        },
+        {
+          "k": "usbA",
+          "n": 1,
+          "lab": "USB-A 10G"
+        }
+      ]
+    ],
+    "sideR": [
+      [
+        {
+          "k": "trs",
+          "n": 1,
+          "r": 3,
+          "lab": "AUDIO"
+        },
+        {
+          "k": "usbA",
+          "n": 2,
+          "lab": "USB-A"
+        },
+        {
+          "k": "rj45",
+          "n": 1,
+          "lab": "LAN 2.5G"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Computadoras",
+    "name": "TB-BOX + DeckLink Duo 2",
+    "model": "TB-BOX",
+    "brand": "AVMatrix",
+    "kind": "loose",
+    "lw": 139,
+    "lh": 42,
+    "depth": 138,
+    "kg": 1.37,
+    "w": 25,
+    "wmax": 36,
+    "color": "#1e2023",
+    "art": "spec",
+    "url": "https://www.streamingvalley.nl/product/avmatrix-tb-box-thunderbolt-pcie-expansion-dock/",
+    "fp": [
+      [
+        {
+          "k": "led",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "12V DC"
+        },
+        {
+          "k": "tb",
+          "n": 2,
+          "lab": "TB3 / USB4"
+        },
+        {
+          "k": "hdmi",
+          "n": 1,
+          "lab": "DP 1.4"
+        },
+        {
+          "k": "usbA",
+          "n": 1,
+          "lab": "USB 3.1"
+        }
+      ],
+      [
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "SDI OUT 1"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "SDI OUT 2"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "SDI OUT 3"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "SDI OUT 4"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Interfaces",
+    "name": "APC mini mk2",
+    "brand": "AKAI",
+    "kind": "loose",
+    "lw": 210.3,
+    "lh": 30.5,
+    "depth": 240.8,
+    "kg": 0.92,
+    "w": 2.5,
+    "color": "#1a1b1d",
+    "art": "spec",
+    "top": "apc",
+    "url": "https://www.perfectcircuit.com/akai-apc-mini-mk2.html",
+    "fp": [
+      [
+        {
+          "k": "led",
+          "n": 1,
+          "lab": ""
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "usbC",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "r": 3,
+          "lab": "MIDI OUT"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Interfaces",
+    "name": "U-Phoria UMC22",
+    "brand": "Behringer",
+    "kind": "loose",
+    "lw": 163,
+    "lh": 46,
+    "depth": 125,
+    "kg": 0.4,
+    "w": 2.5,
+    "color": "#25272b",
+    "art": "spec",
+    "url": "https://musicstore.com/en_OE/EUR/Behringer-U-Phoria-UMC22/art-PCM0012133-000",
+    "fp": [
+      [
+        {
+          "k": "combo",
+          "n": 1,
+          "lab": "MIC",
+          "r": 9
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "INST"
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 5,
+          "pitch": 16,
+          "lab": "GAIN"
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 5,
+          "pitch": 16,
+          "lab": "OUT"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "OUT L"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "OUT R"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Computadoras",
+    "name": "CalDigit TS5 Plus",
+    "brand": "CalDigit",
+    "kind": "loose",
+    "lw": 155,
+    "lh": 47,
+    "depth": 127.9,
+    "kg": 0.9,
+    "w": 20,
+    "wmax": 330,
+    "color": "#6b6f75",
+    "art": "spec",
+    "fp": [
+      [
+        {
+          "k": "trs",
+          "n": 1,
+          "r": 3,
+          "lab": "AUDIO"
+        },
+        {
+          "k": "usbC",
+          "n": 2,
+          "lab": "USB-C 10G"
+        },
+        {
+          "k": "usbA",
+          "n": 1,
+          "lab": "USB-A"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "DC 24V"
+        },
+        {
+          "k": "tb",
+          "n": 1,
+          "lab": "TB5 HOST"
+        },
+        {
+          "k": "tb",
+          "n": 2,
+          "lab": "TB5"
+        },
+        {
+          "k": "usbA",
+          "n": 2,
+          "lab": "USB-A 10G"
+        },
+        {
+          "k": "rj45",
+          "n": 1,
+          "lab": "10GbE"
+        },
+        {
+          "k": "hdmi",
+          "n": 1,
+          "lab": "DP 2.1"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Interfaces",
+    "name": "MiniFuse 2",
+    "brand": "Arturia",
+    "kind": "loose",
+    "lw": 200,
+    "lh": 43,
+    "depth": 100,
+    "kg": 0.5,
+    "w": 2.5,
+    "color": "#1d1e20",
+    "art": "spec",
+    "fp": [
+      [
+        {
+          "k": "combo",
+          "n": 1,
+          "lab": "IN 1",
+          "r": 9
+        },
+        {
+          "k": "combo",
+          "n": 1,
+          "lab": "IN 2",
+          "r": 9
+        },
+        {
+          "k": "knob",
+          "n": 2,
+          "r": 5,
+          "pitch": 16,
+          "lab": "GAIN"
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 7,
+          "pitch": 20,
+          "lab": "MONITOR"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "PHONES"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "usbC",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "usbA",
+          "n": 1,
+          "lab": "USB HUB"
+        },
+        {
+          "k": "din",
+          "n": 1,
+          "lab": "MIDI IN"
+        },
+        {
+          "k": "din",
+          "n": 1,
+          "lab": "MIDI OUT"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "OUT L"
+        },
+        {
+          "k": "trs",
+          "n": 1,
+          "lab": "OUT R"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Conmutación y red",
+    "name": "Switch Terow 2.5G PoE + SFP",
+    "brand": "Terow",
+    "kind": "loose",
+    "lw": 160,
+    "lh": 33,
+    "depth": 110,
+    "kg": 0.8,
+    "w": 10,
+    "wmax": 65,
+    "color": "#2a2d31",
+    "style": "netdesk",
+    "ports": 4,
+    "sfp": 2
+  },
+  {
+    "cat": "Conmutación y red",
+    "name": "TP-Link 5 bocas Gigabit",
+    "brand": "TP-Link",
+    "kind": "loose",
+    "lw": 160,
+    "lh": 25,
+    "depth": 100,
+    "kg": 0.6,
+    "w": 3,
+    "color": "#2a2d31",
+    "style": "netdesk",
+    "ports": 5,
+    "sfp": 0
+  },
+  {
+    "cat": "Interfaces",
+    "name": "MTC-30",
+    "model": "MTC-30",
+    "brand": "Doremidi",
+    "kind": "loose",
+    "lw": 205,
+    "lh": 45,
+    "depth": 120,
+    "kg": 0.55,
+    "w": 2.5,
+    "color": "#1c1d20",
+    "art": "spec",
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 34,
+          "h": 16,
+          "pitch": 42
+        },
+        {
+          "k": "btn",
+          "n": 3,
+          "pitch": 11
+        },
+        {
+          "k": "led",
+          "n": 2,
+          "lab": "MTC  LTC"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "usbB",
+          "n": 1,
+          "lab": "USB"
+        },
+        {
+          "k": "din",
+          "n": 1,
+          "lab": "MIDI IN"
+        },
+        {
+          "k": "din",
+          "n": 1,
+          "lab": "MIDI OUT"
+        },
+        {
+          "k": "din",
+          "n": 1,
+          "lab": "MIDI THRU"
+        },
+        {
+          "k": "xlrM",
+          "n": 1,
+          "lab": "SMPTE OUT"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Computadoras",
+    "name": "UltraStudio Recorder 3G",
+    "brand": "Blackmagic",
+    "kind": "loose",
+    "lw": 45,
+    "lh": 23,
+    "depth": 91.9,
+    "kg": 0.06,
+    "w": 2,
+    "color": "#2b2d31",
+    "art": "spec",
+    "fp": [
+      [
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "SDI IN"
+        },
+        {
+          "k": "hdmi",
+          "n": 1,
+          "lab": "HDMI IN"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "tb",
+          "n": 1,
+          "lab": "TB3"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Computadoras",
+    "name": "Dock TB4 21 puertos (SL-019)",
+    "brand": "Smartlinx",
+    "kind": "loose",
+    "lw": 150,
+    "lh": 30,
+    "depth": 90,
+    "kg": 0.45,
+    "w": 15,
+    "wmax": 150,
+    "color": "#b9bdc1",
+    "art": "dock"
+  },
+  {
+    "cat": "Brainstorm",
+    "name": "SR-112 Distripalyzer",
+    "brand": "Brainstorm",
+    "u": 1,
+    "depth": 206,
+    "kg": 1.8,
+    "w": 16,
+    "wmax": 18,
+    "color": "#e4e7ea",
+    "art": "bs112",
+    "ficha": true
+  },
+  {
+    "cat": "Brainstorm",
+    "name": "SR-28 Time Code Distributor",
+    "brand": "Brainstorm",
+    "u": 1,
+    "depth": 206,
+    "kg": 1.5,
+    "w": 12,
+    "wmax": 16,
+    "color": "#e4e7ea",
+    "art": "bs28",
+    "ficha": true
+  },
+  {
+    "cat": "Brainstorm",
+    "name": "DXD-16 Universal Clock",
+    "brand": "Brainstorm",
+    "u": 1,
+    "depth": 203,
+    "kg": 1.8,
+    "w": 30,
+    "wmax": 48,
+    "color": "#eceef0",
+    "art": "bsdxd",
+    "ficha": true
+  },
+  {
+    "cat": "Brainstorm",
+    "name": "DXD-8 Universal Clock",
+    "brand": "Brainstorm",
+    "u": 1,
+    "depth": 203,
+    "kg": 1.6,
+    "w": 16,
+    "wmax": 18,
+    "color": "#eceef0",
+    "art": "bsdxd",
+    "ficha": true
+  },
+  {
+    "cat": "Brainstorm",
+    "name": "DCD-24 Word Clock Distributor",
+    "brand": "Brainstorm",
+    "u": 1,
+    "depth": 206,
+    "kg": 1.8,
+    "w": 16,
+    "wmax": 18,
+    "color": "#e4e7ea",
+    "art": "bsdcd24",
+    "ficha": true
+  },
+  {
+    "cat": "Brainstorm",
+    "name": "DCD-8 Distripalyzer (discontinuado)",
+    "brand": "Brainstorm",
+    "u": 1,
+    "depth": 203,
+    "kg": 1.8,
+    "w": 20,
+    "wmax": 25,
+    "color": "#d9dcdf",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 72,
+          "h": 22,
+          "pitch": 78
+        },
+        {
+          "k": "btn",
+          "n": 6,
+          "pitch": 9,
+          "lab": "SET UP · ENTER · ◀▶▲▼"
+        },
+        {
+          "k": "led",
+          "n": 12,
+          "pitch": 4,
+          "lab": "WC A / B"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "pitch": 16,
+          "lab": "WC IN 3 · AES IN 3"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "12V"
+        },
+        {
+          "k": "toslink",
+          "n": 2,
+          "lab": "OPTICAL"
+        },
+        {
+          "k": "rca",
+          "n": 2,
+          "lab": "S/PDIF"
+        },
+        {
+          "k": "xlrF",
+          "n": 2,
+          "lab": "AES IN"
+        },
+        {
+          "k": "xlrM",
+          "n": 2,
+          "lab": "AES OUT"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "VIDEO REF"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "WC IN"
+        },
+        {
+          "k": "bnc",
+          "n": 8,
+          "lab": "WC OUT 1-8"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Brainstorm",
+    "name": "DCD-12 Word Clock Distributor (discontinuado)",
+    "brand": "Brainstorm",
+    "u": 1,
+    "depth": 206,
+    "kg": 1.5,
+    "w": 12,
+    "wmax": 16,
+    "color": "#d9dcdf",
+    "art": "spec",
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 50,
+          "h": 18,
+          "pitch": 56
+        },
+        {
+          "k": "btn",
+          "n": 6,
+          "pitch": 9,
+          "lab": "▲ ▼ ◀ ▶ VIEW SET UP"
+        },
+        {
+          "k": "led",
+          "n": 12,
+          "pitch": 4,
+          "lab": "REF · STATUS · WARN · POWER"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "LOCK"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 2,
+          "lab": "POWER A · B"
+        },
+        {
+          "k": "rj45",
+          "n": 1,
+          "lab": "ETHERNET"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "REF IN"
+        },
+        {
+          "k": "bnc",
+          "n": 12,
+          "lab": "WC OUT 1-12"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Brainstorm",
+    "name": "SR-15+ Distripalyzer (discontinuado)",
+    "brand": "Brainstorm",
+    "u": 1,
+    "depth": 230,
+    "kg": 2.7,
+    "w": 10,
+    "wmax": 12,
+    "color": "#d9dcdf",
+    "art": "spec",
+    "fp": [
+      [
+        {
+          "k": "xlrF",
+          "n": 1,
+          "lab": "IN B"
+        },
+        {
+          "k": "xlrM",
+          "n": 1,
+          "lab": "OUT 5"
+        },
+        {
+          "k": "sw",
+          "n": 4,
+          "lab": "SELECT · RISE · BEEP"
+        },
+        {
+          "k": "screen",
+          "w": 66,
+          "h": 16,
+          "pitch": 72
+        },
+        {
+          "k": "screen",
+          "w": 34,
+          "h": 16,
+          "pitch": 40
+        },
+        {
+          "k": "knob",
+          "n": 5,
+          "r": 3.2,
+          "pitch": 10,
+          "lab": "LEVEL 1-5"
+        },
+        {
+          "k": "led",
+          "n": 8,
+          "pitch": 4,
+          "lab": ""
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "iec",
+          "n": 1,
+          "lab": "115/230V"
+        },
+        {
+          "k": "bnc",
+          "n": 4,
+          "lab": "COLOR ID · VIDEO REF"
+        },
+        {
+          "k": "db9v",
+          "n": 1,
+          "lab": "RS-232"
+        },
+        {
+          "k": "db25",
+          "n": 1,
+          "lab": "PARALLEL"
+        },
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "RELAY · TONE"
+        },
+        {
+          "k": "xlrM",
+          "n": 4,
+          "lab": "OUT 1-4"
+        },
+        {
+          "k": "xlrF",
+          "n": 1,
+          "lab": "IN A"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Brainstorm",
+    "name": "SR-26 Time Code Distributor (discontinuado)",
+    "brand": "Brainstorm",
+    "u": 1,
+    "depth": 114,
+    "kg": 1.13,
+    "w": 1,
+    "wmax": 2,
+    "color": "#d9dcdf",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "xlrF",
+          "n": 2,
+          "lab": "INPUT A · B"
+        },
+        {
+          "k": "sw",
+          "n": 3,
+          "lab": "RESHAPE A · B · 1×6"
+        },
+        {
+          "k": "knob",
+          "n": 6,
+          "r": 3,
+          "pitch": 9,
+          "lab": "LEVEL"
+        },
+        {
+          "k": "xlrM",
+          "n": 6,
+          "lab": "OUTPUTS 1-6"
+        },
+        {
+          "k": "led",
+          "n": 1,
+          "lab": "POWER"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "9 VAC"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Brainstorm",
+    "name": "SR-3R Time Code Repair Kit",
+    "brand": "Brainstorm",
+    "kind": "loose",
+    "lw": 216,
+    "lh": 41,
+    "depth": 127,
+    "kg": 0.5,
+    "w": 3,
+    "color": "#2a2c30",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 60,
+          "h": 16,
+          "pitch": 66
+        },
+        {
+          "k": "sw",
+          "n": 6,
+          "lab": "READER · MODE · START · SELECT"
+        },
+        {
+          "k": "led",
+          "n": 8,
+          "pitch": 4,
+          "lab": "TC · VIDEO · RATE"
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "TC IN · OUT"
+        },
+        {
+          "k": "knob",
+          "n": 1,
+          "r": 3,
+          "pitch": 10,
+          "lab": "LEVEL"
+        },
+        {
+          "k": "bnc",
+          "n": 2,
+          "lab": "VIDEO"
+        },
+        {
+          "k": "sw",
+          "n": 1,
+          "lab": "75Ω"
+        },
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "9V"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Brainstorm",
+    "name": "SA-1 Time Code Analyzer",
+    "brand": "Brainstorm",
+    "kind": "loose",
+    "lw": 127,
+    "lh": 38,
+    "depth": 133,
+    "kg": 0.4,
+    "w": 4,
+    "color": "#2a2c30",
+    "art": "spec",
+    "ficha": true,
+    "fp": [
+      [
+        {
+          "k": "screen",
+          "w": 52,
+          "h": 14,
+          "pitch": 56
+        },
+        {
+          "k": "screen",
+          "w": 26,
+          "h": 14,
+          "pitch": 30
+        },
+        {
+          "k": "led",
+          "n": 6,
+          "pitch": 4,
+          "lab": ""
+        }
+      ]
+    ],
+    "rp": [
+      [
+        {
+          "k": "trs",
+          "n": 2,
+          "lab": "TC IN · LOOP"
+        },
+        {
+          "k": "bnc",
+          "n": 1,
+          "lab": "VIDEO"
+        },
+        {
+          "k": "db9v",
+          "n": 1,
+          "lab": "RS-232"
+        },
+        {
+          "k": "dc",
+          "n": 1,
+          "lab": "12V"
+        }
+      ]
+    ]
+  },
+  {
+    "cat": "Cymatic",
+    "name": "uTrack24",
+    "brand": "Cymatic",
+    "u": 1,
+    "depth": 200,
+    "depthMax": 225,
+    "kg": 1.5,
+    "w": 12,
+    "wmax": 22,
+    "color": "#d9661c",
+    "finish": "brushed",
+    "art": "utrack"
+  },
+  {
+    "cat": "Cymatic",
+    "name": "LP-16 Live Player",
+    "brand": "Cymatic",
+    "kind": "loose",
+    "lw": 240,
+    "lh": 65,
+    "depth": 157,
+    "kg": 0.7,
+    "w": 5,
+    "wmax": 12,
+    "color": "#101112",
+    "style": "apsolo",
+    "top": "lp16",
+    "hf": 30
+  },
+  {
+    "cat": "Cymatic",
+    "name": "LR-16 Live Recorder",
+    "brand": "Cymatic",
+    "kind": "loose",
+    "lw": 246,
+    "lh": 60,
+    "depth": 150,
+    "kg": 1,
+    "w": 5,
+    "wmax": 12,
+    "color": "#101112",
+    "style": "apsolo",
+    "top": "lr16",
+    "hf": 28
+  }
+]
