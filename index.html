@@ -380,6 +380,7 @@ label.fl input,label.fl select,label.fl textarea,.search{border-radius:6px;backg
             <label class="fl c-rack">Frente<select id="cStyle">
               <option value="generic">Genérico</option><option value="interface">Interfaz de audio</option><option value="shelf">Bandeja</option>
               <option value="network">Switch de red</option><option value="usb">USB</option><option value="patch">Patch XLR</option>
+              <option value="dpanel">Backpanel / Panel serie D</option>
               <option value="power">Energía</option><option value="vent">Ventilado</option><option value="blank">Tapa ciega</option><option value="drawer">Cajón</option>
             </select></label>
             <label class="fl c-rack">Ancho<select id="cWidth"><option value="full">19" completo</option><option value="left">½ rack izq.</option><option value="right">½ rack der.</option></select></label>
@@ -582,6 +583,9 @@ const LIB = [
   {cat:'Conmutación y red', name:'Hub USB de rack', brand:'Genérico', u:1, depth:150, kg:1.0, w:15, color:'#2b2e31', style:'usb'},
   {cat:'Energía', name:'M-8x2', brand:'Furman', u:1, depth:95, kg:2.27, w:0, color:'#141516', style:'power', art:'furman', ficha:true},
   {cat:'Energía', name:'Smart-UPS 1500 2U', brand:'APC', u:2, depth:477, kg:26.5, w:0, color:'#202224', style:'ups', art:'apcups', ficha:true},
+  {cat:'Paneles y accesorios', name:'Backpanel custom 1U · 12 fichas', brand:'', u:1, depth:45, kg:0.81, w:0, color:'#1c1d1f', style:'dpanel', defSide:'rear', nh:12, perU:12, holes:['xlrF','xlrF','xlrF','xlrF','xlrM','xlrM','xlrM','xlrM','ethercon','ethercon','pcon','pconO']},
+  {cat:'Paneles y accesorios', name:'Backpanel custom 1U · vacío', brand:'', u:1, depth:45, kg:0.45, w:0, color:'#1c1d1f', style:'dpanel', defSide:'rear', nh:12, perU:12},
+  {cat:'Paneles y accesorios', name:'Backpanel custom 2U · vacío', brand:'', u:2, depth:45, kg:0.8, w:0, color:'#1c1d1f', style:'dpanel', defSide:'rear', nh:24, perU:12},
   {cat:'Paneles y accesorios', name:'Patch panel 16 XLR', brand:'Neutrik', u:1, depth:60, kg:1.1, w:0, color:'#1e1f21', style:'patch', ports:16},
   {cat:'Paneles y accesorios', name:'Patch 8 XLR + 8 etherCON', brand:'Neutrik', u:1, depth:60, kg:1.2, w:0, color:'#1e1f21', style:'patchmix', ports:16},
   {cat:'Paneles y accesorios', name:'Panel D 1U · 12 huecos', brand:'', u:1, depth:45, kg:0.45, w:0, color:'#1c1d1f', style:'dpanel', nh:12},
@@ -906,7 +910,7 @@ const DCON = [['empty','Hueco vacío'],['xlrF','XLR hembra'],['xlrM','XLR macho'
 const DCON_KG = 0.03;
 const dPer = it=> [8,12,16].includes(+it.perU) ? +it.perU : 12;
 function dHoles(it){ const n = (it.u||1)*dPer(it); const h = (it.holes||[]).slice(0, n); while(h.length < n) h.push('empty'); return h; }
-function dKg(it){ const lb = LIB.find(l=> l.style==='dpanel' && l.u===it.u); const base = lb ? lb.kg : 0.45*it.u; return Math.round((base + dHoles(it).filter(t=> t!=='empty' && t!=='cover').length*DCON_KG)*100)/100; }
+function dKg(it){ const lb = LIB.find(l=> l.style==='dpanel' && !l.holes && l.u===it.u); const base = lb ? lb.kg : 0.45*it.u; return Math.round((base + dHoles(it).filter(t=> t!=='empty' && t!=='cover').length*DCON_KG)*100)/100; }
 const isShelf = it => it.style==='shelf' || it.style==='drawer';
 function demo(){
   const L = n => LIB.find(l=>l.name===n);
@@ -1046,7 +1050,7 @@ function virtualOf(a){
     spans.push({id:m.id, name:m.name, s0:slot, u:m.u, depth:m.depth}); slot += m.u + gap;
   });
   const u = Math.max(1, mods.length ? slot - 1 - gap : 4);
-  const depth = Math.max(a.depth||0, ...mods.map(m=>m.depth), 200);
+  const depth = Math.max(a.depth||0, ...mods.map(m=>m.depth), 100);
   return {id:a.id, name:a.name, type:'case', u, depth, model:null, shell:a.shell||'solid', items, cables, virtual:true, wheels:a.wheels!==false, spans, anvil:a};
 }
 const rackV = () => { const r = rack(); return isAnvil(r) ? virtualOf(r) : r; };
@@ -1189,7 +1193,7 @@ function renderRackForm(){
   const mm = r.type==='case' && r.model && caseById(r.model);
   $('#rModelInfo').innerHTML = mm ? `${esc(mm.brand)} ${esc(mm.model)} · exterior ${mm.W} × ${mm.H} × ${mm.D} mm · entre rieles ${mm.depth} mm · equipo hasta ${mm.fd} mm desde el riel delantero${mm.fdOk ? '' : ' (estimado)'} ${mm.note ? ' · ' + esc(mm.note) : ''} · ${fmt(mm.kg)} kg vacía${mm.wheels ? ' · con ruedas' : ''} · <a href="${mm.url}" target="_blank" rel="noopener">ficha</a>` : 'Elegí un modelo de SKB, Pelican, Gator o Thon, o dejá la genérica y cargá U y profundidad a mano.';
   $('#rackInch').textContent = `${fmtU(r.u)}U · ${fmt(r.depth/25.4,1)}" entre rieles`;
-  $('#depthPresets').innerHTML = [300,400,457,500,550,600].map(d=>`<button class="chip" aria-pressed="${r.depth===d}" data-d="${d}">${d}${d===457?' (18")':''}</button>`).join('');
+  $('#depthPresets').innerHTML = [200,250,300,400,457,500,550,600].map(d=>`<button class="chip" aria-pressed="${r.depth===d}" data-d="${d}">${d}${d===457?' (18")':''}</button>`).join('');
 }
 function renderLib(){
   const fold = t=> String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); const q = fold($('#libSearch').value.trim());
@@ -1201,7 +1205,7 @@ function renderLib(){
     const showBrand = l.brand && l.brand!==l.cat;
     if(l.kind==='dcon'){ html += `<div class="li"><span class="sw" style="background:${l.color}"></span><div style="min-width:0"><div class="nm">${esc(l.name)}</div><div class="sp">serie D · va en un panel D · 30 g</div></div><div class="ad"><button data-lib="${l.id}" data-side="rear" title="Poner en el próximo hueco libre del panel D elegido (o crea uno atrás)">+ Ficha</button></div></div>`; return; }
     const spec = l.kind==='loose' ? `suelto · ${l.lw}×${l.lh}×${l.depth} mm` : `${l.u}U${l.width&&l.width!=='full'?' ½':''} · ${l.depth} mm`;
-    const btns = l.kind==='loose' ? `<button data-lib="${l.id}" data-side="front" title="Agregar suelto, apoyado en una bandeja">+ Suelto</button>` : `<button data-lib="${l.id}" data-side="front" title="Agregar al frente">+F</button><button data-lib="${l.id}" data-side="rear" title="Agregar atrás">+A</button>`;
+    const btns = l.kind==='loose' ? `<button data-lib="${l.id}" data-side="front" title="Agregar suelto, apoyado en una bandeja">+ Suelto</button>` : l.defSide==='rear' ? `<button data-lib="${l.id}" data-side="rear" title="Agregar atrás como backpanel">+Atrás</button><button data-lib="${l.id}" data-side="front" title="Agregar al frente">+F</button>` : `<button data-lib="${l.id}" data-side="front" title="Agregar al frente">+F</button><button data-lib="${l.id}" data-side="rear" title="Agregar atrás">+A</button>`;
     html += `<div class="li"><span class="sw" style="background:${l.color}"></span><div style="min-width:0"><div class="nm">${esc(showBrand?l.brand+' '+l.name:l.name)}</div><div class="sp">${spec} · ${fmt(l.kg)} kg${l.ficha?' · <span class="fi">ficha</span>':''}</div></div><div class="ad">${btns}</div></div>`;
   });
   $('#lib').innerHTML = html || '<div class="empty">Nada coincide. Probá con “Componente propio”.</div>';
@@ -1374,7 +1378,7 @@ $('#anvMods').addEventListener('click', e=>{ const b = e.target.closest('[data-a
   sel = null; commit({refit:true}); });
 $('#aName').addEventListener('input', e=>{ rack().name = e.target.value || 'Anvil'; save(); renderTabs(); });
 $('#aGap').addEventListener('change', e=>{ rack().gapU = Math.max(0, Math.min(6, parseInt(e.target.value)||0)); commit({refit:true}); });
-$('#aDepth').addEventListener('change', e=>{ const a = rack(), need = Math.max(200, ...anvilMods(a).map(m=>m.depth)); const v = parseInt(e.target.value)||need; a.depth = v > need ? Math.min(1200, v) : 0; if(v < need) toast(`No puede ser menos que el rack más profundo: ${need} mm.`); commit({refit:true}); });
+$('#aDepth').addEventListener('change', e=>{ const a = rack(), need = Math.max(100, ...anvilMods(a).map(m=>m.depth)); const v = parseInt(e.target.value)||need; a.depth = v > need ? Math.min(1200, v) : 0; if(v < need) toast(`No puede ser menos que el rack más profundo: ${need} mm.`); commit({refit:true}); });
 $('#aShell').addEventListener('change', e=>{ rack().shell = e.target.value; commit(); });
 $('#aWheels').addEventListener('change', e=>{ rack().wheels = e.target.checked; commit({refit:true}); });
 $('#insp').addEventListener('click', e=>{ const b = e.target.closest('[data-goto]'); if(b) goRack(b.dataset.goto, b.dataset.item); });
