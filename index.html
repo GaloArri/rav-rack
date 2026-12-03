@@ -13,11 +13,12 @@
 <div class="app">
   <header class="top">
     <div class="brand">RAV Rack Builder <small>v1</small></div>
-    <input class="proj" id="projName" aria-label="Nombre del proyecto"><span class="sync" id="syncSt" data-s="off">Solo este navegador</span>
+    <input class="proj" id="projName" aria-label="Nombre del proyecto"><span class="sync" id="syncSt" data-s="off">Solo este navegador</span><span class="roflag" id="roFlag" hidden>Solo lectura</span>
     <div class="acts">
       <button class="btn" id="btnUndo" title="Deshacer (⌘Z / Ctrl+Z)" aria-label="Deshacer" disabled>↶</button><button class="btn" id="btnRedo" title="Rehacer (⇧⌘Z / Ctrl+Y)" aria-label="Rehacer" disabled>↷</button>
       <button class="btn pri" id="btnPdf">PDF</button>
       <button class="btn" id="btnShot">Captura</button>
+      <button class="btn" id="btnShare" title="Link de solo lectura con QR, para abrir en el celular">Compartir</button>
       <button class="btn" id="btnExport">Exportar / Importar</button>
       <button class="btn" id="btnDemo">Cargar ejemplo</button>
       <button class="btn" id="btnTheme" title="Modo claro / oscuro" aria-label="Modo claro u oscuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -41,6 +42,7 @@
           <div class="note full" id="rModelInfo"></div>
           <label class="fl">Tipo<select id="rType"><option value="case">Case / valija</option><option value="open">Rack abierto</option></select></label>
           <label class="fl">Carcasa<select id="rShell"><option value="ghost">Translúcida</option><option value="solid">Sólida</option><option value="none">Oculta</option></select></label>
+          <div class="row full" style="gap:14px"><label class="chkl"><input id="rWheels" type="checkbox"> Con ruedas</label><label class="chkl"><input id="rRev" type="checkbox"> U de arriba a abajo</label></div>
         </div>
         <div id="anvilBox" hidden>
           <div class="f">
@@ -99,6 +101,7 @@
           <button class="btn sm" id="w2Photo" aria-pressed="false">Foto de fondo</button><span class="w2help">Conector → puntos de paso → destino · rueda: zoom · arrastrar: mover · doble clic en cable: punto nuevo · clic derecho en punto: borrar</span></div>
       </div>
       <div class="plano" id="plano" hidden>
+        <div class="pbar"><select id="pView" aria-label="Vista"><option value="front">Vista de frente</option><option value="rear">Vista de atrás</option><option value="side">Vista lateral</option><option value="top">Vista de arriba</option><option value="all">Lámina completa</option><option value="flow">Diagrama de flujo</option></select><label class="tgl" id="pFlowPow" hidden><input type="checkbox" id="pPow"> Energía</label><button class="btn sm" id="pFlowReset" hidden title="Vuelve a acomodar los bloques solos">Reordenar</button><label class="tgl"><input type="checkbox" id="pSimple"> Vista simplificada</label><label class="tgl"><input type="checkbox" id="pGhost"> Huella de lo de atrás</label></div>
         <svg id="planoSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Plano del rack: frente, atrás, lateral y planta"></svg>
         <div class="zoom"><button class="btn sm" id="zOut" aria-label="Alejar">−</button><button class="btn sm" id="zFit">Ajustar</button><button class="btn sm" id="zIn" aria-label="Acercar">+</button></div>
       </div>
@@ -120,6 +123,7 @@
           <button data-rm="shaded" title="Sombreado para trabajar: rápido, con sombras de contacto al quedar quieto">Shaded</button><button data-rm="wire" title="Solo aristas, como un dibujo técnico">Wireframe</button><button data-rm="render" title="Calidad de exportación: supermuestreo y oclusión ambiental (más lento)">Render</button><button id="tPhotos" aria-pressed="true" title="Usar las fotos reales de los equipos (frente y atrás). Apagado: frentes dibujados">Fotos</button>
         </div>
       </div>
+      <div class="btabs" id="bTabs" role="tablist"></div>
       <div class="tip" id="tip" hidden></div>
       <div class="cabbar" id="cabBar" hidden></div>
       <div class="hud" id="hud"></div>
@@ -138,7 +142,7 @@
         <div class="row cabctl"><button class="btn sm" id="wayAdd">+ Agregar vía</button><button class="btn sm" id="wayReset">Volver a las de fábrica</button></div></details>
         <div class="h3">Cables <span class="n">tocá uno para elegirlo · Supr lo borra</span></div>
         <div class="cabs" id="cabList"></div>
-        <div class="row cabctl"><button class="btn sm" id="cabClear">Borrar todos</button></div>
+        <div class="row cabctl"><button class="btn sm" id="cabTidy" title="Saca los recorridos dibujados a mano y vuelve a pasar todos los cables por los mazos, atados y a escuadra">Ordenar todos</button><button class="btn sm" id="cabClear">Borrar todos</button></div>
         <div class="h3">Puertos <span class="n">tocá uno y después el destino</span></div>
         <div class="fchips" id="cabFilt"></div>
         <input class="psearch" id="cabQ" type="search" placeholder="Buscar puerto o equipo (ej. MADI, OUT 3, Apollo)" aria-label="Buscar puerto">
@@ -150,6 +154,12 @@
         <div class="h">Elevación <span class="n" id="elevInfo"></span></div>
         <div class="elev-wrap"><div class="elev" id="elev"></div></div>
         <p class="note">Posiciones vistas de frente. Arrastrá un equipo a otra U (los demás se corren para hacerle lugar) o elegilo y usá las flechas ↑ ↓ del teclado.</p>
+      </section>
+      <section class="blk" id="grpBlk">
+        <div class="h">Grupos <span class="n" id="grpInfo"></span></div>
+        <div id="grpList"></div>
+        <div class="row" style="align-items:center"><button class="btn sm" id="grpAdd">+ Agregar grupo</button><label class="chkl" style="margin-left:auto"><input type="checkbox" id="grpPaint"> Pintar por grupo</label></div>
+        <p class="note">Cada equipo va a un grupo desde su ficha (abajo). Pintado por grupo, el rack, la elevación y el plano usan el color del grupo.</p>
       </section>
       <section class="blk" id="warnBlk">
         <div class="h">Chequeos</div>
@@ -171,6 +181,17 @@
     <div class="row phrow"><label class="btn sm">Elegir archivo<input type="file" id="phFile" accept="image/*" hidden></label><a class="btn sm" id="phSearch" target="_blank" rel="noopener">Buscar fotos ↗</a><button class="btn sm" id="phAuto">Recortar solo</button><button class="btn sm" id="phRot">Girar 180°</button><button class="btn sm danger" id="phDel">Quitar foto</button><span style="flex:1"></span><button class="btn pri" id="phUse">Usar foto</button><button class="btn" id="phClose">Cancelar</button></div>
     <div class="note">Así queda en el equipo:</div>
     <canvas id="phPrev" class="phprev"></canvas>
+  </div>
+</div>
+<div class="modal" id="mShare" hidden>
+  <div class="box" style="width:min(520px,100%)">
+    <div class="h">Compartir el proyecto</div>
+    <p class="note">Con este link se ven todos los racks del proyecto, con sus equipos, grupos y cables, en <b>solo lectura</b>: no se puede mover ni borrar nada. Abre directo en el rack elegido.</p>
+    <div class="row"><input id="shLink" class="search" readonly style="flex:1;min-width:0"><button class="btn pri" id="shCopy">Copiar link</button></div>
+    <div id="qrBox"><div id="qr"></div></div>
+    <p class="note" style="text-align:center">Escaneá el QR para abrirlo en el celular.</p>
+    <p class="note" id="shNote"></p>
+    <div class="row"><button class="btn" id="shClose" style="margin-left:auto">Cerrar</button></div>
   </div>
 </div>
 <div class="modal" id="mExport" hidden>
@@ -204,6 +225,7 @@
       <label><input type="checkbox" id="pdfPlano" checked> Plano técnico (frente, atrás, lateral, planta y rótulo)</label>
       <label><input type="checkbox" id="pdfIso" checked> Vista 3D 3/4, a página completa</label>
       <label><input type="checkbox" id="pdfViews" checked> Vistas 3D de frente, atrás, lateral y arriba</label>
+      <label><input type="checkbox" id="pdfFlow" checked> Diagrama de flujo (un bloque por equipo, armado desde los cables)</label>
       <label><input type="checkbox" id="pdfCables" checked> Cableado: esquema de conexiones, planilla y lista de compra (si hay cables)</label>
     </div>
     <div class="f">
@@ -219,6 +241,9 @@
 <div class="toast" id="toast" hidden></div>
 
 <div class="fatal" id="fatal" hidden></div>
+<script>/*! qrcode-generator 1.4.4 · (c) 2009 Kazuhiko Arase · MIT */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(t,r){var e=n("友");if(2!=e.length||38726!=(e[0]<<8|e[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+</script>
 <script type="importmap">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
@@ -279,6 +304,8 @@ const fmt = (n, d=1) => (Math.round(n * Math.pow(10,d)) / Math.pow(10,d)).toLoca
 
 /* ---------- Biblioteca (cargada desde data/catalog.json) ---------- */
 const UA='Universal Audio', IC='iConnectivity', DO='DirectOut', BS='Brainstorm', CY='Cymatic';
+const DB_COL = {interface:'#25282c', outboard:'#2b2e32', network:'#1d1f22', power:'#141516', ups:'#202224', usb:'#2b2e31', midi:'#26292d', switcher:'#3f6c95', patch:'#1e1f21', shelf:'#1b1d1f', drawer:'#1f2123', blank:'#1c1d1f', vent:'#1c1d1f', iconn:'#1d1e20', prodigy:'#24272b'};
+const foldT = t=> String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 LIB.forEach((l,i)=>{ l.id = 'lib'+i; if(!l.style) l.style = l.kind==='loose' ? 'desk' : 'interface'; });
 const BRANDS = ['Todo', 'Fichas serie D', UA, IC, DO, 'RME', 'Ferrofish', BS, CY, 'Shure', 'Otros'];
 let brandF = 'Todo';
@@ -376,7 +403,7 @@ function histRecord(){
   HIST.future.length = 0; HIST.cur = snap; HIST.t = now; updUndo();
 }
 function updUndo(){ const u = document.getElementById('btnUndo'), r = document.getElementById('btnRedo'); if(u) u.disabled = !HIST.past.length; if(r) r.disabled = !HIST.future.length; }
-function save(){ const snap = JSON.stringify(state); histRecord(); try{ localStorage.setItem(KEY, snap); }catch(e){} if(typeof syncSchedule === 'function') syncSchedule(); }
+function save(){ if(VIEW_ONLY) return; const snap = JSON.stringify(state); histRecord(); try{ localStorage.setItem(KEY, snap); }catch(e){} if(typeof syncSchedule === 'function') syncSchedule(); }
 /* ---------- datos compartidos: en Vercel, con /api/racks + Redis, todos los que entran ven y editan los mismos racks.
    Cada rack se guarda aparte (si dos personas tocan racks distintos no se pisan). Sin servidor sigue funcionando solo en este navegador. ---------- */
 const SYNC = {on:false, rev:0, synced:new Map(), meta:null, timer:0, poll:0, busy:false, pending:false};
@@ -384,7 +411,13 @@ window.__rbSync = SYNC;
 function syncStatus(s, msg){ const el = document.getElementById('syncSt'); if(el){ el.dataset.s = s; el.textContent = msg; el.title = s==='ok' ? 'Los cambios se guardan en el servidor y los ve cualquiera que abra esta página.' : s==='off' ? 'No hay servidor de datos: los racks quedan solo en este navegador.' : msg; } }
 async function syncApi(method, body, q){ const r = await fetch('/api/racks' + (q || ''), {method, headers: body ? {'Content-Type':'application/json'} : undefined, body: body ? JSON.stringify(body) : undefined, cache:'no-store'}); if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
 const rackJSON = r=> JSON.stringify(r);
-const metaJSON = ()=> JSON.stringify({name: state.name, order: state.racks.map(r=> r.id)});
+const QS = new URLSearchParams(location.search), VIEW_ONLY = QS.has('ver'), RACK_PARAM = QS.get('rack');
+const UIP = (()=>{ let p = {}; try{ p = JSON.parse(localStorage.getItem('rb-ui')||'{}'); }catch(e){} return Object.assign({grp:false, simple:false, ghost:true}, p); })();
+const uipSave = ()=>{ try{ localStorage.setItem('rb-ui', JSON.stringify(UIP)); }catch(e){} };
+const GRP_COLS = ['#d9480f','#2f9e44','#f59f00','#7048e8','#e03131','#1c7ed6','#0c8599','#c2255c'];
+const grpOf = it=> it && it.group ? (state.groups||[]).find(g=> g.id===it.group) : null;
+const icol = it=>{ const g = UIP.grp && grpOf(it); return g ? g.color : it.color; };
+const metaJSON = ()=> JSON.stringify({name: state.name, order: state.racks.map(r=> r.id), groups: state.groups || [], lib: state.lib || []});
 async function syncInit(){
   if(location.protocol === 'file:' || /claude\.ai|claudeusercontent/.test(location.host)){ syncStatus('off', 'Solo este navegador'); return; }
   syncStatus('busy', 'Conectando…');
@@ -409,6 +442,9 @@ function applyRemote(d, first){
   if(!out.length) return;
   state.racks = out;
   if(d.meta && d.meta.name && (first || !SYNC.meta || state.name === SYNC.meta.name)) state.name = d.meta.name;
+  if(d.meta && Array.isArray(d.meta.lib)){ const mine = new Map((state.lib||[]).map(l=> [l.key, l])); d.meta.lib.forEach(l=>{ if(!mine.has(l.key)) mine.set(l.key, l); }); state.lib = [...mine.values()]; if(typeof syncUserLib==='function') syncUserLib(); }
+  if(d.meta && Array.isArray(d.meta.groups) && (first || !SYNC.meta || JSON.stringify(state.groups||[]) === JSON.stringify(SYNC.meta.groups||[]))) state.groups = d.meta.groups;
+  if(first && RACK_PARAM && out.some(r=> r.id===RACK_PARAM)) state.active = RACK_PARAM;
   SYNC.meta = d.meta || null;
   if(!state.racks.some(r=> r.id===state.active)) state.active = state.racks[0].id;
   if(typeof sel !== 'undefined' && sel && !rackV().items.some(i=> i.id===sel)) sel = null;
@@ -578,6 +614,7 @@ function addItem(src, side){
 
 /* ---------- Render paneles ---------- */
 function renderTabs(){
+  $('#bTabs').innerHTML = state.racks.map(r=>`<button role="tab" aria-selected="${r.id===state.active}" data-id="${r.id}">${esc(r.name)}</button>`).join('') + (VIEW_ONLY ? '' : '<button class="add" data-add title="Nuevo rack">+</button>');
   $('#rackTabs').innerHTML = state.racks.map(r=>`<button class="tab${isAnvil(r)?' anv':''}" role="tab" aria-selected="${r.id===state.active}" data-id="${r.id}">${isAnvil(r)?'<span class="u">ANVIL</span> ':''}${esc(r.name)} <span class="u">${isAnvil(r) ? virtualOf(r).u : fmtU(r.u)}U</span></button>`).join('');
 }
 function renderAnvilForm(a){
@@ -594,7 +631,7 @@ function renderRackForm(){
   const anv = isAnvil(r); $('#rackFields').hidden = anv; $('#rackNote').hidden = anv; $('#anvilBox').hidden = !anv;
   $('#rackBlkTitle').firstChild.textContent = anv ? 'Anvil seleccionado ' : 'Rack seleccionado ';
   if(anv){ renderAnvilForm(r); return; }
-  $('#rName').value = r.name; $('#rU').value = r.u; $('#rDepth').value = r.depth; $('#rType').value = r.type; $('#rShell').value = r.shell||'ghost';
+  $('#rName').value = r.name; $('#rU').value = r.u; $('#rDepth').value = r.depth; $('#rType').value = r.type; $('#rShell').value = r.shell||'ghost'; $('#rWheels').checked = !!r.wheels; $('#rRev').checked = !!r.revU;
   const sel = $('#rModel'); if(!sel.dataset.built){ let h = '<option value="">Genérica · shockmount de madera</option>', fam = ''; CASES.forEach(c=>{ const f = c.brand + ' · ' + c.fam; if(f !== fam){ if(fam) h += '</optgroup>'; h += `<optgroup label="${esc(f)}">`; fam = f; } h += `<option value="${c.id}">${esc(c.model)} — ${c.u}U · ${c.depth} mm</option>`; }); sel.innerHTML = h + '</optgroup>'; sel.dataset.built = '1'; }
   sel.value = (r.type==='case' && r.model) || '';
   const mm = r.type==='case' && r.model && caseById(r.model);
@@ -602,21 +639,79 @@ function renderRackForm(){
   $('#rackInch').textContent = `${fmtU(r.u)}U · ${fmt(r.depth/25.4,1)}" entre rieles`;
   $('#depthPresets').innerHTML = [200,250,300,400,457,500,550,600].map(d=>`<button class="chip" aria-pressed="${r.depth===d}" data-d="${d}">${d}${d===457?' (18")':''}</button>`).join('');
 }
-function renderLib(){
-  const fold = t=> String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); const q = fold($('#libSearch').value.trim());
-  $('#brandChips').innerHTML = BRANDS.map(b=>`<button class="chip" aria-pressed="${b===brandF}" data-b="${esc(b)}">${esc(b)}</button>`).join('');
-  const isBrand = l => brandF==='Todo' || (brandF==='Otros' ? ![UA,IC,DO,'RME','Ferrofish',BS,CY,'Shure','Fichas serie D'].includes(l.cat) : l.cat===brandF);
-  let html = '', last = '';
-  LIB.filter(l => isBrand(l) && (!q || fold(l.name+' '+l.brand+' '+l.cat).includes(q))).forEach(l=>{
-    if(l.cat!==last){ html += `<div class="cat">${l.cat}</div>`; last = l.cat; }
-    const showBrand = l.brand && l.brand!==l.cat;
-    if(l.kind==='dcon'){ html += `<div class="li"><span class="sw" style="background:${l.color}"></span><div style="min-width:0"><div class="nm">${esc(l.name)}</div><div class="sp">serie D · va en un panel D · 30 g</div></div><div class="ad"><button data-lib="${l.id}" data-side="rear" title="Poner en el próximo hueco libre del panel D elegido (o crea uno atrás)">+ Ficha</button></div></div>`; return; }
-    const spec = l.kind==='loose' ? `suelto · ${l.lw}×${l.lh}×${l.depth} mm` : `${l.u}U${l.width&&l.width!=='full'?' ½':''} · ${l.depth} mm`;
-    const btns = l.kind==='loose' ? `<button data-lib="${l.id}" data-side="front" title="Agregar suelto, apoyado en una bandeja">+ Suelto</button>` : l.defSide==='rear' ? `<button data-lib="${l.id}" data-side="rear" title="Agregar atrás como backpanel">+Atrás</button><button data-lib="${l.id}" data-side="front" title="Agregar al frente">+F</button>` : `<button data-lib="${l.id}" data-side="front" title="Agregar al frente">+F</button><button data-lib="${l.id}" data-side="rear" title="Agregar atrás">+A</button>`;
-    html += `<div class="li"><span class="sw" style="background:${l.color}"></span><div style="min-width:0"><div class="nm">${esc(showBrand?l.brand+' '+l.name:l.name)}</div><div class="sp">${spec} · ${fmt(l.kg)} kg${l.ficha?' · <span class="fi">ficha</span>':''}</div></div><div class="ad">${btns}</div></div>`;
-  });
-  $('#lib').innerHTML = html || '<div class="empty">Nada coincide. Probá con “Componente propio”.</div>';
+/* biblioteca del equipo: entra en LIB como cualquier otro */
+function syncUserLib(){
+  for(let i = LIB.length - 1; i >= 0; i--) if(LIB[i].user) LIB.splice(i, 1);
+  const keys = new Set((state.lib||[]).map(l=> l.key));
+  LIB.forEach(l=>{ if(l.db) l.hide = keys.has(foldT(l.brand) + '|' + foldT(l.name)); });
+  // los de la biblioteca del equipo van primero: así ganan cuando se busca un equipo por nombre
+  (state.lib||[]).slice().reverse().forEach((l, i)=> LIB.unshift(Object.assign({}, l, {id:'ulib' + i, user:true})));
+  try{ Object.keys(RE).forEach(k=>{ if(k.startsWith('lib:')) delete RE[k]; }); }catch(e){}
 }
+var libOpen = new Set(), libAI = null;
+const brandKey = l => (l.brand || (l.cat==='Paneles y accesorios' ? 'RAV · Paneles y accesorios' : l.cat) || 'Otros').toUpperCase().replace('NETGEAR AV', 'NETGEAR').replace(/^ANTELOPE$/, 'ANTELOPE AUDIO').replace('GENÉRICO', 'GENÉRICO');
+function libRow(l){
+  if(l.kind==='dcon') return `<div class="li" draggable="true" data-libd="${l.id}"><span class="sw" style="background:${l.color}"></span><div style="min-width:0"><div class="nm">${esc(l.name)}</div><div class="sp">serie D · va en un panel D · 30 g</div></div><div class="ad"><button data-lib="${l.id}" data-side="rear" title="Poner en el próximo hueco libre del panel D elegido (o crea uno atrás)">+ Ficha</button></div></div>`;
+  const spec = l.kind==='loose' ? (l.guess ? 'suelto · medidas a confirmar' : `suelto · ${l.lw}×${l.lh}×${l.depth} mm`) : `${l.u}U${l.width&&l.width!=='full'?' ½':''} · ${l.depth} mm`;
+  const tag = l.ficha ? ' · <span class="fi">ficha</span>' : l.ai ? ' · <span class="fi ai">IA</span>' : '';
+  const btns = l.kind==='loose' ? `<button data-lib="${l.id}" data-side="front" title="Agregar suelto, apoyado en una bandeja">+ Suelto</button>` : l.defSide==='rear' ? `<button data-lib="${l.id}" data-side="rear" title="Agregar atrás como backpanel">+Atrás</button><button data-lib="${l.id}" data-side="front" title="Agregar al frente">+F</button>` : `<button data-lib="${l.id}" data-side="front" title="Agregar al frente">+F</button><button data-lib="${l.id}" data-side="rear" title="Agregar atrás">+A</button>`;
+  const ai = (l.db || l.guess) ? `<button class="aib" data-aiq="${esc((l.brand||'') + ' ' + l.name)}" title="Buscar la ficha real con IA y guardarla en la biblioteca">IA</button>` : '';
+  return `<div class="li" draggable="true" data-libd="${l.id}" title="Arrastralo al plano para ponerlo donde quieras"><span class="sw" style="background:${l.color}"></span><div style="min-width:0"><div class="nm">${esc(l.name)}</div><div class="sp">${spec} · ${fmt(l.kg)} kg${tag}</div></div><div class="ad">${ai}${btns}</div></div>`;
+}
+function renderLib(){
+  const q = foldT($('#libSearch').value.trim()), qs = $('#libSearch').value.trim();
+  const groups = new Map(); LIB.forEach(l=>{ if(l.hide) return; const k = brandKey(l); (groups.get(k) || groups.set(k, []).get(k)).push(l); });
+  const keys = [...groups.keys()].sort((a, b)=> a.localeCompare(b, 'es'));
+  const letters = [...new Set(keys.map(k=> /[A-Z]/.test(k[0]) ? k[0] : '#'))];
+  $('#brandChips').innerHTML = `<div class="az">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=> `<button data-az="${c}" ${letters.includes(c) ? '' : 'disabled'}>${c}</button>`).join('')}</div><div class="libcount">${LIB.length} equipos · ${keys.length} marcas</div>`;
+  let html = '';
+  if(q){
+    const toks = qs.split(/\s+/).map(foldT).filter(Boolean);
+    const hits = LIB.filter(l=>{ if(l.hide) return false; const h = foldT((l.brand||'') + ' ' + l.name + ' ' + (l.model||'') + ' ' + l.cat); return toks.every(t=> h.includes(t)) || foldT((l.brand||'') + l.name).includes(q); });
+    if(!hits.length && toks.length > 1){ const best = LIB.filter(l=> !l.hide && toks.filter(t=> foldT((l.brand||'') + l.name).includes(t)).length >= Math.max(1, toks.length - 1)); hits.push(...best); }
+    let last = ''; hits.slice(0, 250).forEach(l=>{ const k = brandKey(l); if(k!==last){ html += `<div class="cat">${esc(k)}</div>`; last = k; } html += libRow(l); });
+    html += `<div class="aicard">${libAI && libAI.q===qs ? libAI.html : `<div class="aih">${hits.length ? '¿No es ese?' : 'No está en la base.'}</div><p>La IA busca "${esc(qs)}" en internet y trae medidas, peso, consumo y conectores de la ficha del fabricante.</p><button class="btn sm pri" data-aiq="${esc(qs)}">Buscar con IA</button>`}</div>`;
+  } else {
+    keys.forEach(k=>{ const list = groups.get(k), open = libOpen.has(k);
+      html += `<div class="lbrand${open ? ' open' : ''}" data-brandk="${esc(k)}" id="br-${foldT(k)}"><button class="bh" data-bt="${esc(k)}"><span class="bl">${/[A-Z]/.test(k[0]) ? k[0] : '#'}</span><span class="bn">${esc(k)}</span><span class="bc">${list.length} ${list.length===1 ? 'equipo' : 'equipos'}</span><span class="chev">›</span></button>${open ? `<div class="bm">${list.map(libRow).join('')}</div>` : ''}</div>`; });
+  }
+  $('#lib').innerHTML = html || '<div class="empty">Nada coincide.</div>';
+}
+$('#lib').addEventListener('click', e=>{ const t = e.target.closest('[data-bt]'); if(!t) return; const k = t.dataset.bt; libOpen.has(k) ? libOpen.delete(k) : libOpen.add(k); renderLib(); });
+document.addEventListener('click', e=>{ const t = e.target.closest('#brandChips [data-az]'); if(!t) return; const el = [...document.querySelectorAll('#lib .lbrand')].find(b=> b.dataset.brandk.startsWith(t.dataset.az)); if(el){ libOpen.add(el.dataset.brandk); renderLib(); const n = document.getElementById(el.id); if(n) n.scrollIntoView({block:'start', behavior:'smooth'}); } });
+
+/* ---------- buscar la ficha de un equipo con IA (api/ficha en Vercel) ---------- */
+const AI_KEYS = ['xlrF','xlrM','combo','trs','ethercon','rj45','usbA','usbB','usbC','din','bnc','iec','pcon','pconO','toslink','hdmi','rca','db25','tb','sfp','speakon'];
+function aiToLib(f){
+  const rack = f.mount!=='loose' && +f.u > 0, style = {network:'network', power:'power', ups:'ups', usb:'usb', midi:'midi', amp:'power', video:'interface', audio:'interface', outboard:'outboard'}[f.category] || 'interface';
+  const rp = Array.isArray(f.rear) && f.rear.length ? [f.rear.filter(p=> AI_KEYS.includes(p.type)).slice(0, 24).map(p=> ({k:p.type, n:Math.max(1, Math.min(32, +p.count||1)), lab:String(p.label||'').slice(0, 14).toUpperCase(), ...(+p.count > 8 ? {rows:2} : {})}))] : null;
+  const l = {cat:'Biblioteca del equipo', brand:String(f.brand||'').trim(), name:String(f.model||'').trim() || 'Equipo', kg:+f.weight_kg || 0, w:+f.power_w || 0, color:DB_COL[style] || '#2a2d31', ai:true, url:f.source_url || '', key:foldT(f.brand) + '|' + foldT(f.model)};
+  if(rack) Object.assign(l, {u:Math.max(1, Math.round(+f.u)), depth:Math.max(20, Math.round(+f.depth_mm || 250)), style, width:+f.width_mm && +f.width_mm < 250 ? 'left' : 'full'});
+  else Object.assign(l, {kind:'loose', lw:Math.round(+f.width_mm || 200), lh:Math.round(+f.height_mm || 44), depth:Math.round(+f.depth_mm || 150), style:'desk'});
+  if(rp && rp[0].length){ l.rp = rp; l.art = 'spec'; }
+  return l;
+}
+async function aiLookup(q){
+  libAI = {q, html:`<div class="aih">Buscando "${esc(q)}"…</div><p>La IA está leyendo fichas del fabricante. Tarda unos 20 a 40 segundos.</p>`}; renderLib();
+  try{
+    const res = await fetch('/api/ficha', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({q})});
+    const d = await res.json().catch(()=> ({}));
+    if(!res.ok) throw new Error(d.error || ('Error ' + res.status));
+    const l = aiToLib(d.ficha); libAI = {q, l};
+    const spec = l.kind==='loose' ? `suelto · ${l.lw}×${l.lh}×${l.depth} mm` : `${l.u}U · ${l.depth} mm de profundidad`;
+    libAI.html = `<div class="aih">${esc(l.brand)} ${esc(l.name)}</div><p>${spec} · ${fmt(l.kg)} kg · ${l.w} W${l.rp ? ` · ${l.rp[0].reduce((a, p)=> a + p.n, 0)} conectores atrás` : ''}</p>${d.ficha.notes ? `<p class="mut">${esc(d.ficha.notes)}</p>` : ''}${l.url ? `<p><a href="${esc(l.url)}" target="_blank" rel="noopener">Ver la fuente</a></p>` : ''}<div class="row"><button class="btn sm pri" data-aisave="front">Guardar y agregar</button><button class="btn sm" data-aisave="">Solo guardar</button></div>`;
+  }catch(e){
+    const msg = /404|Failed to fetch|NetworkError/.test(String(e && e.message)) ? 'La búsqueda con IA funciona en la página de Vercel (rav-rack-builder.vercel.app), con la clave de Anthropic cargada.' : (e && e.message || 'No se pudo buscar.');
+    libAI = {q, html:`<div class="aih">No se pudo buscar</div><p>${esc(msg)}</p><button class="btn sm" data-aiq="${esc(q)}">Probar de nuevo</button>`};
+  }
+  renderLib();
+}
+$('#lib').addEventListener('click', e=>{
+  const a = e.target.closest('[data-aiq]'); if(a){ e.stopPropagation(); const q = a.dataset.aiq; if($('#libSearch').value.trim()!==q) $('#libSearch').value = q; aiLookup(q); return; }
+  const s2 = e.target.closest('[data-aisave]'); if(s2 && libAI && libAI.l){ const l = libAI.l; state.lib = (state.lib||[]).filter(x=> x.key!==l.key); state.lib.push(l); syncUserLib(); save();
+    const added = LIB.find(x=> x.user && x.key===l.key); libAI = null; if(s2.dataset.aisave && added) addItem(added, 'front'); else toast(`${l.brand} ${l.name} guardado en la biblioteca.`); renderLib(); }
+});
+try{ syncUserLib(); }catch(e){}
 function renderElev(bad){
   const r = rackV(); const el = $('#elev');
   const R = Math.ceil(r.u - 0.01), half = r.u < R - 0.01, rowOf = u=> R - Math.round(u) + 2;
@@ -635,18 +730,18 @@ function renderElev(bad){
   let h = `<div></div><div class="hd" style="grid-column:2/4">Frente</div><div></div><div class="hd" style="grid-column:5/7">Atrás</div><div></div><div class="hd" style="grid-column:8">Sueltos</div>`;
   for(let u=R; u>=1; u--){
     const row = rowOf(u), part = half && u===R;
-    h += `<div class="un" style="grid-row:${row};grid-column:1">${part ? '½' : u}</div><div class="slot${part?' half':''}" data-u="${u}" data-side="front" style="grid-row:${row};grid-column:2/4"></div><div class="slot${part?' half':''}" data-u="${u}" data-side="rear" style="grid-row:${row};grid-column:5/7"></div><div class="slot${part?' half':''}" data-u="${u}" data-side="loose" style="grid-row:${row};grid-column:8"></div>`;
+    h += `<div class="un" style="grid-row:${row};grid-column:1">${part ? '½' : (r.revU ? R - u + 1 : u)}</div><div class="slot${part?' half':''}" data-u="${u}" data-side="front" style="grid-row:${row};grid-column:2/4"></div><div class="slot${part?' half':''}" data-u="${u}" data-side="rear" style="grid-row:${row};grid-column:5/7"></div><div class="slot${part?' half':''}" data-u="${u}" data-side="loose" style="grid-row:${row};grid-column:8"></div>`;
   }
   r.items.forEach(it=>{
     if(it.slot > R || isLoose(it)) return;
     const top = Math.max(2, rowOf(it.slot + it.u - 1)), span = Math.max(1, Math.min(it.u, R - Math.round(it.slot) + 1));
     const base = it.side==='front' ? 2 : 5; const col = it.width==='full' ? `${base}/${base+2}` : it.width==='left' ? `${base}/${base+1}` : `${base+1}/${base+2}`;
-    h += `<button draggable="true" class="it${it.id===sel?' sel':''}${bad.has(it.id)?' bad':''}" data-id="${it.id}" title="${esc(it.name)}" style="grid-row:${top}/span ${span};grid-column:${col};background:${it.color};color:${textOn(it.color)}"><span>${esc(it.name)}</span></button>`;
+    h += `<button draggable="true" class="it${it.id===sel?' sel':''}${bad.has(it.id)?' bad':''}" data-id="${it.id}" title="${esc(it.name)}" style="grid-row:${top}/span ${span};grid-column:${col};background:${icol(it)};color:${textOn(icol(it))}"><span>${esc(it.name)}</span></button>`;
   });
   Object.keys(groups).forEach(slot=>{
     const list = groups[slot].slice().sort((a,b)=> (+b.lift||0) - (+a.lift||0) || a.x - b.x), s = +slot, span = gspan[s];
     const top = Math.max(2, rowOf(s + span - 1));
-    h += `<div class="lgrp" style="grid-row:${top}/span ${span};grid-column:8">` + list.map(it=>`<button draggable="true" class="it lo${it.id===sel?' sel':''}${bad.has(it.id)?' bad':''}" data-id="${it.id}" title="${esc(it.name)}${it.lift ? ' · apilado a ' + Math.round(it.lift) + ' mm' : ''}" style="background:${it.color};color:${textOn(it.color)}">${it.lift ? '<i class="stk">▲</i>' : ''}<span>${esc(it.name)}</span></button>`).join('') + `</div>`;
+    h += `<div class="lgrp" style="grid-row:${top}/span ${span};grid-column:8">` + list.map(it=>`<button draggable="true" class="it lo${it.id===sel?' sel':''}${bad.has(it.id)?' bad':''}" data-id="${it.id}" title="${esc(it.name)}${it.lift ? ' · apilado a ' + Math.round(it.lift) + ' mm' : ''}" style="background:${icol(it)};color:${textOn(icol(it))}">${it.lift ? '<i class="stk">▲</i>' : ''}<span>${esc(it.name)}</span></button>`).join('') + `</div>`;
   });
   if(r.spans) r.spans.forEach(sp=>{ const row = rowOf(sp.s0 + sp.u - 1); h += `<div class="modsep" title="${esc(sp.name)}" style="grid-row:${row};grid-column:2/9"></div>`; });
   el.innerHTML = h;
@@ -726,6 +821,8 @@ function dpanelInsp(it){
   const h = dHoles(it), cnt = {}; h.forEach(t=>{ if(t!=='empty') cnt[t] = (cnt[t]||0) + 1; });
   const sum = Object.keys(cnt).map(k=> `${cnt[k]} × ${DCON.find(d=>d[0]===k)[1]}`).join(' · ') || 'todos los huecos vacíos';
   return `<div class="dpi"><div class="h3">Conectores <span>${esc(sum)}</span></div>
+    <div class="dpal" aria-label="Fichas para tirar en el panel">${DCON.filter(([k])=> k!=='empty').map(([k,t])=> `<button draggable="true" class="dch${DBRUSH===k ? ' on' : ''}" data-dbrush="${k}" title="Arrastrala a un hueco, o elegila y tocá los huecos">${esc(t)}</button>`).join('')}<button class="dch e${DBRUSH==='empty' ? ' on' : ''}" data-dbrush="empty" title="Goma: deja el hueco vacío">Vaciar hueco</button></div>
+    <p class="note">${DBRUSH ? `Pincel: <b>${esc((DCON.find(d=> d[0]===DBRUSH)||[0,''])[1])}</b>. Tocá o arrastrá por los huecos del dibujo. <a href="#" data-dbrush="">Soltar pincel</a>` : 'Arrastrá una ficha al hueco que quieras, o elegila y tocá los huecos uno por uno.'}</p>
     <div class="row"><label class="fl" style="flex:1">Fichas por U<select data-dper>${[8,12,16].map(n=>`<option value="${n}" ${n===dPer(it)?'selected':''}>${n}</option>`).join('')}</select></label></div>
     <div class="row"><select id="dAll">${opts('xlrF')}</select><button class="btn sm" data-dfill="all">Todos</button><button class="btn sm" data-dfill="odd">Impares</button><button class="btn sm" data-dfill="even">Pares</button>${it.u>1 ? '<button class="btn sm" data-dfill="row1">Fila 1</button><button class="btn sm" data-dfill="row2">Fila 2</button>' : ''}<button class="btn sm" data-dfill="empty">Vaciar</button></div>
     ${(()=>{ try{ const a = panelArt(it), W = a.W || a.tex.image.width, H = a.H || a.tex.image.height, url = a.tex.image.toDataURL('image/png');
@@ -735,7 +832,16 @@ function dpanelInsp(it){
     <p class="note">El nombre de cada ficha (ej. "KICK", "MIDI A", "AC IN") se ve en el panel y en la lista de cables.</p>
     <p class="note">El peso se suma solo: ${DCON_KG*1000} g por conector.</p></div>`;
 }
-$('#insp').addEventListener('click', e=>{ const b = e.target.closest('[data-dpick]'); if(!b) return; const i = b.dataset.dpick, sl = $('#insp').querySelector(`select[data-dh="${i}"]`); if(!sl) return;
+var DBRUSH = null, DPAINT = false;
+const dPaint = (i)=>{ const it = rack().items.find(x=> x.id===sel); if(!it || it.style!=='dpanel' || DBRUSH==null) return; const h = dHoles(it); if(h[i]===DBRUSH) return; h[i] = DBRUSH; setHoles(it, h); };
+$('#insp').addEventListener('click', e=>{ const c = e.target.closest('[data-dbrush]'); if(!c) return; e.preventDefault(); DBRUSH = c.dataset.dbrush===DBRUSH || c.dataset.dbrush==='' ? null : c.dataset.dbrush; commit(); }, true);
+$('#insp').addEventListener('dragstart', e=>{ const c = e.target.closest('[data-dbrush]'); if(!c) return; try{ e.dataTransfer.setData('text/x-dcon', c.dataset.dbrush); e.dataTransfer.effectAllowed = 'copy'; }catch(err){} });
+$('#insp').addEventListener('dragover', e=>{ const h = e.target.closest('[data-dpick]'); if(!h) return; e.preventDefault(); document.querySelectorAll('#insp .dhs.ov').forEach(x=> x.classList.remove('ov')); h.classList.add('ov'); });
+$('#insp').addEventListener('drop', e=>{ const h = e.target.closest('[data-dpick]'); if(!h) return; e.preventDefault(); let k = ''; try{ k = e.dataTransfer.getData('text/x-dcon'); }catch(err){} if(!k) return; const keep = DBRUSH; DBRUSH = k; dPaint(+h.dataset.dpick); DBRUSH = keep; });
+$('#insp').addEventListener('pointerdown', e=>{ const h = e.target.closest('[data-dpick]'); if(!h || DBRUSH==null) return; e.preventDefault(); DPAINT = true; dPaint(+h.dataset.dpick); });
+$('#insp').addEventListener('pointerover', e=>{ if(!DPAINT) return; const h = e.target.closest('[data-dpick]'); if(h) dPaint(+h.dataset.dpick); });
+window.addEventListener('pointerup', ()=>{ DPAINT = false; });
+$('#insp').addEventListener('click', e=>{ const b = e.target.closest('[data-dpick]'); if(!b || DBRUSH!=null) return; const i = b.dataset.dpick, sl = $('#insp').querySelector(`select[data-dh="${i}"]`); if(!sl) return;
   document.querySelectorAll('#insp .dhs.on, #insp .dgrid label.on').forEach(x=> x.classList.remove('on')); b.classList.add('on'); sl.closest('label').classList.add('on'); sl.scrollIntoView({block:'nearest', behavior:'smooth'}); sl.focus(); });
 function setHoles(it, h){ it.holes = h; it.kg = dKg(it); commit(); }
 $('#insp').addEventListener('change', e=>{ const t = e.target; const it = rack().items.find(i=>i.id===sel); if(!it || it.style!=='dpanel') return;
@@ -756,20 +862,85 @@ function renderHud(out){
     <div class="stat"><b>${Math.round(d.W)} × ${Math.round(d.H)} × ${Math.round(d.D)}</b><span>Exterior aprox. (mm) A×H×P</span></div>
     <div class="stat"><b>${fmt(kg)} kg</b><span>Peso c/ ${r.type==='case'?'case':'estructura'}</span></div>
     <div class="stat"><b>${w} W</b><span>${wmx>w ? `Consumo típ. · ${wmx} W máx.` : 'Consumo aprox.'}</span></div>
+    ${(()=>{ const ups = r.items.filter(i=> i.ups); if(!ups.length) return ''; return `<div class="stat"><b>${ups.reduce((a,i)=>a+(+i.w||0),0)} W</b><span>Por UPS · ${ups.length} ${ups.length===1?'equipo':'equipos'}</span></div>`; })()}
+    <div class="stat"><b>${r.items.filter(i=> !isShelf(i) && !['blank','vent'].includes(i.style)).length}</b><span>Equipos</span></div>
   </div>${out.length?`<button class="warnpill" id="hudWarn">${out.length} ${out.length===1?'problema':'problemas'}</button>`:'<span class="okpill">Todo entra</span>'}`;
   const hw = $('#hudWarn'); if(hw) hw.onclick = ()=> $('#warnBlk').scrollIntoView({behavior:'smooth'});
 }
 
+function renderGroups(){
+  const G = state.groups || [], r = rackV(); $('#grpPaint').checked = !!UIP.grp;
+  $('#grpInfo').textContent = G.length ? G.length + (G.length===1 ? ' grupo' : ' grupos') : '';
+  $('#grpList').innerHTML = G.length ? G.map(g=>{ const n = r.items.filter(i=> i.group===g.id).length; return `<div class="grow" data-g="${g.id}"><input type="color" value="${esc(g.color)}" data-gc aria-label="Color del grupo"><input type="text" value="${esc(g.name)}" data-gn aria-label="Nombre del grupo" maxlength="24"><span class="n">${n} en este rack</span><button data-gdel title="Borrar el grupo" aria-label="Borrar el grupo">×</button></div>`; }).join('') : '<div class="empty">Sin grupos. Sumá uno (ej. PRIMARY, SECONDARY, UTILITIES) y asigná los equipos.</div>';
+}
+function extraFields(it){
+  const G = state.groups || [];
+  return `<div class="f" style="margin-top:10px">
+    <label class="fl full">Grupo<select data-k="group"><option value="">— sin grupo</option>${G.map(g=>`<option value="${g.id}" ${it.group===g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>
+    <label class="fl full">Notas<textarea data-k="notes" rows="2" placeholder="Ej. va con la fuente aparte, cable USB de 1 m, revisar firmware">${esc(it.notes||'')}</textarea></label>
+    <label class="chkl full"><input type="checkbox" data-ups ${it.ups?'checked':''}> Va alimentado por UPS</label>
+  </div>`;
+}
 function commit(opts){
   state.racks.forEach(r=>{ if(!isAnvil(r) && r.items) settleLoose(r); });
   state.racks.forEach(r=>{ if(r.cables && r.items){ const ids = new Set(r.items.map(i=> i.id)); r.cables = r.cables.filter(c=> ids.has(c.a.split('#')[0]) && c.b.every(k=> ids.has(k.split('#')[0]))); } });
   save();
   const r = rackV(); const {out, bad} = problems(r);
   $('#projName').value = state.name;
-  renderTabs(); renderRackForm(); renderElev(bad); renderWarns(out); renderInsp(); renderHud(out);
+  renderTabs(); renderRackForm(); renderElev(bad); renderWarns(out); renderInsp(); renderGroups(); renderHud(out);
+  { const it = !isAnvil(rack()) && rack().items.find(i=> i.id===sel); if(it) $('#insp').insertAdjacentHTML('beforeend', extraFields(it)); }
   build3D(bad, opts && opts.refit);
   renderCables();
 }
+
+$('#bTabs').addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return; if(b.dataset.add != null){ $('#btnAddRack').click(); return; } state.active = b.dataset.id; sel = null; commit({refit:true}); });
+document.documentElement.dataset.theme = UIP.theme || 'light';
+$('#btnTheme').onclick = ()=>{ UIP.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; uipSave(); document.documentElement.dataset.theme = UIP.theme; applyTheme(); if(view.mode==='plano') renderPlano(); };
+/* ---------- Grupos ---------- */
+$('#grpAdd').onclick = ()=>{ state.groups = state.groups || []; const i = state.groups.length; state.groups.push({id: uid(), name: ['PRIMARY','SECONDARY','UTILITIES','RF','VIDEO','RED','MIDI','ENERGÍA'][i] || 'GRUPO ' + (i+1), color: GRP_COLS[i % GRP_COLS.length]}); commit(); };
+$('#grpList').addEventListener('change', e=>{ const row = e.target.closest('[data-g]'); if(!row) return; const g = (state.groups||[]).find(x=> x.id===row.dataset.g); if(!g) return;
+  if(e.target.dataset.gc != null) g.color = e.target.value; if(e.target.dataset.gn != null) g.name = e.target.value.trim().toUpperCase() || g.name; commit(); });
+$('#grpList').addEventListener('click', e=>{ const b = e.target.closest('[data-gdel]'); if(!b) return; const id = b.closest('[data-g]').dataset.g; state.groups = (state.groups||[]).filter(g=> g.id!==id); state.racks.forEach(r=> (r.items||[]).forEach(i=>{ if(i.group===id) delete i.group; })); commit(); });
+$('#grpPaint').addEventListener('change', e=>{ UIP.grp = e.target.checked; uipSave(); commit(); });
+$('#insp').addEventListener('change', e=>{ if(e.target.dataset.ups == null) return; const it = rack().items.find(i=> i.id===sel); if(!it) return; if(e.target.checked) it.ups = true; else delete it.ups; commit(); });
+/* ---------- Compartir (solo lectura + QR) ---------- */
+$('#btnShare').onclick = ()=>{
+  const here = /^https?:$/.test(location.protocol) && !/claudeusercontent|claude\.ai/.test(location.hostname);
+  const base = here ? location.origin + location.pathname : 'https://rav-rack-builder.vercel.app/';
+  const link = base + '?ver=1&rack=' + encodeURIComponent(state.active);
+  $('#shLink').value = link; $('#shNote').textContent = here ? '' : 'Este link abre la versión publicada en Vercel, con los racks compartidos de ahí.';
+  $('#mShare').hidden = false; $('#qr').innerHTML = '';
+  try{ const q = qrcode(0, 'M'); q.addData(link); q.make(); $('#qr').innerHTML = q.createSvgTag({cellSize: 5, margin: 2, scalable: false}); }catch(e){ $('#qr').textContent = 'No se pudo generar el QR.'; }
+};
+$('#shCopy').onclick = async ()=>{ try{ await navigator.clipboard.writeText($('#shLink').value); toast('Link copiado.'); }catch(e){ $('#shLink').select(); toast('Seleccioná el link y copialo.'); } };
+$('#shClose').onclick = ()=>{ $('#mShare').hidden = true; };
+if(VIEW_ONLY){ document.documentElement.classList.add('viewer'); $('#roFlag').hidden = false; $('#projName').readOnly = true;
+  // solo lectura: nada de teclas que editan, ni arrastrar
+  window.addEventListener('keydown', e=>{ if(['Delete','Backspace','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key) || ((e.metaKey||e.ctrlKey) && /^[zy]$/i.test(e.key))) e.stopImmediatePropagation(); }, true);
+  ['dragstart','drop'].forEach(ev=> document.addEventListener(ev, e=>{ e.preventDefault(); e.stopImmediatePropagation(); }, true)); }
+/* ---------- Plano: simplificada y huella ---------- */
+$('#pSimple').checked = !!UIP.simple; $('#pGhost').checked = !!UIP.ghost; $('#pView').value = UIP.pv || 'front';
+$('#pSimple').onchange = e=>{ UIP.simple = e.target.checked; uipSave(); renderPlano(); };
+$('#pGhost').onchange = e=>{ UIP.ghost = e.target.checked; uipSave(); renderPlano(); };
+const pvBar = ()=>{ const f = (UIP.pv||'front')==='flow'; $('#pFlowPow').hidden = !f; $('#pFlowReset').hidden = !f; $('#pSimple').closest('label').hidden = f; $('#pGhost').closest('label').hidden = f; };
+$('#pView').onchange = e=>{ UIP.pv = e.target.value; uipSave(); pz.W = 0; pvBar(); renderPlano(); };
+$('#pFlowReset').onclick = ()=>{ const r = rack(); delete r.flowPos; save(); pz.W = 0; renderPlano(); };
+$('#pPow').checked = !!UIP.flowPow; $('#pPow').onchange = e=>{ UIP.flowPow = e.target.checked; uipSave(); renderPlano(); }; pvBar();
+/* arrastrar desde la biblioteca y soltar en el plano */
+let libDrag = null;
+$('#lib').addEventListener('dragstart', e=>{ const d = e.target.closest('[data-libd]'); if(!d) return; libDrag = d.dataset.libd; try{ e.dataTransfer.setData('text/plain', libDrag); e.dataTransfer.effectAllowed = 'copy'; }catch(err){} });
+$('#lib').addEventListener('dragend', ()=>{ libDrag = null; const g = $('#planoSvg').querySelector('#plGhost'); if(g) g.remove(); });
+$('#plano').addEventListener('dragover', e=>{ if(!libDrag || (UIP.pv||'front')==='flow') return; e.preventDefault(); const src = LIB.find(l=> l.id===libDrag); if(!src) return;
+  const [sx, sy] = planoXY(e.clientX, e.clientY), t = planoTarget(sx, sy); const svg = $('#planoSvg'); let gh = svg.querySelector('#plGhost'); if(!gh){ gh = document.createElementNS('http://www.w3.org/2000/svg', 'g'); gh.id = 'plGhost'; svg.appendChild(gh); }
+  if(!t){ gh.innerHTML = ''; return; } const acc = cssVar('--accent') || '#2c9c88', u = src.u || 1, top = t.u + (src.kind==='loose' ? 0 : u - 1), yT = t.g.oy + t.g.H - t.g.yb - top*U, yB = t.g.oy + t.g.H - t.g.yb - (t.u - 1)*U;
+  gh.innerHTML = `<rect x="${t.g.L + 12}" y="${yT.toFixed(1)}" width="${t.g.W - 24}" height="${(yB - yT).toFixed(1)}" fill="${acc}" fill-opacity=".14" stroke="${acc}" stroke-width="1.4" stroke-dasharray="6 4"/><text x="${(t.g.cx).toFixed(1)}" y="${((yT + yB)/2).toFixed(1)}" font-family="Roboto,sans-serif" font-size="16" font-weight="700" fill="${acc}" text-anchor="middle" dominant-baseline="middle">${esc(src.name)} · U${t.u}</text>`; });
+$('#plano').addEventListener('drop', e=>{ if(!libDrag) return; e.preventDefault(); const src = LIB.find(l=> l.id===libDrag); libDrag = null; const g = $('#planoSvg').querySelector('#plGhost'); if(g) g.remove(); if(!src) return;
+  const [sx, sy] = planoXY(e.clientX, e.clientY), t = planoTarget(sx, sy);
+  const before = sel; addItem(src, t ? t.side : 'front'); if(!t || sel===before) return;
+  const r = rack(), it = r.items.find(i=> i.id===sel); if(!it) return;
+  if(isLoose(it)){ const shelves = r.items.filter(o=> !isLoose(o) && isShelf(o) && o.slot <= t.u).sort((a, c)=> c.slot - a.slot); if(shelves.length){ it.slot = shelves[0].slot; const lim = PANEL_W/2 - it.lw/2; it.x = Math.round(Math.max(-lim, Math.min(lim, t.xmm))); commit(); } return; }
+  let width = it.width; if(width && width!=='full') width = t.xmm < 0 ? 'left' : 'right';
+  if(moveRack(r, it, t.u, null, {side:t.side, width})) commit(); });
 
 /* ---------- Eventos de paneles ---------- */
 $('#projName').addEventListener('input', e=>{ state.name = e.target.value; save(); });
@@ -823,6 +994,8 @@ document.addEventListener('keydown', e=>{ if(!CAB.on) return; const typing = e.t
   else if(e.key==='Backspace' && CAB.from && CAB.draft && CAB.draft.length && !typing){ e.preventDefault(); CAB.draft.pop(); buildCables(rackV()); HQ.gen++; cabStatus(); w2Redraw(); }
   else if((e.key==='Delete' || e.key==='Backspace') && CAB.sel && !typing && !isAnvil(rack())){ e.preventDefault(); delCable(CAB.sel); } });
 $('#cabBar').addEventListener('click', e=>{ if(e.target.closest('#cbDraw')){ const c = (rack().cables||[]).find(c=> c.id===CAB.sel); if(c){ startManual(c); commit(); } return; } if(e.target.closest('#cbAuto')){ const c = (rack().cables||[]).find(c=> c.id===CAB.sel); if(c){ delete c.pts; RT.sig = null; commit(); } return; } if(e.target.closest('#cbDel')) delCable(CAB.sel); else if(e.target.closest('#cbOff')){ CAB.sel = null; build3D(problems(rackV()).bad); renderCables(); } });
+$('#cabTidy').onclick = ()=>{ const r = rack(); const man = (r.cables||[]).filter(c=> c.pts && c.pts.length); if(!(r.cables||[]).length){ toast('No hay cables.'); return; }
+  man.forEach(c=> delete c.pts); RT.sig = null; commit(); toast(man.length ? `Ordené los cables: ${man.length} tenían recorrido a mano y ahora van por el mazo.` : 'Ya están todos por el recorrido automático.'); };
 $('#cabClear').onclick = ()=>{ const r = rack(); const n = (r.cables||[]).length; if(!n){ toast('No hay cables.'); return; } const b = $('#cabClear'); if(!b.dataset.sure){ b.dataset.sure = '1'; b.textContent = `¿Borrar los ${n}? Tocá de nuevo`; b.classList.add('danger'); setTimeout(()=>{ delete b.dataset.sure; b.textContent = 'Borrar todos'; b.classList.remove('danger'); }, 3500); return; } delete b.dataset.sure; b.textContent = 'Borrar todos'; b.classList.remove('danger'); r.cables = []; CAB.sel = null; CAB.from = null; commit(); toast(`${n} cables borrados. ⌘Z los vuelve.`); };
 /* ---------- cablear a mano ----------
    Con un origen elegido, cada clic en el rack (sobre un equipo, una bandeja, el riel, el piso) marca un punto por donde pasa el cable.
@@ -1009,8 +1182,10 @@ $('#depthPresets').addEventListener('click', e=>{ const b=e.target.closest('[dat
 $('#rType').addEventListener('change', e=>{ rack().type = e.target.value; if(e.target.value!=='case') rack().model = null; commit({refit:true}); });
 $('#rModel').addEventListener('change', e=>{ const r = rack(), m = caseById(e.target.value); if(!m){ r.model = null; commit({refit:true}); return; } Object.assign(r, {model:m.id, u:m.u, depth:m.depth, type:'case'}); if(!r.name || /^Rack \d+$/.test(r.name)) r.name = m.model; commit({refit:true}); toast(`${m.brand} ${m.model}: ${m.u}U, ${m.depth} mm entre rieles.`); });
 $('#rShell').addEventListener('change', e=>{ rack().shell = e.target.value; commit(); });
+$('#rWheels').addEventListener('change', e=>{ rack().wheels = e.target.checked; commit({refit:true}); });
+$('#rRev').addEventListener('change', e=>{ rack().revU = e.target.checked; commit(); });
 $('#libSearch').addEventListener('input', renderLib);
-$('#brandChips').addEventListener('click', e=>{ const b=e.target.closest('[data-b]'); if(!b) return; brandF=b.dataset.b; renderLib(); });
+
 $('#lib').addEventListener('click', e=>{ const b=e.target.closest('[data-lib]'); if(!b) return; addItem(LIB.find(l=>l.id===b.dataset.lib), b.dataset.side); });
 function customSrc(){
   const st = $('#cStyle').value, loose = $('#cKind').value==='loose';
@@ -1741,7 +1916,7 @@ function shLCD(g, x, y, w, h, kind, ch){
   }
 }
 function shStrip(g, B, x, y0, H, n, opt={}){ // por canal: LEDs RF A/B, audio y botón de sync con ventanita IR
-  for(let i = 0; i < n; i++){ const x = x0Of(i);
+  for(let i = 0; i < n; i++){ const x = x0Of(i); 
     for(let k = 0; k < 5; k++) ledDot(g, x - 2.6, y0 + 4 + k*2.6, k === 0 ? '#ff3b30' : k < 2 ? '#ffcc00' : '#30d158', k > 1 + (i % 2), 0.55);
     ledDot(g, x + 2.6, y0 + 4, '#2f8cff', true, 0.55); ledDot(g, x + 2.6, y0 + 6.6, '#2f8cff', i % 2 === 0, 0.55);
     B.button(x - 3.6, y0 + H - 13.5, 7.2, 5.4, {r:1, top:'#33363b', bot:'#17181a'}); txt(g, String(i + 1), x, y0 + H - 10.8, 2.2, {color:'#e8e9ea', weight:700});
@@ -3531,15 +3706,18 @@ function computeRoutes(r){
    sale derecho del conector y cuelga en U por su peso, delante del equipo, sin ir al mazo de atrás.
    Los del mismo par de equipos se anidan: el más corto adentro, los más largos por fuera y un poco más abajo. */
 function isDrape(c, pa, pbs){ if(c.pts && c.pts.length) return false; if(c.way==='loop') return pbs.length===1; if(c.way) return false;
-  if(pbs.length !== 1 || isSnake(c)) return false; const pb = pbs[0]; if(Math.abs(pa.n.z) < 0.5 || Math.abs(pb.n.z) < 0.5 || Math.sign(pa.n.z) !== Math.sign(pb.n.z)) return false;
+  if(pbs.length !== 1 || isSnake(c)) return false; const pb = pbs[0];
+  // equipos sueltos (apoyados en bandejas): el cable va apoyado y atado por la zona de servicio, no colgando en el aire
+  const loose = p=>{ const it = rackV().items.find(i=> i.id===p.item); return it && isLoose(it); }; if((loose(pa) || loose(pb)) && pa.n.z < 0) return false; // adelante sí: patch corto en U, sin bajar del piso if(Math.abs(pa.n.z) < 0.5 || Math.abs(pb.n.z) < 0.5 || Math.sign(pa.n.z) !== Math.sign(pb.n.z)) return false;
   if(cableKind(pa.t, [pb.t]).k==='pwr') return false; return pa.pos.distanceTo(pb.pos) <= 460; }
 function drapeK(r, c){ const P = x=> CAB.ports.get(x), pa = P(c.a), pb = P(c.b[0]); if(!pa || !pb) return 0; const key = o=> [o.a.split('#')[0], o.b[0].split('#')[0]].sort().join('|'), k0 = key(c), sp = o=> Math.abs(P(o.a).pos.x - P(o.b[0]).pos.x) + Math.abs(P(o.a).pos.y - P(o.b[0]).pos.y)*0.5;
   const grp = (r.cables||[]).filter(o=> o.b.length===1 && P(o.a) && P(o.b[0]) && key(o)===k0 && isDrape(o, P(o.a), [P(o.b[0])])).sort((x, y)=> sp(x) - sp(y) || (x.id < y.id ? -1 : 1)); return Math.max(0, grp.indexOf(c)); }
 function drapeCurve(pa, pb, k){
   const a0 = tipOf(pa), b0 = tipOf(pb), out = 16 + k*3.4;
   const a1 = a0.clone().add(pa.n.clone().multiplyScalar(out)), b1 = b0.clone().add(pb.n.clone().multiplyScalar(out));
-  const span = Math.hypot(a1.x - b1.x, a1.y - b1.y), D = Math.min(160, 26 + span*0.3) + k*4.5 + Math.abs(a1.y - b1.y)*0.5;
-  const dx = b1.x - a1.x, bx = (dx >= 0 ? 1 : -1)*(a1.x > 0 ? -1 : 1)*Math.max(0, 50 - Math.abs(dx)*0.6);
+  const span = Math.hypot(a1.x - b1.x, a1.y - b1.y); let D = Math.min(130, 14 + span*0.22) + k*4;   // patch corto: cuelga lo justo, no hasta el piso
+  D = Math.max(8, Math.min(D, (a1.y + b1.y)/2 - 6));                    // que no cuelgue por debajo del rack
+  const dx = b1.x - a1.x, bx = (dx >= 0 ? 1 : -1)*(a1.x > 0 ? -1 : 1)*Math.max(0, 24 - Math.abs(dx)*0.4);
   const P = [a0, a1.clone().lerp(a0, 0.5), a1]; const N = 18;
   for(let i = 1; i < N; i++){ const t = i/N; P.push(new THREE.Vector3(a1.x + (b1.x - a1.x)*t + bx*Math.sin(t*Math.PI), a1.y + (b1.y - a1.y)*t - D*4*t*(1 - t), a1.z + (b1.z - a1.z)*t + Math.sin(t*Math.PI)*6)); }
   P.push(b1, b1.clone().lerp(b0, 0.5), b0);
@@ -4040,7 +4218,9 @@ function w2Install(){
     for(let k = 0; k < seq.length - 1; k++){ const [ax, ay] = seq[k], [bx, by] = seq[k+1], vx = bx - ax, vy = by - ay, L2 = vx*vx + vy*vy || 1, t = Math.max(0, Math.min(1, ((sx - ax)*vx + (sy - ay)*vy)/L2)), dd = Math.hypot(ax + vx*t - sx, ay + vy*t - sy); if(dd < bd){ bd = dd; best = k; } }
     const zRef = c.pts.length ? c.pts[Math.min(best, c.pts.length - 1)][2] : w2PlaneZ(W2.side); c.pts.splice(best, 0, w2Pt(sx, sy, zRef)); RT.sig = null; commit(); });
   cv.addEventListener('contextmenu', e=>{ const [sx, sy] = pos(e), h = w2Hit(sx, sy); if(h.handle == null) return; e.preventDefault(); const c = (rack().cables||[]).find(c=> c.id===CAB.sel); if(!c) return; c.pts.splice(h.handle, 1); if(!c.pts.length) delete c.pts; RT.sig = null; commit(); });
-  const zoomAt = (k, sx, sy)=>{ if(!isFinite(k) || k <= 0) return; if(sx == null){ sx = cv.clientWidth/2; sy = cv.clientHeight/2; } const wx = (sx - W2.ox)/W2.s, wy = (W2.oy - sy)/W2.s; W2.s = Math.max(0.3, Math.min(14, W2.s*k)); W2.ox = sx - wx*W2.s; W2.oy = sy + wy*W2.s; w2Redraw(); };
+  const zoomAt = (k, sx, sy)=>{ if(!isFinite(k) || k <= 0) return; if(sx == null){ sx = cv.clientWidth/2; sy = cv.clientHeight/2; } const wx = (sx - W2.ox)/W2.s, wy = (W2.oy - sy)/W2.s; const s0 = W2.s; W2.s = Math.max(0.3, Math.min(14, W2.s*k)); W2.ox = sx - wx*W2.s; W2.oy = sy + wy*W2.s;
+    if(W2.s < s0){ const W = cv.clientWidth, H = cv.clientHeight, r = rackV(), fx = (W - 200)/2 + 20, fy = 136 + (H - 160)/2 + r.u*U*W2.s/2, sf = Math.min((W - 200)/(PANEL_W + 70), (H - 160)/(r.u*U)), w = Math.min(1, (s0/W2.s - 1)*1.6*Math.min(1, sf/W2.s)); W2.ox += (fx - W2.ox)*w; W2.oy += (fy - W2.oy)*w; }
+    w2Redraw(); };
   W2.zoomAt = zoomAt;
   cv.addEventListener('wheel', e=>{ e.preventDefault(); const [sx, sy] = pos(e); let dy = e.deltaY*(e.deltaMode===1 ? 16 : 1); dy = Math.max(-240, Math.min(240, dy));
     zoomAt(Math.exp(-dy*(e.ctrlKey ? 0.01 : 0.0018)), sx, sy); }, {passive:false});
@@ -4128,6 +4308,115 @@ function setCableMode(on){
 /* ---------- esquema de conexiones (diagrama de bloques) ----------
    Cada equipo es un bloque: entradas a la izquierda, salidas a la derecha. Las columnas siguen el flujo
    de la señal (fuentes a la izquierda, destinos a la derecha); dentro de cada columna, en el orden del rack. */
+/* ---------- diagrama de flujo: un bloque por equipo, una línea por cada grupo de cables ---------- */
+const TYPE_SIG = {rj45:'net', ethercon:'net', xlrF:'analog', xlrM:'analog', combo:'analog', trs:'analog', jack:'analog', usbA:'usb', usbB:'usb', usbC:'usb', din:'midi', pcon:'pwr', pconO:'pwr', iec:'pwr', nema:'pwr', bnc:'wc', toslink:'adat', hdmi:'data', rca:'analog'};
+const FLOW_THUMB = new Map();
+function flowThumb(it){
+  const k = [it.id, it.name, it.style, it.art, it.color, (it.holes||[]).join(',')].join('|');
+  if(FLOW_THUMB.has(k)) return FLOW_THUMB.get(k);
+  let v = null;
+  try{ const a = isLoose(it) ? looseArt(it, Math.max(60, it.lw||200), Math.max(20, Math.min(it.lh||60, 120))) : panelArt(it); const im = a && a.tex && a.tex.image;
+    if(im && im.width){ const c = document.createElement('canvas'), s = Math.min(1, 520/im.width); c.width = Math.round(im.width*s); c.height = Math.round(im.height*s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); v = {url:c.toDataURL('image/png'), w:c.width, h:c.height}; } }catch(e){}
+  FLOW_THUMB.set(k, v); return v;
+}
+function flowSVG(r, opt){
+  opt = opt || {};
+  const ink = opt.ink || '#1d2326', mut = opt.mut || '#6b7378', paper = opt.paper || '#ffffff', line = opt.line || '#cfd5d9', acc = opt.acc || '#2c9c88';
+  const sigOf = (key, t)=>{ const p = CAB.ports && CAB.ports.get(key); return (p && p.sig) || TYPE_SIG[t] || 'analog'; };
+  const conOf = (key, t)=>{ const p = CAB.ports && CAB.ports.get(key); return (p && p.t) || t || ''; };
+  const CN = {rj45:'RJ45', ethercon:'etherCON', xlrF:'XLR', xlrM:'XLR', combo:'XLR/plug', trs:'Plug', jack:'Plug', usbA:'USB', usbB:'USB', usbC:'USB-C', din:'MIDI', pcon:'powerCON', pconO:'powerCON', iec:'IEC', bnc:'BNC', toslink:'Óptico', hdmi:'HDMI', rca:'RCA', db25:'DB25', nema:'Schuko'};
+  const itemOf = k => k.split('#')[0];
+  // aristas agrupadas por origen → destino → señal
+  const E = new Map();
+  (r.cables||[]).forEach(c=>{ const a = itemOf(c.a); c.b.forEach((kb, bi)=>{ const b = itemOf(kb); if(a===b) return;
+    const sig = sigOf(c.a, c.ta); if(sig==='pwr' && !opt.power) return;
+    const k = a + '>' + b + '>' + sig; const e = E.get(k) || {a, b, sig, labs:[], cons:new Set()}; e.labs.push(c.label); const cn = CN[conOf(c.a, c.ta)] || CN[conOf(kb, (c.tb||[])[bi])]; if(cn) e.cons.add(cn); E.set(k, e); }); });
+  const edges = [...E.values()];
+  const ids = new Set(); edges.forEach(e=>{ ids.add(e.a); ids.add(e.b); });
+  if(opt.all) r.items.forEach(i=>{ if(!isShelf(i) && !['blank','vent'].includes(i.style)) ids.add(i.id); });
+  const items = r.items.filter(i=> ids.has(i.id));
+  if(!items.length) return null;
+  // capas: camino más largo desde las fuentes (la energía no ordena)
+  const pred = new Map(items.map(i=> [i.id, new Set()]));
+  edges.forEach(e=>{ if(e.sig!=='pwr') pred.get(e.b).add(e.a); });
+  const layer = new Map(), vis = new Set();
+  const dep = id=>{ if(layer.has(id)) return layer.get(id); if(vis.has(id)) return 0; vis.add(id); let d = 0; pred.get(id).forEach(p=>{ d = Math.max(d, dep(p) + 1); }); vis.delete(id); layer.set(id, d); return d; };
+  items.forEach(i=> dep(i.id));
+  // la energía (Furman, paneles de powerCON) va a la izquierda de todo si solo reparte corriente
+  const onlyPwr = id => edges.every(e=> (e.a!==id && e.b!==id) || e.sig==='pwr');
+  const cols = []; items.forEach(i=>{ const l = onlyPwr(i.id) && opt.power ? -1 : layer.get(i.id); (cols[l + 1] = cols[l + 1] || []).push(i); });
+  const C2 = cols.filter(Boolean); C2.forEach(c=> c.sort((a,b)=> (b.slot||0) - (a.slot||0)));
+  const BW = 250, TH = 64, BH = TH + 64, GX = 170, GY = 46, M = 60, HEAD = 110;
+  const pos = new Map(); let H = 0;
+  const colH = C2.map(c=> c.length*BH + (c.length - 1)*GY), maxH = Math.max(...colH);
+  C2.forEach((col, ci)=>{ let y = M + HEAD + (maxH - colH[ci])/2; col.forEach(it=>{ pos.set(it.id, {x:M + ci*(BW + GX), y, c:ci}); y += BH + GY; }); });
+  // posiciones que el usuario movió a mano
+  const FP = opt.pos || {}; items.forEach(it=>{ const f = FP[it.id]; if(f){ const P = pos.get(it.id); P.x = f.x; P.y = f.y; } });
+  let W = M*2 + C2.length*BW + (C2.length - 1)*GX; H = M + HEAD + maxH + 150;
+  pos.forEach(P=>{ W = Math.max(W, P.x + BW + M); H = Math.max(H, P.y + BH + 150); });
+  const e2 = s => esc(String(s));
+  const T = (x, y, s, o={})=> `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${o.mono ? "'IBM Plex Mono',Menlo,monospace" : "Roboto,'IBM Plex Sans',Helvetica,Arial,sans-serif"}" font-size="${o.fs||12}" font-weight="${o.w||400}" fill="${o.fill||ink}" text-anchor="${o.a||'start'}"${o.ls ? ` letter-spacing="${o.ls}"` : ''}>${e2(s)}</text>`;
+  let o = `<rect x="0" y="0" width="${W}" height="${H}" fill="${paper}"/>`;
+  o += T(M, M + 22, 'DIAGRAMA DE FLUJO', {fs:13, w:700, fill:acc, ls:2.4}) + T(M, M + 58, r.name, {fs:32, w:700}) + T(W - M, M + 58, `${state.name || ''}`, {fs:14, fill:mut, a:'end'});
+  o += `<line x1="${M}" y1="${M + 78}" x2="${W - M}" y2="${M + 78}" stroke="${ink}" stroke-width="1.2"/>`;
+  // puntos de salida/entrada repartidos en el lado de cada bloque
+  const outs = new Map(), ins = new Map();
+  edges.forEach(e=>{ (outs.get(e.a) || outs.set(e.a, []).get(e.a)).push(e); (ins.get(e.b) || ins.set(e.b, []).get(e.b)).push(e); });
+  const ySpread = (P, list, e)=>{ const i = list.indexOf(e), n = list.length; return P.y + 18 + (BH - 36)*(n===1 ? 0.5 : i/(n - 1)); };
+  [...outs.values(), ...ins.values()].forEach(l=> l.sort((x, y)=> pos.get(x.a===y.a ? x.b : x.a).y - pos.get(x.a===y.a ? y.b : y.a).y));
+  // canales verticales por hueco entre columnas para que las líneas no se pisen
+  const lane = new Map(); const laneN = new Map();
+  edges.forEach(e=>{ const g = Math.min(pos.get(e.a).c, pos.get(e.b).c); laneN.set(g, (laneN.get(g)||0) + 1); lane.set(e, laneN.get(g)); });
+  let wires = '', tags = '';
+  const sigs = new Set();
+  edges.forEach(e=>{ const A = pos.get(e.a), B = pos.get(e.b), col = (SIG[e.sig]||SIG.analog).c; sigs.add(e.sig);
+    const y1 = ySpread(A, outs.get(e.a), e), y2 = ySpread(B, ins.get(e.b), e);
+    const fwd = B.x >= A.x + BW + 40, bwd = A.x >= B.x + BW + 40;
+    const g = Math.min(A.c, B.c), n = laneN.get(g), k = lane.get(e);
+    let d, x1, x2, lx;
+    if(fwd){ x1 = A.x + BW; x2 = B.x; lx = x1 + (x2 - x1)*(k/(n + 1)); d = `M${x1} ${y1} H${lx} V${y2} H${x2}`; }
+    else if(bwd){ x1 = A.x; x2 = B.x + BW; lx = x2 + (x1 - x2)*(k/(n + 1)); d = `M${x1} ${y1} H${lx} V${y2} H${x2}`; }
+    else { x1 = A.x + BW; x2 = B.x + BW; lx = Math.max(A.x, B.x) + BW + 30 + k*7; d = `M${x1} ${y1} H${lx} V${y2} H${x2}`; }
+    const dash = e.sig==='pwr' ? ' stroke-dasharray="7 4"' : '';
+    wires += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${e.labs.length > 1 ? 2.6 : 1.8}" stroke-linejoin="round"${dash}/>`;
+    wires += `<circle cx="${x2}" cy="${y2}" r="3.4" fill="${col}"/>`;
+    const lab = `${e.labs.length > 1 ? e.labs.length + '× ' : ''}${[...e.cons].join(' / ') || (SIG[e.sig]||SIG.analog).t}`;
+    const lab2 = e.labs.length > 2 ? `${e.labs[0]}–${e.labs[e.labs.length - 1]}` : e.labs.join(' · ');
+    const tw = Math.max(lab.length, lab2.length)*6.4 + 16, tx = lx, ty = (y1 + y2)/2;
+    tags += `<g><rect x="${(tx - tw/2).toFixed(1)}" y="${(ty - 17).toFixed(1)}" width="${tw.toFixed(1)}" height="34" rx="5" fill="${paper}" stroke="${col}" stroke-width="1"/>` + T(tx, ty - 3, lab, {fs:11, w:600, a:'middle', fill:col}) + T(tx, ty + 11, lab2, {fs:9.5, a:'middle', fill:mut, mono:true}) + `</g>`;
+  });
+  o += wires;
+  // bloques
+  items.forEach(it=>{ const P = pos.get(it.id), th = flowThumb(it); if(opt.hit) opt.hit.push({id:it.id, x:P.x, y:P.y, w:BW, h:BH});
+    o += `<rect x="${P.x}" y="${P.y}" width="${BW}" height="${BH}" rx="6" fill="${paper}" stroke="${it.id===sel && opt.hit ? acc : ink}" stroke-width="${it.id===sel && opt.hit ? 2.6 : 1.3}"/>`;
+    const g = typeof grpOf==='function' ? grpOf(it) : null; if(g) o += `<rect x="${P.x}" y="${P.y}" width="6" height="${BH}" rx="3" fill="${g.color}"/>`;
+    if(th){ const s = Math.min((BW - 24)/th.w, (TH - 10)/th.h), w = th.w*s, h = th.h*s; o += `<image href="${th.url}" x="${(P.x + (BW - w)/2).toFixed(1)}" y="${(P.y + 8 + (TH - 10 - h)/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="xMidYMid meet"/>`; }
+    o += `<line x1="${P.x + 10}" y1="${P.y + TH + 4}" x2="${P.x + BW - 10}" y2="${P.y + TH + 4}" stroke="${line}" stroke-width="1"/>`;
+    const nm = it.name.length > 30 ? it.name.slice(0, 29) + '…' : it.name;
+    o += T(P.x + 14, P.y + TH + 26, nm, {fs:14, w:700});
+    const sub = [it.brand, isLoose(it) ? 'suelto' : `${it.u}U ${it.side==='rear' ? 'atrás' : 'frente'}`].filter(Boolean).join(' · ');
+    o += T(P.x + 14, P.y + TH + 46, sub, {fs:11, fill:mut});
+  });
+  o += tags;
+  // referencias
+  let lx = M; const ly = H - 70;
+  o += `<line x1="${M}" y1="${ly - 26}" x2="${W - M}" y2="${ly - 26}" stroke="${line}" stroke-width="1"/>`;
+  [...sigs].forEach(s=>{ const S = SIG[s]||SIG.analog; o += `<line x1="${lx}" y1="${ly}" x2="${lx + 34}" y2="${ly}" stroke="${S.c}" stroke-width="2.6"${s==='pwr' ? ' stroke-dasharray="7 4"' : ''}/>` + T(lx + 42, ly + 4, S.t, {fs:12}); lx += 60 + S.t.length*7.2; });
+  o += T(W - M, ly + 4, `${(r.cables||[]).length} cables · RAV Rack Builder`, {fs:11, fill:mut, a:'end'});
+  return {svg:o, W, H};
+}
+var FLHIT = [];
+function renderFlow(){
+  const r = rackV(), real = rack(); FLHIT = [];
+  const C = { paper:hexOf(cssVar('--paper')), ink:hexOf(cssVar('--ink')), mut:hexOf(cssVar('--muted')), line:hexOf(cssVar('--line')), acc:hexOf(cssVar('--accent')) };
+  const f = flowSVG(r, {power:!!UIP.flowPow, pos:real.flowPos, hit:FLHIT, paper:C.paper, ink:C.ink, mut:C.mut, line:C.line, acc:C.acc});
+  const svg = $('#planoSvg');
+  if(!f){ svg.innerHTML = `<text x="400" y="300" text-anchor="middle" font-family="Roboto,sans-serif" font-size="22" fill="${C.mut}">Todavía no hay cables en este rack: cableá en "Cableado 2D" y el diagrama se arma solo.</text>`; pz.ox = 0; pz.oy = 0; pz.W = 800; pz.H = 600; planoFit(); return; }
+  svg.innerHTML = f.svg;
+  const fresh = pz.W !== f.W || pz.H !== f.H || pz.ox || pz.oy; pz.ox = 0; pz.oy = 0;
+  if(!FLOW_DRAG && fresh){ pz.W = f.W; pz.H = f.H; planoFit(); } else { pz.W = f.W; pz.H = f.H; applyPz(); }
+}
+var FLOW_DRAG = null;
 function schemaSVG(r, opt){
   opt = opt || {};
   const ink = '#1d2326', mut = '#6b7378', line = '#c9cfd3', bg = '#ffffff';
@@ -4198,6 +4487,18 @@ function openSchema(){
   const r = rackV(), s = schemaSVG(r, {power:CAB.schPow});
   if(!s){ toast('Todavía no hay cables para dibujar el esquema.'); return; }
   $('#schWrap').innerHTML = s.svg; const sv = $('#schWrap svg'); sv.style.width = Math.max(100, Math.min(100, 100)) + '%'; sv.style.minWidth = Math.min(s.W, 900) + 'px'; sv.removeAttribute('height'); sv.style.height = 'auto'; $('#schPow').setAttribute('aria-pressed', !!CAB.schPow); $('#mSchema').hidden = false;
+}
+async function flowPage(doc, pg, r, newPage){
+  const real = state.racks.find(x=> x.id===r.id) || r;
+  const f = flowSVG(r, {power:!!UIP.flowPow, pos:real.flowPos}); if(!f) return;
+  newPage(); const b = frame3D(doc, pg, r, 'DIAGRAMA DE FLUJO');
+  const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-20000px;top:0;width:10px;height:10px;overflow:hidden';
+  host.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${f.W} ${f.H}" width="${f.W}" height="${f.H}">${f.svg}</svg>`; document.body.appendChild(host);
+  const svg = host.firstChild; svg.querySelectorAll('[font-family]').forEach(n=> n.setAttribute('font-family', /Mono|Menlo/.test(n.getAttribute('font-family')) ? 'courier' : 'helvetica'));
+  svg.querySelectorAll('[font-weight]').forEach(n=>{ const w = +n.getAttribute('font-weight'); if(w) n.setAttribute('font-weight', w >= 600 ? 'bold' : 'normal'); });
+  svg.querySelectorAll('image').forEach(n=> n.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', n.getAttribute('href')));
+  const k = Math.min(b.w/f.W, b.h/f.H), w = f.W*k, h = f.H*k;
+  try{ await window.svg2pdf.svg2pdf(svg, doc, {x:b.x + (b.w - w)/2, y:b.y + (b.h - h)/2, width:w, height:h}); } finally { host.remove(); }
 }
 async function schemaPage(doc, pg, r, newPage){
   const s = schemaSVG(r, {power:CAB.schPow}); if(!s) return;
@@ -4744,7 +5045,7 @@ Object.assign(REAR_OF, {'SR-112 Distripalyzer':'bs-sr112', 'SR-28 Time Code Dist
 function rearKeyOf(it){
   if(NO_REAR.has(it.style)) return null;
   if(it.name && /macbook/i.test(it.name)) return null;
-  const lib = LIB.find(l=> l.name===it.name || (it.name||'').startsWith(l.name+' ·')) || LIB.find(l=> (it.name||'').startsWith(l.name));
+  const lib = LIB.find(l=> l.name===it.model) || LIB.find(l=> l.name===it.name || (it.name||'').startsWith(l.name+' ·')) || LIB.find(l=> (it.name||'').startsWith(l.name));
   const key = it.rk || (lib && REAR_OF[lib.name]);
   if(key && RE[key]) return key;
   if(lib && lib.rp){ const k2 = 'lib:'+lib.name; if(!RE[k2]) RE[k2] = {color: lib.color, lines: lib.rp}; return k2; }
@@ -4815,7 +5116,7 @@ function drawRearItem(g, B, p, ink){
     case 'iec': case 'iecSw': { const vert = p.vert; const w = p.w || (vert ? 20 : 27)*s, h = p.h || (vert ? 27 : 20)*s; g.fillStyle='#0b0c0d'; rr(g, x-w/2, y-h/2, w, h, 1.6); g.fill(); g.fillStyle='#202125'; const iw = w*0.68, ih = h*0.6; g.beginPath(); if(vert){ g.moveTo(x-iw/2, y-ih/2); g.lineTo(x+iw/2, y-ih/2); g.lineTo(x+iw/2, y+ih/2-2.5); g.lineTo(x+iw/2-2.5, y+ih/2); g.lineTo(x-iw/2+2.5, y+ih/2); g.lineTo(x-iw/2, y+ih/2-2.5); } else { g.moveTo(x-iw/2+2.5, y-ih/2); g.lineTo(x+iw/2-2.5, y-ih/2); g.lineTo(x+iw/2, y-ih/2+2.5); g.lineTo(x+iw/2, y+ih/2); g.lineTo(x-iw/2, y+ih/2); g.lineTo(x-iw/2, y-ih/2+2.5); } g.closePath(); g.fill(); if(PR) PR.push({t:'iec', x, y, w, h, vert:!!vert}); if(p.k==='iecSw'){ drawRearItem(g, B, {k:'rocker', x: x + w/2 + 9*s, y, col:'#151617', sc:s}, ink); } break; }
     case 'rocker': { const w = (p.small ? 8 : 11)*s, h = (p.small ? 13 : 16)*s; g.fillStyle='#0b0c0d'; rr(g, x-w/2-1, y-h/2-1, w+2, h+2, 1); g.fill(); g.fillStyle = p.col || '#1c1d1f'; rr(g, x-w/2, y-h/2, w, h, 0.8); g.fill(); txt(g, 'I', x, y-h*0.22, 2.2, {color:'#fff', weight:700}); txt(g, 'O', x, y+h*0.22, 2, {color:'#fff', weight:700}); if(PR) PR.push({t:'rocker', x, y, w, h, col: p.col || '#1c1d1f'}); break; }
     case 'breaker': { const r = 5.5*s; g.fillStyle='#0b0c0d'; g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill(); g.fillStyle='#2b2d30'; g.beginPath(); g.arc(x,y,r*0.6,0,Math.PI*2); g.fill(); if(PR) PR.push({t:'breaker', x, y, r}); break; }
-    case 'cord': { const r = 6; g.fillStyle='#0b0c0d'; g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill(); g.fillStyle='#1d1e20'; g.beginPath(); g.arc(x,y,r*0.6,0,Math.PI*2); g.fill(); if(PR) PR.push({t:'cord', x, y, r}); break; }
+    case 'cord': { const r = 6; g.fillStyle='#0b0c0d'; g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill(); g.fillStyle='#1d1e20'; g.beginPath(); g.arc(x,y,r*0.6,0,Math.PI*2); g.fill(); if(PR){ PR.push({t:'cord', x, y, r}); PR.push({t:'iec', ghost:true, x, y, w:12, h:12, name:'IEC AC', dir:'in', sig:'pwr'}); } break; }
     case 'nema': { const w = 26*s, h = 30*s; g.fillStyle='#0d0e0f'; rr(g, x-w/2, y-h/2, w, h, 2); g.fill(); g.strokeStyle='rgba(255,255,255,.12)'; g.lineWidth=0.4; g.stroke(); g.fillStyle='#000'; g.fillRect(x-5.6, y-7, 1.6, 7); g.fillRect(x+4, y-7, 1.6, 7); g.beginPath(); g.arc(x, y+6, 2.2, Math.PI, 0); g.lineTo(x+2.2, y+8.6); g.lineTo(x-2.2, y+8.6); g.closePath(); g.fill(); if(PR) PR.push({t:'nema', x, y, w, h}); break; }
     case 'fan': { const r = p.r || Math.min(19, 19*s); g.fillStyle='#0a0a0b'; g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill(); g.strokeStyle='#3a3c3f'; g.lineWidth=0.7; for(let k=1;k<=4;k++){ g.beginPath(); g.arc(x,y,r*k/4,0,Math.PI*2); g.stroke(); } g.beginPath(); g.moveTo(x-r,y); g.lineTo(x+r,y); g.moveTo(x,y-r); g.lineTo(x,y+r); g.stroke(); if(PR) PR.push({t:'fan', x, y, r}); break; }
     case 'sfp': { const w = 14*s, h = 10*s; g.fillStyle='#8f969c'; rr(g, x-w/2, y-h/2, w, h, 0.5); g.fill(); g.fillStyle='#050505'; g.fillRect(x-w/2+1, y-h/2+1.2, w-2, h-2.4); if(PR) PR.push({t:'rj45', x, y, w:w-1.2, h:h-1.2}); break; }
@@ -5013,11 +5314,11 @@ function getRailTex(){
   [6.35, 22.225, 38.1].forEach(y=>{ const cy = c.height - y*s; g.fillStyle='#0b0c0d'; g.fillRect(48-4.75*sx, cy-4.75*s, 9.5*sx, 9.5*s); g.fillStyle='rgba(255,255,255,.18)'; g.fillRect(48-4.75*sx, cy+4.75*s-2, 9.5*sx, 2); });
   railTex = canvasTex(c); railTex.wrapS = railTex.wrapT = THREE.RepeatWrapping; return railTex;
 }
-function numTex(n){
-  const k = 'nums'+n; if(texCache.has(k)) return texCache.get(k);
+function numTex(n, rev){
+  const k = 'nums'+n+(rev?'r':''); if(texCache.has(k)) return texCache.get(k);
   const ppu = 80; const c = document.createElement('canvas'); c.width = 96; c.height = n*ppu; const g = c.getContext('2d');
   g.font = "500 34px 'IBM Plex Mono', monospace"; g.textAlign='right'; g.textBaseline='middle';
-  for(let i=1;i<=n;i++){ const y = c.height - (i-0.5)*ppu; g.fillStyle = 'rgba(226,166,58,.95)'; g.fillText(String(i), 80, y); g.fillStyle='rgba(226,166,58,.35)'; g.fillRect(20, c.height-i*ppu, 76, 2); }
+  for(let i=1;i<=n;i++){ const y = c.height - (i-0.5)*ppu; g.fillStyle = 'rgba(226,166,58,.95)'; g.fillText(String(rev ? n - i + 1 : i), 80, y); g.fillStyle='rgba(226,166,58,.35)'; g.fillRect(20, c.height-i*ppu, 76, 2); }
   const t = canvasTex(c); texCache.set(k, t); return t;
 }
 let caseTex = null;
@@ -5207,7 +5508,7 @@ const rboxG = (w, h, d, r)=> cached(`rb${w.toFixed(2)}_${h.toFixed(2)}_${d.toFix
 const domeG = r => cached(`dm${r.toFixed(2)}`, ()=>{ const g = new THREE.SphereGeometry(r, 16, 10, 0, Math.PI*2, 0, Math.PI/2); g.rotateX(Math.PI/2); return g; });
 function pm(parent, geo, mat, x, y, z, shadow=false){ const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.userData.sharedGeo = true; m.castShadow = shadow; parent.add(m); return m; }
 function addPrims(parent, prims, left, top, z){
-  (prims||[]).forEach(p=>{
+  (prims||[]).forEach(p=>{ if(p.ghost) return;   // solo puerto (ej. la entrada del cable de 220): no se dibuja
     const x = left + p.x, y = top - p.y;
     switch(p.t){
       case 'jack': { const nut = p.gold ? PM.gold() : PM.silver(); pm(parent, cylZ(p.r, 2.2, 6), nut, x, y, z+1.1, true); pm(parent, cylZ(p.r*0.82, 0.6), nut, x, y, z+2.5); pm(parent, cylZ(p.r*0.6, 0.2), PM.plastic(), x, y, z+2.85); pm(parent, cylZ(p.r*0.36, 0.2), PM.hole(), x, y, z+2.97); break; }
@@ -5317,12 +5618,25 @@ function tubeGeo(W, H, R, t, len, bevel=4){
 function slabGeo(W, H, R, d, bevel=5){ return cached(['slab',W,H,R,d,bevel].join(), ()=>{ const b = Math.min(bevel, d/2-0.5); const s = roundRectShape(W-2*b, H-2*b, Math.max(1, R-b)); const g = new THREE.ExtrudeGeometry(s, {depth:Math.max(0.5, d-2*b), bevelEnabled:true, bevelThickness:b, bevelSize:b, bevelSegments:3, curveSegments:16}); g.translate(0,0,b); g.computeVertexNormals(); return g; }); }
 function caseMat(col, ghost, rough=0.62, metal=0.05, op=0.1){ const m = new THREE.MeshStandardMaterial({color:col, roughness:rough, metalness:metal, transparent:ghost, opacity:ghost?op:1, depthWrite:!ghost, side:THREE.FrontSide}); return m; }
 function addMesh(geo, mat, x, y, z, shadow, rot){ const m = new THREE.Mesh(geo, mat); m.userData.sharedGeo = true; m.position.set(x,y,z); if(rot) m.rotation.set(rot[0]||0, rot[1]||0, rot[2]||0); m.castShadow = !!shadow; m.receiveShadow = !!shadow; root.add(m); return m; }
-function wheelSet(cm, W, yb, zb, ghost, big){
-  const wr = big ? 38 : 30, tire = caseMat('#0b0b0c', ghost, 0.8), hub = caseMat('#8d9296', ghost, 0.35, 0.8, 0.3);
-  [-1,1].forEach(sx=>{ const x = sx*(W/2 - 38), y = -yb + wr - 6, z = zb + 30;
-    addMesh(cached('wh'+wr, ()=>{ const g = new THREE.CylinderGeometry(wr, wr, 24, 32); g.rotateZ(Math.PI/2); return g; }), tire, x, y, z, !ghost);
-    addMesh(cached('hb'+wr, ()=>{ const g = new THREE.CylinderGeometry(wr*0.45, wr*0.45, 25, 24); g.rotateZ(Math.PI/2); return g; }), hub, x, y, z, false);
-    addMesh(boxG(40, wr*1.4, wr*1.6), cm, x, y + wr*0.1, z + 4, !ghost); });
+function wheelSet(cm, W, yb, zb, ghost, big, hang){
+  if(!hang){ const wr = big ? 38 : 30, tire = caseMat('#0b0b0c', ghost, 0.8), hub = caseMat('#8d9296', ghost, 0.35, 0.8, 0.3);
+    [-1,1].forEach(sx=>{ const x = sx*(W/2 - 38), y = -yb + wr - 6, z = zb + 30;
+      addMesh(cached('wh'+wr, ()=>{ const g = new THREE.CylinderGeometry(wr, wr, 24, 32); g.rotateZ(Math.PI/2); return g; }), tire, x, y, z, !ghost);
+      addMesh(cached('hb'+wr, ()=>{ const g = new THREE.CylinderGeometry(wr*0.45, wr*0.45, 25, 24); g.rotateZ(Math.PI/2); return g; }), hub, x, y, z, false);
+      addMesh(boxG(40, wr*1.4, wr*1.6), cm, x, y + wr*0.1, z + 4, !ghost); });
+    return; }
+  // rueda giratoria colgada bajo la caja: placa, pista, horquilla y rueda con llanta
+  const wr = big ? 38 : 30, tire = caseMat('#0b0b0c', ghost, 0.8), hub = caseMat('#8d9296', ghost, 0.35, 0.8, 0.3), steel = caseMat('#b9bdc1', ghost, 0.3, 0.9, 0.25);
+  const top = -yb, drop = wr*2 + 14;   // de la base de la caja al piso
+  [-1,1].forEach(sx=>{ const x = sx*(W/2 - 46), z = zb + 34;
+    addMesh(boxG(86, 5, 86), steel, x, top - 2.5, z, !ghost);                                  // placa
+    addMesh(cached('sw'+wr, ()=> new THREE.CylinderGeometry(30, 30, 7, 28)), steel, x, top - 8.5, z, !ghost);   // pista del giro
+    [-1,1].forEach(fx=> addMesh(boxG(4, wr + 12, 30), steel, x + fx*16, top - 12 - (wr + 12)/2, z - 6, !ghost));   // horquilla
+    const cy = top - drop + wr, cz = z - 10;
+    addMesh(cached('wh'+wr, ()=>{ const g = new THREE.CylinderGeometry(wr, wr, 24, 36); g.rotateZ(Math.PI/2); return g; }), tire, x, cy, cz, !ghost);
+    addMesh(cached('hb'+wr, ()=>{ const g = new THREE.CylinderGeometry(wr*0.45, wr*0.45, 25, 24); g.rotateZ(Math.PI/2); return g; }), hub, x, cy, cz, false);
+    addMesh(cached('ax'+wr, ()=>{ const g = new THREE.CylinderGeometry(4, 4, 38, 12); g.rotateZ(Math.PI/2); return g; }), steel, x, cy, cz, false);
+  });
 }
 
 /* ---------- SKB iSeries Fly Rack: valija hermética (tipo 3i-2217) con tapa arriba y jaula de aluminio extraíble ---------- */
@@ -5447,7 +5761,7 @@ function build3D(bad, refit){
   clearRoot();
   const r = rackV(); const H = r.u*U, D = r.depth; const dm = dims(r);
   const mdl = dm.m, ataLike = r.type==='case' && (!mdl || mdl.style==='ata');
-  const floorY = r.type==='case' ? (ataLike ? -dm.yb - 26 : -dm.yb - 1) : -42;
+  const floorY = r.type==='case' ? (ataLike ? -dm.yb - (r.wheels ? 74 : 26) : -dm.yb - 1) : -42;
   ground.position.y = floorY; if(grid) grid.position.y = floorY + 0.5; studio.position.y = floorY;
   { const ext = Math.max(dm.W, dm.H + 200, dm.D)*0.85 + 250; if(!key.target.parent) scene.add(key.target); key.target.position.set(0, H/2, -D/2); key.position.set(700, 1500 + H/2, 1300 - D/2);
     Object.assign(key.shadow.camera, {left:-ext, right:ext, top:ext, bottom:-ext}); key.shadow.camera.updateProjectionMatrix(); }
@@ -5482,9 +5796,12 @@ function build3D(bad, refit){
         box(14, oh, 16, alu, -ow/2+5, yc, z, false); box(14, oh, 16, alu, ow/2-5, yc, z, false);
       });
       [-1,1].forEach(sx=>[-1,1].forEach(sy=> box(16, 16, len-30, alu, sx*(ow/2-6), yc+sy*(oh/2-6), zc, false)));
-      // esquineros de bola
-      const ball = cached('ball', ()=>new THREE.SphereGeometry(19, 28, 20));
-      [z0, z1].forEach(z=>[-1,1].forEach(sx=>[-1,1].forEach(sy=>{ const m = mesh(ball, alu, root, sx*(ow/2+1), yc+sy*(oh/2+1), z + (z>0?-4:4), !ghost); m.userData.sharedGeo = true; })));
+      // esquineros cuadrados: tres chapas plegadas que abrazan la esquina
+      const K = 42, T = 3;
+      [z0, z1].forEach(z=>[-1,1].forEach(sx=>[-1,1].forEach(sy=>{ const sz = z>0 ? 1 : -1, cx = sx*(ow/2+2), cy = yc+sy*(oh/2+2), cz = z + sz*2;
+        box(K, K, T, alu, cx - sx*K/2, cy - sy*K/2, cz - sz*T/2, !ghost);
+        box(T, K, K, alu, cx - sx*T/2, cy - sy*K/2, cz - sz*K/2, !ghost);
+        box(K, T, K, alu, cx - sx*K/2, cy - sy*T/2, cz - sz*K/2, !ghost); })));
       // manijas embutidas y cierres mariposa
       if(!ghost){
         const dish = M.alu(0xb5babe), dark = M.paint(0x0e0f10);
@@ -5494,7 +5811,7 @@ function build3D(bad, refit){
           const hb = box(10, 14, 100, M.alu(0xd0d4d7), sg*(iw/2+t+7), yc+18, zc, true);
         });
         [z0-30, z1+30].forEach(z=>[-1,1].forEach(sg=>{ box(3, 34, 46, dish, sg*(iw/2+t+1.5), yc, z, true); const disc = mesh(new THREE.CylinderGeometry(9, 9, 2.6, 28), mdl && mdl.latch ? M.paint(mdl.latch) : M.alu(0xd0d4d7), root, sg*(iw/2+t+3.2), yc, z); disc.rotation.z = Math.PI/2; }));
-        if((mdl && mdl.wheels) || r.wheels) wheelSet(M.paint(0x111213), dm.W, dm.yb, z1, false, false);
+        if((mdl && mdl.wheels) || r.wheels){ wheelSet(M.paint(0x111213), dm.W, dm.yb, z1 + 12, false, false, true); wheelSet(M.paint(0x111213), dm.W, dm.yb, z0 - 80, false, false, true); }
       }
       if(view.lids){
         const lm = new THREE.MeshStandardMaterial({color:0xffffff, map:getCaseTex(lamCol), roughness:0.88, transparent:ghost, opacity:ghost?0.2:1, depthWrite:!ghost});
@@ -5509,7 +5826,7 @@ function build3D(bad, refit){
     box(HOLE+96, 20, 28, fr, 0, H+14, -8); box(HOLE+96, 20, 28, fr, 0, H+14, -D+8);
   }
   if(view.nums){
-    const nm = new THREE.MeshBasicMaterial({map:numTex(r.u), transparent:true, depthWrite:false, toneMapped:false});
+    const nm = new THREE.MeshBasicMaterial({map:numTex(r.u, r.revU), transparent:true, depthWrite:false, toneMapped:false});
     const p = new THREE.Mesh(new THREE.PlaneGeometry(30, H), nm); p.position.set(-(dm.W/2) - 40, H/2, r.type==='case' ? dm.lip : 4); root.add(p);
   }
 
@@ -5518,10 +5835,12 @@ function build3D(bad, refit){
     if(isLoose(it)) buildLoose(g, it, isBad); else buildRackItem(g, it, D, isBad);
     g.traverse(o=>{ if(o.isMesh && !o.userData.noPick){ o.userData.id = it.id; pickables.push(o); } });
     inner.add(g); itemGroups.push(g);
+    { const gr = UIP.grp && grpOf(it); if(gr){ const bh = new THREE.BoxHelper(g, new THREE.Color(gr.color)); bh.userData.grpOf = g; bh.material.linewidth = 2; root.add(bh); g.userData.grpBox = bh; } }
     if(it.id===sel){ selBox = new THREE.BoxHelper(g, new THREE.Color(cssVar('--accent'))); selBox.material.depthTest = false; selBox.material.transparent = true; selBox.renderOrder = 10; root.add(selBox); }
   });
   itemGroups.forEach(g=>{ g.position.z = g.userData.baseZ + (view.explode ? g.userData.dir*(g.userData.depth + 140) : 0); });
   inner.position.copy(innerTarget(r, dm));
+  itemGroups.forEach(g=>{ if(g.userData.grpBox) g.userData.grpBox.update(); });
   buildCables(r);
   // los colores hex vienen en sRGB: pasarlos a lineal para que la salida sRGB los muestre como son
   const seen = new Set();
@@ -5718,7 +6037,7 @@ function buildLoose(g, it, isBad){
 let camAnim = null;
 /* adónde va el interior en el despiece: al lado de la valija, apoyado en el piso */
 function innerShift(r, dm){ if(!view.explode || r.type!=='case') return 0; return dm.W/2 + (HOLE + 60)/2 + 180; }
-function innerTarget(r, dm){ const sx = innerShift(r, dm); if(!sx) return new THREE.Vector3(0,0,0); const floorY = (!dm.m || dm.m.style==='ata') ? -dm.yb - 26 : -dm.yb - 1; return new THREE.Vector3(sx, floorY + 12, 0); }
+function innerTarget(r, dm){ const sx = innerShift(r, dm); if(!sx) return new THREE.Vector3(0,0,0); const floorY = (!dm.m || dm.m.style==='ata') ? -dm.yb - (r.wheels ? 74 : 26) : -dm.yb - 1; return new THREE.Vector3(sx, floorY + 12, 0); }
 function setView(v, instant){
   view.v = v; document.querySelectorAll('#viewGrp button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v));
   const r = rackV(); const dm = dims(r); const H = r.u*U, D = r.depth;
@@ -5728,7 +6047,7 @@ function setView(v, instant){
   const dist = size / (2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))) * fit * (camera.aspect<1 ? 1/Math.max(0.55, camera.aspect) : 1);
   const dirs = {iso:[0.8,0.42,1.15], front:[0,0.04,1], rear:[0,0.04,-1], side:[1,0.06,0.0001], top:[0.0001,1,0.2]};
   const d = new THREE.Vector3(...dirs[v]).normalize().multiplyScalar(dist);
-  const pos = target.clone().add(d);
+  const pos = target.clone().add(d); view.home = {t:target.clone(), d:dist};
   if(instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches){ camera.position.copy(pos); controls.target.copy(target); controls.update(); camAnim=null; return; }
   camAnim = {p0:camera.position.clone(), t0:controls.target.clone(), p1:pos, t1:target, s:performance.now()};
 }
@@ -5792,6 +6111,7 @@ renderer.domElement.addEventListener('pointerdown', e=>{
   downAt = [e.clientX, e.clientY];
   if(e.button !== 0) return;
   const id = pick(e); if(!id) return;
+  if(VIEW_ONLY){ sel = id; commit(); return; }
   const r = rack(), it = r.items.find(i=>i.id===id); if(!it) return;
   if(view.explode){ sel = id; commit(); toast('Con el despiece abierto solo se elige: cerrá el despiece para mover equipos.'); return; }
   drag = {id, it, r, start:[e.clientX, e.clientY], active:false, slot0: it.slot, x0: it.x, sb0: it.setback, width0: it.width, riders: [], snap: snapshot(r), lastSlot: it.slot};
@@ -5844,7 +6164,45 @@ window.addEventListener('pointerup', e=>{
 });
 const tip = $('#tip');
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(t=> document.addEventListener(t, e=> e.preventDefault(), {passive:false}));
-{ let gs = 1; const el3 = renderer.domElement; el3.addEventListener('gesturestart', ()=>{ gs = 1; }); el3.addEventListener('gesturechange', e=>{ const k = gs/e.scale; gs = e.scale; const off = camera.position.clone().sub(controls.target), d = Math.max(controls.minDistance||1, Math.min(controls.maxDistance||1e5, off.length()*k)); camera.position.copy(controls.target).add(off.setLength(d)); controls.update(); }); }
+/* zoom 3D propio: acerca hacia donde está el mouse (no al centro), con tope adentro y afuera para que nunca se trabe */
+controls.enableZoom = false; controls.minDistance = 90; controls.maxDistance = 14000;
+const Z3 = {ray:new THREE.Raycaster(), t:0, x:0, y:0, P:null};
+window.__z3 = ()=> ({Z3, zoom3d});
+function zoom3d(k, cx, cy){
+  if(!isFinite(k) || k <= 0) return; camAnim = null;
+  const off = camera.position.clone().sub(controls.target), d0 = off.length(); if(!isFinite(d0) || d0 < 1e-3) return;
+  const maxD = view.home ? Math.max(2500, view.home.d*3.2) : controls.maxDistance;
+  const d1 = Math.max(controls.minDistance, Math.min(maxD, d0*k)), f = d1/d0; if(Math.abs(f - 1) < 1e-4) return;
+  let P = controls.target.clone();
+  if(f > 1){ // alejar: sobre el centro de la vista, y el rack vuelve solo al medio a medida que te alejás
+    camera.position.sub(P).multiplyScalar(f).add(P);
+    if(view.home){ const w = Math.min(1, (f - 1)*1.4*Math.min(1, d1/view.home.d)), sh = view.home.t.clone().sub(controls.target).multiplyScalar(w); controls.target.add(sh); camera.position.add(sh); }
+    controls.update(); HQ.gen++; return; }
+  if(cx != null){
+    const now = performance.now();
+    if(Z3.P && now - Z3.t < 250 && Math.hypot(cx - Z3.x, cy - Z3.y) < 6) P = Z3.P.clone();
+    else { const rc = renderer.domElement.getBoundingClientRect(), nd = new THREE.Vector2(((cx - rc.left)/rc.width)*2 - 1, -((cy - rc.top)/rc.height)*2 + 1);
+      Z3.ray.setFromCamera(nd, camera); let hit = null;
+      if(inner){ const hs = Z3.ray.intersectObject(inner, true); hit = hs.find(h=> h.object.visible && h.object.isMesh && !(h.object.material && h.object.material.transparent && h.object.material.opacity < 0.5)); }
+      if(hit) P.copy(hit.point);   // si apunta al vacío, acerca al centro
+      // si el punto quedó muy lejos del centro (cielo, piso lejano), se usa el centro
+      if(P.distanceTo(controls.target) > d0*1.5) P.copy(controls.target);
+      Z3.P = P.clone(); }
+    Z3.t = now; Z3.x = cx; Z3.y = cy;
+  }
+  camera.position.sub(P).multiplyScalar(f).add(P); controls.target.sub(P).multiplyScalar(f).add(P);
+  if(!isFinite(camera.position.x) || !isFinite(controls.target.x)){ setView(view.v || 'iso', true); return; }
+  controls.update(); HQ.gen++;   // fuerza el redibujo (update() ya consumió el cambio)
+}
+{ const el3 = renderer.domElement;
+  el3.addEventListener('wheel', e=>{ e.preventDefault(); let dy = e.deltaY*(e.deltaMode===1 ? 16 : e.deltaMode===2 ? 400 : 1); dy = Math.max(-200, Math.min(200, dy)); zoom3d(Math.exp(dy*(e.ctrlKey ? 0.008 : 0.0012)), e.clientX, e.clientY); }, {passive:false});
+  let gs = 1; el3.addEventListener('gesturestart', ()=>{ gs = 1; }); el3.addEventListener('gesturechange', e=>{ const k = gs/e.scale; gs = e.scale; zoom3d(k, e.clientX, e.clientY); });
+  // pellizco con dos dedos en pantallas táctiles
+  const tp = new Map(); let pd = 0;
+  el3.addEventListener('pointerdown', e=>{ if(e.pointerType==='touch') tp.set(e.pointerId, [e.clientX, e.clientY]); });
+  el3.addEventListener('pointermove', e=>{ if(!tp.has(e.pointerId)) return; tp.set(e.pointerId, [e.clientX, e.clientY]); if(tp.size===2){ const [a, b] = [...tp.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if(pd) zoom3d(pd/d, (a[0] + b[0])/2, (a[1] + b[1])/2); pd = d; } });
+  const up = e=>{ tp.delete(e.pointerId); pd = 0; }; el3.addEventListener('pointerup', up); el3.addEventListener('pointercancel', up);
+}
 /* eventos de cablear a mano (necesitan el renderer creado) */
 renderer.domElement.addEventListener('pointerdown', e=>{ DRAG.sx = e.clientX; DRAG.sy = e.clientY; }, true);
 renderer.domElement.addEventListener('pointerup', e=>{
@@ -5956,7 +6314,7 @@ function lineArt(prims, knobs, extras){
   const L = (x1,y1,x2,y2,cls='d') => `<line class="${cls}" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/>`;
   const A = (x,y,r,a0,a1) => { const p0=[x+Math.cos(a0)*r, y+Math.sin(a0)*r], p1=[x+Math.cos(a1)*r, y+Math.sin(a1)*r]; const large = (a1-a0) > Math.PI ? 1 : 0; return `<path class="d" d="M${f(p0[0])} ${f(p0[1])} A${f(r)} ${f(r)} 0 ${large} 1 ${f(p1[0])} ${f(p1[1])}"/>`; };
   const hex = (x,y,r) => { let d=''; for(let i=0;i<6;i++){ const a = i*Math.PI/3; d += (i?'L':'M') + f(x+Math.cos(a)*r)+' '+f(y+Math.sin(a)*r); } return `<path class="d" d="${d}Z"/>`; };
-  (prims||[]).forEach(p0=>{
+  (prims||[]).forEach(p0=>{ if(p0.ghost) return;
     const bx = W2SYM[p0.t] || [], p = Object.assign({}, p0, {w: p0.w ?? bx[0] ?? 12, h: p0.h ?? bx[1] ?? 8, r: p0.r ?? (CON_D[p0.t]||12)/2, s: p0.s ?? 12}); const {x,y} = p;
     switch(p.t){
       case 'pcon': case 'pconO': case 'true1': o += C(x,y,p.r) + C(x,y,p.r*0.66) + L(x, y-p.r*0.66, x, y-p.r*0.36); break;
@@ -6046,18 +6404,22 @@ function looseLines(it){
 
 /* ---------- plano 2D ---------- */
 const svgNS = 'http://www.w3.org/2000/svg';
-const pz = {x:0, y:0, w:1000, h:1000, W:1000, H:1000};
+const pz = {x:0, y:0, w:1000, h:1000, W:1000, H:1000, ox:0, oy:0};
+window.__pz = ()=> pz;
 function mix(a, b, p){ const A=parseInt(a.slice(1),16), Bc=parseInt(b.slice(1),16); const f=(s)=>[(s>>16)&255,(s>>8)&255,s&255]; const x=f(A), y=f(Bc); return '#'+x.map((v,i)=>Math.round(v*(1-p)+y[i]*p).toString(16).padStart(2,'0')).join(''); }
 function hexOf(css){ if(css.startsWith('#')) return css.length===4 ? '#'+css.slice(1).split('').map(c=>c+c).join('') : css; const m = css.match(/\d+/g); return m ? '#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join('') : '#888888'; }
+var PLHIT = [], PLGEO = [];
 function renderPlano(){
+  if((UIP.pv||'front')==='flow') return renderFlow();
+  PLHIT = []; PLGEO = [];
   const r = rackV(); const dm = dims(r); const H = r.u*U, D = r.depth; const {bad} = problems(r);
   const C = { paper:hexOf(cssVar('--paper')), ink:hexOf(cssVar('--ink')), ink2:hexOf(cssVar('--muted')), acc:hexOf(cssVar('--accent')), bad:hexOf(cssVar('--danger')), line:hexOf(cssVar('--line')) };
   const fillOf = (it, p) => mix(it.color, C.paper, 0.8);
   const F = {sans:"'IBM Plex Sans',Helvetica,Arial,sans-serif", mono:"'IBM Plex Mono',Menlo,monospace", disp:"'Saira Condensed','Arial Narrow',sans-serif"};
   const lip = dm.lip, yb = dm.yb, ataP = r.type==='case' && (!dm.m || dm.m.style==='ata'), crx = dm.m && !ataP ? ({shockroto:38, pelican:26, injected:14, fly:16}[dm.m.style] || 24) : 6;
   const cw = Math.max(dm.W, dm.D), gap = 420, mL = 180, mT = 150;
-  const c1 = mL, c2 = mL + cw + gap, r1 = mT, r2 = mT + dm.H + 260, r2h = Math.max(dm.H, dm.D);
-  const tbY = r2 + r2h + 180, TW = c2 + cw + 400, TH = tbY + 170;
+  const c1 = mL, c2 = mL + cw + gap, r1 = mT, r2 = mT + dm.H + 260 + (r.wheels ? 150 : 0), r2h = Math.max(dm.H, dm.D);
+  const tbY = r2 + r2h + 180 + (r.wheels ? 110 : 0), TW = c2 + cw + 400, TH = tbY + 170;
   let o = '';
   const e = s => esc(s);
   const txt = (x,y,t,size,opt={}) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${opt.f||F.sans}" font-size="${size}" font-weight="${opt.w||400}" fill="${opt.c||C.ink}" text-anchor="${opt.a||'middle'}" dominant-baseline="${opt.b||'middle'}"${opt.ls?` letter-spacing="${opt.ls}"`:''}${opt.rot?` transform="rotate(${opt.rot} ${x.toFixed(1)} ${y.toFixed(1)})"`:''}>${e(t)}</text>`;
@@ -6069,27 +6431,76 @@ function renderPlano(){
   const dimV = (y1, y2, x, ext0, label) => { const tick = (y)=> line(x-4, y+4, x+4, y-4, {sw:1.1}); return line(ext0, y1, x+(x>ext0?8:-8), y1, {sw:0.45, s:C.ink2}) + line(ext0, y2, x+(x>ext0?8:-8), y2, {sw:0.45, s:C.ink2}) + line(x, y1-8, x, y2+8, {sw:0.6}) + tick(y1) + tick(y2) + `<rect x="${(x-12).toFixed(1)}" y="${((y1+y2)/2 - label.length*5.3 - 8).toFixed(1)}" width="24" height="${(label.length*10.6+16).toFixed(1)}" fill="${C.paper}"/>` + txt(x, (y1+y2)/2, label, 17, {f:F.mono, w:500, rot:-90}); };
   const title = (x, y, t, sub) => txt(x, y, t, 38, {f:F.disp, w:700, a:'start', ls:2}) + txt(x, y+32, sub, 15, {a:'start', c:C.ink2});
 
+  /* --- perfiles de aluminio y ruedas, en línea fina tipo plano de fabricante --- */
+  const P = (d, sw=0.8, fill='none') => `<path d="${d}" fill="${fill}" stroke="${C.ink}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const dot = (x, y, r=2.2) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="none" stroke="${C.ink}" stroke-width="0.6"/>`;
+  function caster(wx, by, brake){
+    let t = '';
+    t += rect(wx - 44, by, 88, 6, {sw:0.9, fill:C.paper});                       // placa
+    [-32, 32].forEach(d=> t += dot(wx + d, by + 3, 1.6));                          // tornillos de la placa
+    t += rect(wx - 30, by + 6, 60, 5, {sw:0.8, fill:C.paper});                    // pista del giro
+    t += rect(wx - 22, by + 11, 44, 4, {sw:0.7, fill:C.paper});
+    t += P(`M${wx-20} ${by+15} L${wx-24} ${by+34} L${wx-24} ${by+58} M${wx+20} ${by+15} L${wx+24} ${by+34} L${wx+24} ${by+58} M${wx-20} ${by+15} L${wx+20} ${by+15}`, 0.9); // horquilla
+    const cy = by + 52;
+    t += `<circle cx="${wx}" cy="${cy}" r="30" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.1"/>`;   // banda
+    t += `<circle cx="${wx}" cy="${cy}" r="24" fill="none" stroke="${C.ink}" stroke-width="0.5"/>`;
+    t += `<circle cx="${wx}" cy="${cy}" r="12" fill="none" stroke="${C.ink}" stroke-width="0.7"/>`;          // llanta
+    t += `<circle cx="${wx}" cy="${cy}" r="4" fill="none" stroke="${C.ink}" stroke-width="0.9"/>`;           // eje
+    t += P(`M${wx-24} ${cy} L${wx-28} ${cy} M${wx+24} ${cy} L${wx+28} ${cy}`, 0.9);
+    if(brake) t += P(`M${wx+24} ${by+22} L${wx+40} ${by+18} L${wx+52} ${by+22} L${wx+52} ${by+27} L${wx+24} ${by+31}`, 0.8, C.paper); // freno
+    return t;
+  }
+  // caja con perfil de aluminio doble, esquineros cuadrados y remaches
+  function profiledBox(x, y, w, h, lids){
+    const E = 9, K = 34;   // ancho del perfil, tamaño del esquinero
+    let t = rect(x, y, w, h, {sw:1.2});
+    t += rect(x + E, y + E, w - 2*E, h - 2*E, {sw:0.6});
+    t += rect(x + 3, y + 3, w - 6, h - 6, {sw:0.35});
+    (lids||[]).forEach(lx=> t += rect(lx - 5, y, 10, h, {sw:0.7, fill:C.paper}) + line(lx, y, lx, y + h, {sw:0.35}));
+    // remaches a lo largo del perfil
+    const rv = (x1, y1, x2, y2) => { const L = Math.hypot(x2-x1, y2-y1), n = Math.max(1, Math.floor(L/110)); for(let i=1;i<n;i++){ const f = i/n; t += `<circle cx="${(x1+(x2-x1)*f).toFixed(1)}" cy="${(y1+(y2-y1)*f).toFixed(1)}" r="1.4" fill="${C.ink}"/>`; } };
+    rv(x + K, y + E/2, x + w - K, y + E/2); rv(x + K, y + h - E/2, x + w - K, y + h - E/2); rv(x + E/2, y + K, x + E/2, y + h - K); rv(x + w - E/2, y + K, x + w - E/2, y + h - K);
+    // esquineros: escuadra que sobresale 3 mm, con pliegue y dos remaches
+    [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]].forEach(([cx, cy, sx, sy])=>{
+      const X0 = cx - sx*3, Y0 = cy - sy*3;
+      t += P(`M${X0} ${Y0} L${X0 + sx*(K+3)} ${Y0} L${X0 + sx*(K+3)} ${Y0 + sy*12} L${X0 + sx*12} ${Y0 + sy*12} L${X0 + sx*12} ${Y0 + sy*(K+3)} L${X0} ${Y0 + sy*(K+3)} Z`, 0.9, C.paper);
+      t += P(`M${X0 + sx*5} ${Y0 + sy*5} L${X0 + sx*(K-2)} ${Y0 + sy*5} M${X0 + sx*5} ${Y0 + sy*5} L${X0 + sx*5} ${Y0 + sy*(K-2)}`, 0.4);
+      t += `<circle cx="${(X0 + sx*24).toFixed(1)}" cy="${(Y0 + sy*7.5).toFixed(1)}" r="1.6" fill="${C.ink}"/><circle cx="${(X0 + sx*7.5).toFixed(1)}" cy="${(Y0 + sy*24).toFixed(1)}" r="1.6" fill="${C.ink}"/>`;
+    });
+    return t;
+  }
+  // cierre mariposa empotrado y manija empotrada (vista lateral)
+  const latch = (x, y) => rect(x - 16, y - 22, 32, 44, {sw:0.8, fill:C.paper, rx:3}) + rect(x - 9, y - 14, 18, 28, {sw:0.5, rx:2}) + P(`M${x-6} ${y-4} L${x} ${y-10} L${x+6} ${y-4} M${x-6} ${y+4} L${x} ${y+10} L${x+6} ${y+4}`, 0.6);
+  const handle = (x, y) => rect(x - 62, y - 34, 124, 68, {sw:0.9, fill:C.paper, rx:6}) + rect(x - 52, y - 24, 104, 48, {sw:0.5, rx:4}) + rect(x - 40, y - 8, 80, 14, {sw:0.8, rx:7});
   /* --- vista de frente / atrás --- */
   function elevation(ox, oy, side){
     const L = ox + (cw - dm.W)/2, cx = L + dm.W/2, Y = y => oy + dm.H - y;  // y en mm desde la base exterior
     const mirror = side==='rear' ? -1 : 1, X = x => cx + mirror*x;
-    let s = '';
+    let s = ''; PLGEO.push({side, L, W:dm.W, oy, H:dm.H, cx, mirror, yb});
     if(r.type==='case'){
-      s += rect(L, oy, dm.W, dm.H, {sw:1.2, rx:crx});
-      s += rect(L + dm.t, oy + dm.t, dm.W - 2*dm.t, dm.H - 2*dm.t, {sw:0.7, rx:Math.max(0, crx - dm.t)});
-      if(ataP) s += rect(L+7, oy+7, dm.W-14, dm.H-14, {sw:0.4, rx:3});
-      if(ataP) [[L, oy],[L+dm.W, oy],[L, oy+dm.H],[L+dm.W, oy+dm.H]].forEach(([x,y])=> s += `<circle cx="${x}" cy="${y}" r="13" fill="${C.paper}" stroke="${C.ink}" stroke-width="0.9"/><circle cx="${x}" cy="${y}" r="8" fill="none" stroke="${C.ink}" stroke-width="0.4"/>`);
+      if(!ataP) s += rect(L, oy, dm.W, dm.H, {sw:1.2, rx:crx});
+      if(!ataP) s += rect(L + dm.t, oy + dm.t, dm.W - 2*dm.t, dm.H - 2*dm.t, {sw:0.7, rx:Math.max(0, crx - dm.t)});
+      if(ataP) s += profiledBox(L, oy, dm.W, dm.H) + rect(L + dm.t, oy + dm.t, dm.W - 2*dm.t, dm.H - 2*dm.t, {sw:0.7});
     } else {
       s += rect(L, oy, 28, dm.H, {sw:1}); s += rect(L+dm.W-28, oy, 28, dm.H, {sw:1});
     }
+    if(r.wheels && r.type==='case') [L + 64, L + dm.W - 64].forEach((wx, k)=> s += caster(wx, oy + dm.H, k===(side==='rear'?0:1)));
     // rieles con agujeros
     [-HOLE/2, HOLE/2].forEach(hx=>{ s += rect(X(hx)-8, Y(yb+H), 16, H, {sw:0.6}); for(let u=0; u<r.u; u++) [6.35, 22.225, 38.1].forEach(h0=>{ if(u*U + h0 > r.u*U - 3) return; s += `<rect x="${(X(hx)-2.6).toFixed(1)}" y="${(Y(yb+u*U+h0)-2.6).toFixed(1)}" width="5.2" height="5.2" fill="none" stroke="${C.ink}" stroke-width="0.35"/>`; }); });
     // numeración U
-    if(side==='front'){ for(let u=1; u<=r.u; u++){ const yc = Y(yb + (u-0.5)*U); s += txt(L - 30, yc, String(u), 17, {f:F.mono, a:'end', c:C.ink2}); s += line(L-24, Y(yb+u*U), L-8, Y(yb+u*U), {sw:0.4, s:C.ink2}); } s += line(L-24, Y(yb), L-8, Y(yb), {sw:0.4, s:C.ink2}); s += txt(L-30, Y(yb+H)-22, 'U', 17, {f:F.mono, w:600, a:'end', c:C.ink2}); }
+    if(side==='front'){ for(let u=1; u<=r.u; u++){ const yc = Y(yb + (u-0.5)*U); s += txt(L - 30, yc, String(r.revU ? Math.floor(r.u) - u + 1 : u), 17, {f:F.mono, a:'end', c:C.ink2}); s += line(L-24, Y(yb+u*U), L-8, Y(yb+u*U), {sw:0.4, s:C.ink2}); } s += line(L-24, Y(yb), L-8, Y(yb), {sw:0.4, s:C.ink2}); s += txt(L-30, Y(yb+H)-22, 'U', 17, {f:F.mono, w:600, a:'end', c:C.ink2}); }
     if(r.spans && r.spans.length > 1) r.spans.forEach((sp,i)=>{ if(i) s += line(L - 70, Y(yb + (sp.s0-1)*U), L + dm.W + 6, Y(yb + (sp.s0-1)*U), {sw:0.7, s:C.acc, dash:'7 4'}); s += txt(L - 56, Y(yb + (sp.s0 - 1 + sp.u/2)*U), fit(sp.name, sp.u*U*0.95, 12), 12, {w:600, c:C.acc, rot:-90}); });
     // equipos
     const labels = [];
-    if(side==='rear'){
+    // caja simple: nombre y grupo (vista simplificada / huella)
+    const box = (x, y, w, h, it, ghost)=>{ const g = grpOf(it), gc = g ? g.color : C.ink2; let b = rect(x, y, w, h, ghost ? {s:C.ink2, sw:0.9, dash:'6 4'} : {s:C.ink, sw:0.9, fill: UIP.grp && g ? mix(g.color, C.paper, 0.82) : C.paper});
+      const fs = Math.max(9, Math.min(15, h*0.32)), two = g && !ghost && h >= 30; const t1 = (ghost ? 'ATRÁS · ' : '') + it.name.toUpperCase();
+      b += txt(x + w/2, y + h/2 - (two ? fs*0.62 : 0), fit(t1, w - 12, fs), fs, {f:F.mono, w:ghost?400:500, c: ghost ? C.ink2 : C.ink});
+      if(two) b += txt(x + w/2, y + h/2 + fs*0.72, fit(g.name, w - 12, fs*0.85), fs*0.85, {f:F.mono, w:600, c:gc});
+      return b; };
+    const rackBox = it=>{ const half = it.width!=='full', pw = half ? PANEL_W/2 - 0.5 : PANEL_W, h = it.u*U - 0.8, y0 = yb + (it.slot-1)*U + 0.4; const px = half ? (it.width==='left' ? -PANEL_W/2 : 0.5) : -PANEL_W/2; return {xa: mirror>0 ? X(px) : X(px+pw), pw, h, y0}; };
+    if(UIP.ghost){ const opp = r.items.filter(it=> !isLoose(it) && it.side!==side && !isShelf(it) && (side==='front' || UIP.simple)); opp.forEach(it=>{ const q = rackBox(it); s += box(q.xa, Y(q.y0+q.h), q.pw, q.h, it, true); }); }
+    if(side==='rear' && !UIP.simple){
       // desde atrás se ven los paneles traseros de todo lo montado adelante (y de los sueltos)
       r.items.filter(it=> isLoose(it) || it.side==='front').forEach(it=>{
         if(isLoose(it)){
@@ -6110,7 +6521,8 @@ function renderPlano(){
       const stroke = bad.has(it.id) ? C.bad : C.ink, sw = bad.has(it.id) ? 1.6 : 0.9, isSel = it.id===sel;
       if(isLoose(it)){
         const y0 = yb + LY(it), x0 = it.x - it.lw/2;
-        const xa = mirror>0 ? X(x0) : X(x0+it.lw);
+        const xa = mirror>0 ? X(x0) : X(x0+it.lw); PLHIT.push({id:it.id, side, x:xa, y:Y(y0+it.lh), w:it.lw, h:it.lh, loose:true});
+        if(UIP.simple){ s += box(xa, Y(y0+it.lh), it.lw, it.lh, it, false); if(isSel) s += rect(xa-3, Y(y0+it.lh)-3, it.lw+6, it.lh+6, {s:C.acc, sw:1.6, dash:'6 4', rx:4}); return; }
         s += `<g class="eq${bad.has(it.id)?' bad':''}" transform="translate(${xa.toFixed(2)} ${Y(y0+it.lh).toFixed(2)})"><title>${e(it.name)}</title>${looseLines(it)}</g>`;
         labels.push({y: Y(y0+it.lh/2), x: xa + it.lw, n: it.name, s: it.slot, u: 1});
         if(isSel) s += rect(xa-3, Y(y0+it.lh)-3, it.lw+6, it.lh+6, {s:C.acc, sw:1.6, dash:'6 4', rx:4});
@@ -6118,7 +6530,8 @@ function renderPlano(){
       }
       const half = it.width!=='full', pw = half ? PANEL_W/2 - 0.5 : PANEL_W, h = it.u*U - 0.8, y0 = yb + (it.slot-1)*U + 0.4;
       let px = half ? (it.width==='left' ? -PANEL_W/2 : 0.5) : -PANEL_W/2;
-      const xa = mirror>0 ? X(px) : X(px+pw);
+      const xa = mirror>0 ? X(px) : X(px+pw); PLHIT.push({id:it.id, side, x:xa, y:Y(y0+h), w:pw, h});
+      if(UIP.simple && it.style!=='shelf'){ s += `<g class="eq${bad.has(it.id)?' bad':''}"><title>${e(it.name)}</title>${box(xa, Y(y0+h), pw, h, it, false)}</g>`; if(isSel) s += rect(xa-3, Y(y0+h)-3, pw+6, h+6, {s:C.acc, sw:1.6, dash:'6 4', rx:3}); return; }
       if(it.style==='shelf'){
         const earW = EAR+4; const sides = half ? [it.width==='left'?0:1] : [0,1];
         sides.forEach(si=>{ const ex = si===0 ? xa : xa + pw - earW; s += rect(ex, Y(y0+h), earW, h, {s:stroke, sw:0.8}); });
@@ -6158,7 +6571,7 @@ function renderPlano(){
       });
     }
     // cotas
-    s += dimH(L, L+dm.W, oy + dm.H + 46, oy + dm.H + 4, `${Math.round(dm.W)}`);
+    s += dimH(L, L+dm.W, oy + dm.H + 46 + (r.wheels && r.type==='case' ? 74 : 0), oy + dm.H + 4, `${Math.round(dm.W)}`);
     if(side==='front') s += dimV(oy, oy+dm.H, L + dm.W + 46, L + dm.W + 4, `${Math.round(dm.H)}`);
     else s += dimV(Y(yb+H), Y(yb), L + dm.W + 46, X(HOLE/2)+10, `${fmtU(r.u)}U · ${Math.round(H)}`);
     return s;
@@ -6168,9 +6581,13 @@ function renderPlano(){
     const L = ox + (cw - dm.D)/2, Y = y => oy + dm.H - y, Z = z => L + lip + z;
     let s = '';
     if(r.type==='case'){
-      s += rect(L, oy, dm.D, dm.H, {sw:1.2, rx:crx});
-      s += rect(L, oy + dm.t, dm.D, dm.H - 2*dm.t, {sw:0.6});
-      if(ataP) [L, L+dm.D].forEach(x=> s += rect(x-8, oy-2, 16, dm.H+4, {fill:C.paper, sw:0.8, rx:3})); else [L + Math.min(70, lip-12), L + dm.D - Math.min(70, lip-12)].forEach(x=> s += line(x, oy+2, x, oy+dm.H-2, {sw:0.5, dash:'6 3'}));
+      if(ataP){ const lf = Math.min(lip, dm.D*0.22);
+        s += profiledBox(L, oy, dm.D, dm.H, [L + lf, L + dm.D - lf]);
+        if(dm.H > 140){ [L + lf, L + dm.D - lf].forEach(x=> [0.3, 0.7].forEach(f=> s += latch(x, oy + dm.H*f)));
+}
+      } else { s += rect(L, oy, dm.D, dm.H, {sw:1.2, rx:crx}); s += rect(L, oy + dm.t, dm.D, dm.H - 2*dm.t, {sw:0.6}); }
+      if(r.wheels) [L + 64, L + dm.D - 64].forEach((wx, k)=> s += caster(wx, oy + dm.H, k===0));
+      if(!ataP) [L + Math.min(70, lip-12), L + dm.D - Math.min(70, lip-12)].forEach(x=> s += line(x, oy+2, x, oy+dm.H-2, {sw:0.5, dash:'6 3'}));
     } else { s += rect(L, oy, dm.D, dm.H, {sw:1, dash:'4 3'}); }
     [0, D].forEach(z=> s += line(Z(z), Y(yb+H)-14, Z(z), Y(yb)+14, {sw:0.7, s:C.ink2, dash:'10 4 2 4'}));
     s += txt(Z(0), Y(yb+H)-28, 'riel frontal', 12, {c:C.ink2}); s += txt(Z(D), Y(yb+H)-28, 'riel trasero', 12, {c:C.ink2});
@@ -6193,7 +6610,7 @@ function renderPlano(){
       const fs = Math.min(15, 10 + it.u*2); if(it.depth > 80) s += txt(Z(z0) + it.depth/2, Y(y0+h/2), fit(it.name, it.depth-10, fs), fs, {w:500, c:C.ink});
     });
     s += dimH(Z(0), Z(D), oy - 50, oy - 4, `${D} entre rieles`);
-    s += dimH(L, L+dm.D, oy + dm.H + 46, oy + dm.H + 4, `${Math.round(dm.D)}`);
+    s += dimH(L, L+dm.D, oy + dm.H + 46 + (r.wheels && r.type==='case' ? 74 : 0), oy + dm.H + 4, `${Math.round(dm.D)}`);
     return s;
   }
   /* --- planta --- */
@@ -6220,12 +6637,14 @@ function renderPlano(){
   // hoja
   o += `<style>.eq .o{fill:none;stroke:${C.ink};stroke-width:0.9;stroke-linejoin:round}.eq .d{fill:none;stroke:${C.ink};stroke-width:0.42;stroke-linecap:round;stroke-linejoin:round}.eq .h{fill:none;stroke:${C.ink};stroke-width:0.3;stroke-dasharray:1.6 1.2}.eq .f{fill:${C.ink};stroke:none}.eq.bad .o{stroke:${C.bad};stroke-width:1.6}</style>`;
   o += `<rect x="0" y="0" width="${TW}" height="${TH}" fill="${C.paper}"/>`;
-  o += rect(24, 24, TW-48, TH-48, {sw:1.2});
+  if((UIP.pv || 'front') === 'all') o += rect(24, 24, TW-48, TH-48, {sw:1.2});
+  const PV = UIP.pv || 'front', ONE = PV !== 'all';
+  if(!ONE){
   o += title(c1, r1 - 96, 'FRENTE', 'Vista desde adelante · equipos al frente y sueltos');
   o += title(c2, r1 - 96, 'ATRÁS', 'Vista desde atrás · equipos en riel trasero');
   o += title(c1, r2 - 120, 'LATERAL', 'Corte desde la izquierda · profundidades');
-  o += title(c2, r2 - 120, 'PLANTA', 'Vista desde arriba · huellas superpuestas');
-  o += elevation(c1, r1, 'front') + elevation(c2, r1, 'rear') + lateral(c1, r2) + planta(c2, r2);
+  o += title(c2, r2 - 120, 'PLANTA', 'Vista desde arriba · huellas superpuestas'); }
+  o += (!ONE || PV==='front' ? elevation(c1, r1, 'front') : '') + (!ONE || PV==='rear' ? elevation(c2, r1, 'rear') : '') + (!ONE || PV==='side' ? lateral(c1, r2) : '') + (!ONE || PV==='top' ? planta(c2, r2) : '');
   // rótulo
   const kg = r.items.reduce((a,i)=>a+(+i.kg||0),0) + caseKg(r), w = r.items.reduce((a,i)=>a+(+i.w||0),0), wmx = r.items.reduce((a,i)=>a+(+i.wmax||+i.w||0),0);
   const fecha = new Date().toLocaleDateString('es-AR', {day:'2-digit', month:'2-digit', year:'numeric'});
@@ -6237,24 +6656,78 @@ function renderPlano(){
   o += txt(TW - 44, TH - 44, 'RAV RACK BUILDER · medidas en mm · aproximadas según fichas', 12, {a:'end', c:C.ink2, ls:1.4});
   const svg = $('#planoSvg');
   svg.innerHTML = o;
-  const fresh = pz.W !== TW || pz.H !== TH;
-  pz.W = TW; pz.H = TH;
+  // una sola vista: se encuadra esa parte de la lámina
+  const wh = r.wheels ? 150 : 0;
+  const REG = {front:[c1 - 60, r1 - 30, cw + 380, dm.H + 80 + wh], rear:[c2 - 60, r1 - 30, cw + 380, dm.H + 80 + wh], side:[c1 - 70, r2 - 70, cw + 120, r2h + 150 + wh], top:[c2 - 70, r2 - 70, cw + 140, r2h + 160], all:[0, 0, TW, TH]}[PV] || [0, 0, TW, TH];
+  const fresh = pz.W !== REG[2] || pz.H !== REG[3] || pz.ox !== REG[0] || pz.oy !== REG[1];
+  pz.ox = REG[0]; pz.oy = REG[1]; pz.W = REG[2]; pz.H = REG[3];
   if(fresh) planoFit(); else applyPz();
 }
 function applyPz(){ $('#planoSvg').setAttribute('viewBox', `${pz.x} ${pz.y} ${pz.w} ${pz.h}`); }
-function planoFit(){ const el = $('#plano'); const aw = el.clientWidth || 800, ah = el.clientHeight || 600; const pad = 1.04; const s = Math.max(pz.W/aw, pz.H/(ah - 90)) * pad; pz.w = aw*s; pz.h = ah*s; pz.x = (pz.W - pz.w)/2; pz.y = (pz.H - pz.h)/2 - 30*s; applyPz(); }
-function planoZoom(f, cx, cy){ const el = $('#plano').getBoundingClientRect(); const px = cx==null ? 0.5 : (cx-el.left)/el.width, py = cy==null ? 0.5 : (cy-el.top)/el.height; const nw = Math.min(pz.W*3, Math.max(pz.W/12, pz.w*f)), nh = nw * (pz.h/pz.w); pz.x += (pz.w - nw)*px; pz.y += (pz.h - nh)*py; pz.w = nw; pz.h = nh; applyPz(); }
+function planoFit(){ const el = $('#plano'); const aw = el.clientWidth || 800, ah = el.clientHeight || 600; const pad = (UIP.pv || 'front')==='all' ? 1.04 : 1.06; const s = Math.max(pz.W/aw, pz.H/(ah - 150)) * pad; pz.w = aw*s; pz.h = ah*s; pz.x = pz.ox + (pz.W - pz.w)/2; pz.y = pz.oy + (pz.H - pz.h)/2 - 8*s; applyPz(); }
+function planoZoom(f, cx, cy){ const el = $('#plano').getBoundingClientRect(); const px = cx==null ? 0.5 : (cx-el.left)/el.width, py = cy==null ? 0.5 : (cy-el.top)/el.height; const nw = Math.min(pz.W*3, Math.max(pz.W/12, pz.w*f)), nh = nw * (pz.h/pz.w); pz.x += (pz.w - nw)*px; pz.y += (pz.h - nh)*py; const g = nw/pz.w; pz.w = nw; pz.h = nh;
+  if(g > 1){ const w = Math.min(1, (g - 1)*1.6*Math.min(1, nw/pz.W)); pz.x += (pz.ox + (pz.W - nw)/2 - pz.x)*w; pz.y += (pz.oy + (pz.H - nh)/2 - pz.y)*w; } // al alejar vuelve al centro
+  applyPz(); }
+function planoXY(cx, cy){ const rc = $('#plano').getBoundingClientRect(); return [pz.x + (cx - rc.left)/rc.width*pz.w, pz.y + (cy - rc.top)/rc.height*pz.h]; }
+/* a qué rack-U y lado cae un punto de la lámina */
+function planoTarget(sx, sy, it){
+  const g = PLGEO.find(g=> sx >= g.L - 60 && sx <= g.L + g.W + 60 && sy >= g.oy - 80 && sy <= g.oy + g.H + 80); if(!g) return null;
+  const r = rack(), mm = (g.oy + g.H - sy) - g.yb, xmm = (sx - g.cx)*g.mirror;
+  return {g, side:g.side, mm, xmm, u:Math.max(1, Math.min(Math.ceil(r.u), Math.floor(mm/U) + 1))};
+}
+function planoGhost(d, sx, sy){
+  const svg = $('#planoSvg'); let gh = svg.querySelector('#plGhost'); if(!gh){ gh = document.createElementNS('http://www.w3.org/2000/svg', 'g'); gh.id = 'plGhost'; svg.appendChild(gh); }
+  const b = d.item, dx = sx - d.sx, dy = sy - d.sy, it = rack().items.find(i=> i.id===b.id); const acc = cssVar('--accent') || '#2c9c88';
+  let band = '';
+  const t = it && planoTarget(b.x + b.w/2 + dx, b.y + b.h + dy - 2, it);
+  if(t && it && !isLoose(it)){ const top = Math.min(Math.ceil(rack().u), t.u + it.u - 1), yT = t.g.oy + t.g.H - t.g.yb - top*U, yB = t.g.oy + t.g.H - t.g.yb - (t.u - 1)*U;
+    let x0 = t.g.L + 12, w = t.g.W - 24; if(it.width!=='full'){ const left = t.xmm < 0; w = PANEL_W/2; x0 = t.g.cx + t.g.mirror*(left ? -PANEL_W/2 : 0) - (t.g.mirror < 0 ? w : 0); }
+    band = `<rect x="${x0.toFixed(1)}" y="${yT.toFixed(1)}" width="${w.toFixed(1)}" height="${(yB - yT).toFixed(1)}" fill="${acc}" fill-opacity=".12" stroke="${acc}" stroke-width="1.4" stroke-dasharray="6 4"/><text x="${(t.g.L - 40).toFixed(1)}" y="${((yT + yB)/2).toFixed(1)}" font-family="Roboto,sans-serif" font-size="16" font-weight="700" fill="${acc}" text-anchor="end" dominant-baseline="middle">U${t.u}${it.u > 1 ? '–' + top : ''}</text>`; }
+  gh.innerHTML = band + `<rect x="${(b.x + dx).toFixed(1)}" y="${(b.y + dy).toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" rx="3" fill="${acc}" fill-opacity=".18" stroke="${acc}" stroke-width="2"/>`;
+}
+function planoDrop(d, sx, sy){
+  const r = rack(), it = r.items.find(i=> i.id===d.item.id); const gh = $('#planoSvg').querySelector('#plGhost'); if(gh) gh.remove(); if(!it) return;
+  const b = d.item, dx = sx - d.sx, dy = sy - d.sy;
+  const t = planoTarget(b.x + b.w/2 + dx, b.y + b.h + dy - 2, it); if(!t){ renderPlano(); return; }
+  if(isLoose(it)){
+    const shelves = r.items.filter(o=> !isLoose(o) && isShelf(o) && o.slot <= t.u).sort((a, c)=> c.slot - a.slot);
+    it.slot = shelves.length ? shelves[0].slot : t.u; it.lift = 0;
+    const nx = it.x + dx*t.g.mirror, lim = PANEL_W/2 - it.lw/2; it.x = Math.round(Math.max(-lim, Math.min(lim, nx)));
+    sel = it.id; commit(); toast(`${it.name} apoyado en U${it.slot}.`); return; }
+  let width = it.width; if(width!=='full') width = t.xmm < 0 ? 'left' : 'right';
+  const res = moveRack(r, it, t.u, null, {side:t.side, width});
+  if(!res){ toast(`No hay lugar para ${it.name} ahí.`); renderPlano(); return; }
+  sel = it.id; commit(); if(res==='near') toast(`Lo dejé en U${it.slot}, el lugar libre más cercano.`);
+}
 (function(){
   const el = $('#plano'); let drag = null;
   el.addEventListener('wheel', e=>{ e.preventDefault(); planoZoom(Math.exp(e.deltaY*0.0015), e.clientX, e.clientY); }, {passive:false});
-  el.addEventListener('pointerdown', e=>{ if(e.target.closest('button')) return; drag = {x:e.clientX, y:e.clientY, px:pz.x, py:pz.y}; el.setPointerCapture(e.pointerId); el.classList.add('drag'); });
-  el.addEventListener('pointermove', e=>{ if(!drag) return; const rc = el.getBoundingClientRect(); const s = pz.w / rc.width; pz.x = drag.px - (e.clientX-drag.x)*s; pz.y = drag.py - (e.clientY-drag.y)*s; applyPz(); });
-  const end = ()=>{ drag = null; el.classList.remove('drag'); };
+  el.addEventListener('pointerdown', e=>{ if(e.target.closest('button, input, select, label')) return; if(e.button) return;
+    const [sx, sy] = planoXY(e.clientX, e.clientY);
+    // agarrar un equipo (o un bloque del diagrama) y moverlo con el mouse
+    if(!VIEW_ONLY && !isAnvil(rack())){
+      const flow = (UIP.pv||'front')==='flow', list = flow ? FLHIT : PLHIT;
+      const h = list.slice().reverse().find(b=> sx >= b.x && sx <= b.x + b.w && sy >= b.y && sy <= b.y + b.h && (!b.loose || true));
+      const hl = !flow && PLHIT.slice().reverse().find(b=> b.loose && sx >= b.x && sx <= b.x + b.w && sy >= b.y && sy <= b.y + b.h);
+      const hit = hl || h;
+      if(hit){ drag = {item:hit, flow, sx, sy, x:e.clientX, y:e.clientY, moved:false}; if(flow) FLOW_DRAG = drag; el.setPointerCapture(e.pointerId); el.classList.add('drag'); return; }
+    }
+    drag = {x:e.clientX, y:e.clientY, px:pz.x, py:pz.y}; el.setPointerCapture(e.pointerId); el.classList.add('drag'); });
+  el.addEventListener('pointermove', e=>{ if(!drag) return;
+    if(drag.item){ const [sx, sy] = planoXY(e.clientX, e.clientY); if(!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return; drag.moved = true;
+      if(drag.flow){ const r = rack(); r.flowPos = r.flowPos || {}; r.flowPos[drag.item.id] = {x:Math.round(drag.item.x + sx - drag.sx), y:Math.round(drag.item.y + sy - drag.sy)}; renderFlow(); return; }
+      planoGhost(drag, sx, sy); return; }
+    const rc = el.getBoundingClientRect(); const s = pz.w / rc.width; pz.x = drag.px - (e.clientX-drag.x)*s; pz.y = drag.py - (e.clientY-drag.y)*s; applyPz(); });
+  el.addEventListener('pointerup', e=>{ if(drag && drag.item){ const d = drag; drag = null; FLOW_DRAG = null; el.classList.remove('drag');
+      if(!d.moved){ sel = d.item.id; commit(); return; }
+      if(d.flow){ save(); renderFlow(); return; }
+      const [sx, sy] = planoXY(e.clientX, e.clientY); planoDrop(d, sx, sy); } });
+  const end = ()=>{ drag = null; FLOW_DRAG = null; el.classList.remove('drag'); const g = $('#planoSvg').querySelector('#plGhost'); if(g) g.remove(); };
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   $('#zIn').onclick = ()=> planoZoom(0.75); $('#zOut').onclick = ()=> planoZoom(1.33); $('#zFit').onclick = planoFit;
 })();
 function setMode(m){
-  view.mode = m;
+  view.mode = m; if(m !== 'cables'){ UIP.mode = m; uipSave(); }
   document.querySelectorAll('#modeGrp button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.m===m));
   const plano = m==='plano', w2 = m==='cables';
   $('#plano').hidden = !plano; $('#w2').hidden = !w2; renderer.domElement.style.visibility = plano || w2 ? 'hidden' : 'visible';
@@ -6374,6 +6847,7 @@ async function exportPDF(opt, status){
           doc.setDrawColor(...MUT); doc.setLineWidth(0.2); doc.rect(x, y, cw, ch);
           doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...INK); doc.text(lab, x + 3, y + 5); }
       }
+      if(opt.flow && (rackV().cables||[]).length){ status(`Diagrama de flujo${tag}…`); await tick(); await flowPage(doc, pg, rackV(), newPage); }
       const rv = rackV(); if(opt.cables && (rv.cables||[]).length){ status(`Planilla de cableado${tag}…`); await tick(); await schemaPage(doc, pg, rv, newPage); cablePages(doc, pg, rv, newPage); }
     }
   } finally {
@@ -6387,8 +6861,8 @@ async function exportPDF(opt, status){
 $('#btnPdf').onclick = ()=>{ $('#pdfStatus').textContent = ''; $('#mPdf').hidden = false; pdfLibs().catch(()=>{}); };
 $('#pdfClose').onclick = ()=> $('#mPdf').hidden = true;
 $('#pdfGo').onclick = async ()=>{
-  const opt = {plano:$('#pdfPlano').checked, iso:$('#pdfIso').checked, views:$('#pdfViews').checked, all:$('#pdfRacks').value==='all', paper:$('#pdfPaper').value, style:$('#pdfStyle').value, cables:$('#pdfCables').checked};
-  if(!opt.plano && !opt.iso && !opt.views && !opt.cables){ $('#pdfStatus').textContent = 'Elegí al menos una cosa para exportar.'; return; }
+  const opt = {plano:$('#pdfPlano').checked, iso:$('#pdfIso').checked, views:$('#pdfViews').checked, all:$('#pdfRacks').value==='all', paper:$('#pdfPaper').value, style:$('#pdfStyle').value, cables:$('#pdfCables').checked, flow:$('#pdfFlow').checked};
+  if(!opt.plano && !opt.iso && !opt.views && !opt.cables && !opt.flow){ $('#pdfStatus').textContent = 'Elegí al menos una cosa para exportar.'; return; }
   const btn = $('#pdfGo'); btn.disabled = true; const st = t => $('#pdfStatus').textContent = t;
   try{ if(PHOTOS_ON){ st('Cargando fotos…'); await ensureRackPhotos(opt.all ? state.racks.map(r=> isAnvil(r) ? virtualAnvil(r) : r) : [rackV()]); } const res = await exportPDF(opt, st); if(res==='declined') st('Descarga cancelada.'); else { st(''); $('#mPdf').hidden = true; toast('PDF listo.'); } }
   catch(e){ console.error(e); st('No se pudo generar el PDF: ' + (e && e.message || e)); }
@@ -6492,7 +6966,7 @@ function loop(now){
 }
 
 /* arranque */
-view.mode = "3d"; window.__rb = {animOpts:(o)=> Object.assign(ANIM, o), animFrame:(k, sz, sh)=>{ if(sz){ sh = sh || sz; PR_LOCK = true; renderer.setPixelRatio(1); renderer.setSize(sz, sh, false); camera.aspect = sz/sh; camera.updateProjectionMatrix(); sizeHQ(sz, sh); } if(!ANIM.on){ animStart(); } ANIM.t0 = -1e12; animLook(); animPose(k); if(CAB.group) CAB.group.visible = false; if(selBox) selBox.visible = false; HQ.k = 0; renderFrame(true); return renderer.domElement.toDataURL('image/jpeg', 0.93); }, pick:(id)=>{ sel = id; commit(); }, add:(n,sd)=>addItem(LIB.find(l=>l.name===n), sd), w2:W2, w2draw:()=>w2Draw(), w2faces:()=>w2Faces(), w2cables:()=>w2Cables(), commit:()=>commit(), dbg:{LIB, mkItem, panelArt0, looseArt0, isLoose, PORT_T, PANEL_W, U}, rt:RT, cab:CAB, connect:(a,b)=>connectPorts(a,b), camera, controls, renderer, scene, lights:{key, backLight, rimLight, get softbox(){ return softbox; }, hemi}, HQ, get groups(){ return itemGroups; }, get inner(){ return inner; }, get state(){ return state; },
+view.mode = "3d"; window.__rb = {pl:()=>({hit:PLHIT, fl:FLHIT, pz}), animOpts:(o)=> Object.assign(ANIM, o), animFrame:(k, sz, sh)=>{ if(sz){ sh = sh || sz; PR_LOCK = true; renderer.setPixelRatio(1); renderer.setSize(sz, sh, false); camera.aspect = sz/sh; camera.updateProjectionMatrix(); sizeHQ(sz, sh); } if(!ANIM.on){ animStart(); } ANIM.t0 = -1e12; animLook(); animPose(k); if(CAB.group) CAB.group.visible = false; if(selBox) selBox.visible = false; HQ.k = 0; renderFrame(true); return renderer.domElement.toDataURL('image/jpeg', 0.93); }, pick:(id)=>{ sel = id; commit(); }, add:(n,sd)=>addItem(LIB.find(l=>l.name===n), sd), w2:W2, w2draw:()=>w2Draw(), w2faces:()=>w2Faces(), w2cables:()=>w2Cables(), commit:()=>commit(), dbg:{LIB, mkItem, panelArt0, looseArt0, isLoose, PORT_T, PANEL_W, U}, rt:RT, cab:CAB, connect:(a,b)=>connectPorts(a,b), camera, controls, renderer, scene, lights:{key, backLight, rimLight, get softbox(){ return softbox; }, hemi}, HQ, get groups(){ return itemGroups; }, get inner(){ return inner; }, get state(){ return state; },
   art(name, rear){ const l = LIB.find(x=>x.name===name); if(!l) return null; const it = mkItem(l, 'front'); let a;
     if(rear){ const W = isLoose(it) ? it.lw - 6 : (it.width==='full' ? BODY_W : BODY_W/2 - 6), H = isLoose(it) ? it.lh - 4 : it.u*U - 2.8; a = rearArt(it, W, H); }
     else a = isLoose(it) ? looseArt(it, it.lw, it.lh) : panelArt(it);
@@ -6504,10 +6978,9 @@ renderer.domElement.addEventListener('pointerdown', ()=>{ if(ANIM.on && !ANIM.re
 HQ.on = true; document.querySelectorAll('#rmGrp button[data-rm]').forEach(b=> b.onclick = ()=> setRM(b.dataset.rm));
 $('#tPhotos').setAttribute('aria-pressed', PHOTOS_ON); $('#tPhotos').onclick = ()=>{ PHOTOS_ON = !PHOTOS_ON; try{ localStorage.setItem('rb-photos', PHOTOS_ON ? '1' : '0'); }catch(e){} $('#tPhotos').setAttribute('aria-pressed', PHOTOS_ON); refreshPhotos(); };
 renderer.domElement.addEventListener('webglcontextlost', e=>{ e.preventDefault(); window.__rbFail('La placa de video reinició el 3D (contexto WebGL perdido). Recargá la página; si pasa seguido, usá el modo Shaded.'); });
-document.documentElement.dataset.theme = (()=>{ try{ return localStorage.getItem('rb-theme') || 'light'; }catch(e){ return 'light'; } })();
-$('#btnTheme').onclick = ()=>{ const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try{ localStorage.setItem('rb-theme', t); }catch(e){} applyTheme(); if(view.mode==='plano') renderPlano(); };
-applyTheme(); resize(); renderLib(); commit({refit:true}); requestAnimationFrame(loop); window.__rbReady = true; syncInit();
+applyTheme(); resize(); renderLib(); commit({refit:true}); requestAnimationFrame(loop); window.__rbReady = true; syncInit(); if((UIP.mode || "plano")==="plano") setMode("plano");
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ texCache.forEach(t=>{ if(t.tex) t.tex.dispose(); else if(t.dispose) t.dispose(); }); texCache.clear(); build3D(problems(rack()).bad); if(view.mode==='plano') renderPlano(); });
 })();
 </script>
+
 </body></html>
